@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en" data-lab-variant="smartphone" data-visual-theme="luminous" data-app-state="loading"><head><base href="../../../../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>// Runs before app startup: no experiment, connection or analytics state exists yet.
+(() => {
+  const base = new URL('.', document.baseURI);
+  const current = new URL(location.href);
+  if (document.documentElement.lang === 'en' || current.searchParams.get('lang') === 'ko') return;
+  let preferred;
+  try { preferred = localStorage.getItem('sensor-lab:language:' + base.pathname); } catch { /* Browser preference remains available. */ }
+  const language = (navigator.languages?.[0] || navigator.language || 'ko').toLowerCase().split('-')[0];
+  const locale = preferred === 'ko' || preferred === 'en' ? preferred : language === 'ko' ? 'ko' : 'en';
+  if (locale !== 'en' || !current.pathname.startsWith(base.pathname)) return;
+  current.pathname = base.pathname + 'en/' + current.pathname.slice(base.pathname.length);
+  document.documentElement.dataset.languageRedirect = 'true';
+  location.replace(current.href);
+})();
+</script>
+<title>Acceleration (without gravity) · Sensor Lab</title>
+<meta name="description" content="Measure acceleration along the X, Y and Z axes with the effect of gravity removed.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" data-shell-content="siteName" content="Sensor Lab">
+<meta property="og:title" content="Acceleration (without gravity) · Sensor Lab">
+<meta property="og:description" content="Measure acceleration along the X, Y and Z axes with the effect of gravity removed.">
+<meta property="og:url" content="https://lab.sco.pe.kr/en/smartphone/sensors/linear-accelerometer/">
+<meta property="og:image" content="https://lab.sco.pe.kr/public/assets/branding/sensor-lab-social-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-shell-content="socialAlt" content="Sensor Lab icon with equipment setup, measurement and analysis screens">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Acceleration (without gravity) · Sensor Lab">
+<meta name="twitter:description" content="Measure acceleration along the X, Y and Z axes with the effect of gravity removed.">
+<meta name="twitter:image" content="https://lab.sco.pe.kr/public/assets/branding/sensor-lab-social-en.png">
+<meta name="twitter:image:alt" data-shell-content="twitterAlt" content="micro:bit Sensor Lab with setup, measurement and analysis screens">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/static/sensor-lab-favicon-16-6aeb8ec33eb5b7d5.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/static/sensor-lab-favicon-32-b45fef171e3ec789.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/static/sensor-lab-favicon-96-3a3e3cf00025dfca.png?v=2">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/static/sensor-lab-favicon-2545d0c568f86694.svg?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/static/sensor-lab-home-180-fce0a129fd142d2b.png">
+<link rel="manifest" href="public/manifest.en.json">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link data-app-font rel="preload" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2" as="font" type="font/woff2" crossorigin><link data-app-font rel="preload" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2" as="font" type="font/woff2" crossorigin><link data-app-font rel="preload" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin><link data-app-font rel="preload" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2" as="font" type="font/woff2" crossorigin><link data-app-font rel="preload" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2" as="font" type="font/woff2" crossorigin>
+<link data-app-style rel="stylesheet" href="assets/guide-e295f934a5a9.css">
+<link data-app-style rel="stylesheet" href="assets/luminous-eca9dbd129f2.css">
+<link data-app-style rel="stylesheet" href="assets/phone-4c9fa2090de3.css">
+<style data-startup-style>
+  #app-startup { position:fixed;z-index:100;inset:0;display:grid;align-content:center;justify-items:center;gap:20px;box-sizing:border-box;padding:24px;background:#f6f8fc;color:#0b1f3b;font:14px/1.6 system-ui,'Malgun Gothic',sans-serif;text-align:center; }
+  .startup-visual { display:grid;justify-items:center;gap:20px;animation:startup-appear 180ms ease-out 200ms both; }
+  .startup-visual img { width:48px;height:48px; }
+  .startup-progress { width:100px;height:3px;background:#dce5ef;border-radius:2px;overflow:hidden; }
+  .startup-progress::after { content:'';display:block;width:40%;height:100%;background:#587b9d;animation:startup-progress 1.6s ease-in-out infinite; }
+  #startup-message { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%); }
+  #app-startup small { position:absolute;max-width:28rem;visibility:hidden;animation:startup-recovery 0s 15s forwards; }
+  #app-startup[data-slow] #startup-message, [data-app-state=error] #startup-message { position:static;width:auto;height:auto;margin:0;clip-path:none; }
+  #app-startup[data-slow] small, [data-app-state=error] #app-startup small { position:static;visibility:visible;animation:none; }
+  [data-app-state=error] .startup-visual { display:none; }
+  [data-app-state=loading] [data-app-region] { visibility:hidden; }
+  [data-app-state=ready] [data-app-region] { animation:startup-content 180ms ease-out; }
+  [data-app-state=error] [data-app-region] { display:none!important; }
+  #app-startup[hidden] { display:none!important; }
+  @keyframes startup-content { from { opacity:.35; } to { opacity:1; } }
+  @keyframes startup-appear { from { opacity:0; } to { opacity:1; } }
+  @keyframes startup-progress { from { transform:translateX(-100%); } to { transform:translateX(350%); } }
+  @keyframes startup-recovery { to { position:static;visibility:visible; } }
+  @media(prefers-reduced-motion:reduce) { .startup-progress::after { animation:none; } .startup-visual { animation:startup-appear 0s 200ms both; } [data-app-state=ready] [data-app-region] { animation:none; } }
+</style>
+<script defer src="assets/chart.umd-142c618355d6.js"></script><script defer src="assets/idb-8.0.4.umd-84a1b83a8219.js"></script><script defer src="assets/papaparse-5.7.0.min-4d5d2d6e3282.js"></script><link rel="modulepreload" href="assets/startup-PH4GQULK.js"><link rel="modulepreload" href="assets/chunk-2SGUT5UW.js"><link rel="modulepreload" href="assets/chunk-4HMOYWEA.js"><link rel="modulepreload" href="assets/chunk-HP5EEOYD.js"><link rel="modulepreload" href="assets/chunk-7E7ZHSIB.js"><link rel="modulepreload" href="assets/chunk-7OIC5KQP.js"><script type="module" src="assets/bootstrap-6TS227UY.js"></script><link rel="canonical" href="https://lab.sco.pe.kr/en/smartphone/sensors/linear-accelerometer/"><link rel="alternate" hreflang="ko" href="https://lab.sco.pe.kr/smartphone/sensors/linear-accelerometer/"><link rel="alternate" hreflang="en" href="https://lab.sco.pe.kr/en/smartphone/sensors/linear-accelerometer/"><link rel="alternate" hreflang="x-default" href="https://lab.sco.pe.kr/smartphone/sensors/linear-accelerometer/"></head>
+<body><div id="app-startup" role="status"><div class="startup-visual" aria-hidden="true"><img src="assets/static/sensor-lab-light-ac601bd528c7ac39.svg" alt="" width="48" height="48"><span class="startup-progress"></span></div><p id="startup-message" data-shell="startupLoading" data-shell-data-slow-message="startupSlow" data-shell-data-error-message="startupError" data-slow-message="The lab is taking longer to open." data-error-message="Could not open the lab.">Loading Sensor Lab</p><small data-shell="startupRecovery">If the lab does not open, check your connection and refresh the page.</small></div><a class="skip-link" href="#main" data-copy="common.skip">Skip to content</a>
+<aside class="luminous-sidebar" data-app-region inert>
+    <div class="luminous-logo"><a id="lab-home-link" class="luminous-home-link" href="en/smartphone/" data-local-href="smartphone/" data-shell-aria-label="phoneHome" aria-label="Smartphone Sensor Lab home"><span class="luminous-mark" aria-hidden="true"></span><div class="luminous-brand-text"><span class="luminous-wordmark device-wordmark" data-shell="phoneDevice">Smartphone</span><h1 data-copy="common.appName">Sensor Lab</h1></div></a><div class="mobile-file-slot"></div></div>
+    <nav class="lab-nav" data-copy-aria-label="accessibility.screens" aria-label="Experiment screens"><button type="button" data-view="home" aria-current="page" data-copy="navigation.home">Choose experiment</button><button type="button" data-view="prepare" data-copy="navigation.prepare">Setup</button><button type="button" data-view="measure" data-copy="navigation.measure">Measure</button><button type="button" data-view="analysis" data-copy="navigation.analysis">Analyze</button><button type="button" data-view="saved" data-copy="navigation.saved">Saved</button></nav>
+    <div class="luminous-orbit" aria-hidden="true"><span></span><i></i></div><small class="luminous-signature"><span data-shell="phoneDevice">Smartphone</span> <span data-shell="signature">Explore science with sensors</span></small>
+  </aside>
+  <header class="lab-identity" data-app-region inert>
+    <div class="lab-brand"><p id="experiment-title"></p><span id="tour-status" class="tour-status" hidden data-shell-title="tourDescription" title="You are using a simulated device. Tour records stay in this tab and reset when you refresh." data-shell="tourState">Tour mode</span><button id="show-experiment-guide" type="button" aria-haspopup="dialog" hidden><span id="experiment-guide-label"></span><span id="experiment-guide-label-compact"></span></button></div>
+    <div class="lab-status" data-copy-aria-label="accessibility.experimentStatus" aria-label="Experiment status"><span><span data-copy="common.storage">Storage</span><strong id="storage-status"></strong></span></div>
+    <div class="lab-controls" id="file-tools"><button id="exit-tour" hidden data-shell="exitTour">End tour</button><button id="open-file" data-copy="files.open">Open experiment file</button><input id="file-input" type="file" accept=".json,.csv" hidden><button id="retry-save" hidden data-copy="files.retry">Retry saving</button><button id="new-experiment" data-copy="files.newExperiment">Set up a new experiment</button><details class="luminous-export disclosure-menu"><summary class="ui-button" aria-controls="file-save-options" data-shell="saveFile">Save file</summary><div id="file-save-options" class="luminous-export-options disclosure-menu-panel"><div><button id="export-json" disabled data-copy="files.json">Save experiment · JSON</button><small data-shell="jsonHelp">Keep measurements, events and analysis together</small></div><div><button id="export-csv" disabled data-copy="files.csv">Raw data CSV</button><button id="export-points-csv" hidden data-shell="pointsCsv">Save recorded points as CSV</button><small data-shell="csvHelp">Open measurements in a spreadsheet</small></div></div></details></div>
+    <button type="button" class="luminous-settings" aria-haspopup="dialog" aria-controls="measurement-settings" data-shell="deviceSettings">Device and experiment settings</button>
+    <img class="lab-compatibility-logo" src="assets/static/works-with-phyphox-5d0001202916bc2c.svg" width="132" height="44" alt="Works with phyphox" decoding="async">
+  </header>
+<main id="main" class="lab-shell" tabindex="-1" data-app-region inert>
+<div id="global-notices"><p id="lab-error" class="lab-error" role="alert" hidden></p><p id="lab-notice" class="lab-note" role="status"></p></div>
+<aside id="connection-notice" class="connection-notice" aria-labelledby="connection-notice-title" hidden>
+  <strong id="connection-notice-title"></strong><p id="connection-notice-message"></p>
+  <div class="connection-notice-actions"><a id="connection-bluefy" href="https://apps.apple.com/kr/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener noreferrer" hidden data-shell="installBluefy">Install Bluefy (App Store)</a><button id="connection-copy-address" type="button" data-ui-action="quiet" data-shell="copyAddress">Copy current address</button></div>
+  <p id="connection-copy-status" role="status"></p><label id="connection-copy-fallback" hidden><span data-shell="manualAddress">Address to copy</span><input id="connection-address" type="text" readonly></label>
+  <details id="connection-help"><summary data-shell="supportedBrowsers">Supported browsers</summary><p id="connection-help-message"></p><p data-shell="savedBrowserHelp">You can open and analyze saved experiment files in this browser.</p><div id="connection-ios-help" hidden><p data-shell="bluefyHelp">Bluefy is a browser app with Web Bluetooth. After installing it, open this page in Bluefy. A physical connection to this lab has yet to be verified.</p><p data-shell="bluefyProgram">Install the sensor program on your micro:bit first. Installing Bluefy alone does not install the board program.</p><p data-shell="transferFiles">To move your saved experiments to another browser, export them as experiment files.</p></div></details>
+</aside>
+<div id="current-experiment" class="current-experiment" hidden><span id="current-experiment-label"></span><button id="return-current" data-copy="navigation.returnCurrent">Return to current experiment</button></div>
+<section data-screen="home" class="lab-home">
+    <div class="home-intro">
+      <p class="eyebrow" data-copy="common.appName">Sensor Lab</p>
+      <h2 data-copy="home.title">What will you investigate?</h2>
+      <p data-copy="home.description">Explore with a sensor, or follow a guided experiment.</p>
+    </div>
+    <div class="home-sensors-heading">
+      <h3 data-copy="home.sensors">Measure with a sensor</h3>
+      <p class="home-section-description" data-copy="home.sensorsDescription">Choose what you want to measure.</p>
+      <a href="en/lab" data-local-href="lab" class="home-lab-link"><span data-shell-phrase="otherBoard">Try experiments with a <strong class="home-lab-highlight">micro:bit</strong></span><span class="home-lab-arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div id="sensor-cards" class="experiment-cards"></div>
+    <h3 data-copy="home.activities">Start an activity</h3>
+    <div id="activity-cards" class="experiment-cards"></div>
+    <footer class="home-footer">
+      <span class="home-footer-credit"><span data-shell="author">Created by</span> <strong>Cho-WH</strong></span>
+      <span class="home-footer-links">
+        <a href="https://sco.pe.kr/" data-shell-aria-label="portal" aria-label="Science tools portal sco.pe.kr">sco.pe.kr</a>
+        
+        <span aria-hidden="true">·</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSeFQ6-D5LSpBsnNGR5puV3tYZLlMwBc7-nr1RJDmyzgQLvhUQ/viewform" target="_blank" rel="noopener noreferrer" data-shell-aria-label="feedbackTab" aria-label="Give feedback (opens a new tab)" data-shell="feedback">Give feedback</a>
+      </span>
+      <div class="language-controls" role="group" data-shell-aria-label="language" aria-label="Language">
+  <button type="button" data-locale="ko" aria-pressed="false" lang="ko">한국어</button><span aria-hidden="true">·</span><button type="button" data-locale="en" aria-pressed="true" lang="en">English</button>
+</div>
+    </footer>
+  </section>
+  <section data-screen="preview" class="experiment-preview" hidden>
+    <header class="preview-intro">
+      <p id="preview-eyebrow" data-copy="preview.eyebrow" class="eyebrow">About this experiment</p><div class="preview-heading"><h2 id="preview-title">Acceleration (without gravity)</h2></div>
+      <p id="preview-question" class="preview-question" data-copy="preview.question">How does acceleration change when you slide your phone and stop it?</p><p id="preview-description">Measure acceleration along the X, Y and Z axes with the effect of gravity removed.</p>
+    </header>
+    <div class="preview-layout">
+      <div class="preview-content">
+        <section class="preview-section" aria-labelledby="preview-channels-heading"><h3 id="preview-channels-heading" data-copy="preview.channelsHeading">What you will measure</h3><p id="preview-channels" class="preview-channels"><span>Acceleration, X<small> m/s²</small></span><span>Acceleration, Y<small> m/s²</small></span><span>Acceleration, Z<small> m/s²</small></span><span>Acceleration magnitude<small> m/s²</small></span></p></section>
+        <section class="preview-section" aria-labelledby="preview-preparation-heading"><h3 id="preview-preparation-heading" data-copy="preview.preparationHeading">Before you start</h3><ul id="preview-preparation"><li>Prepare a phone that can measure acceleration with the effect of gravity removed, and a second device to view the readings.</li><li>Place the phone on a desk and check the acceleration at rest.</li><li>Slide the phone across the table and stop it. Compare the readings along the three axes.</li></ul></section>
+        <section class="preview-section preview-equipment" aria-labelledby="preview-equipment-heading"><h3 id="preview-equipment-heading" data-copy="preview.equipmentHeading">What you need</h3><ul id="preview-equipment"><li>Smartphone</li><li>Tablet or laptop</li></ul></section>
+      <section id="preview-curriculum-section" class="preview-section" aria-labelledby="preview-curriculum-heading" hidden><h3 id="preview-curriculum-heading" data-copy="home.curriculumLabel">Curriculum connections</h3><p id="preview-curriculum"></p></section>
+      <p id="preview-transition-note" class="lab-note"></p>
+        <div class="lab-controls preview-actions">
+        <button id="activate-experiment" data-ui-action="accent" data-copy="preview.start">Set up from the beginning</button>
+        <button id="activate-prepared" data-copy="preview.prepared">I'm already set up</button>
+        <span id="preview-tour-control" class="preview-tour-control" hidden><button id="preview-tour" type="button" data-shell="tour">Take a tour</button><button type="button" class="help-trigger" data-action-help="tour" data-shell-aria-label="tourHelp" aria-label="Tour help">?</button></span>
+        <button id="preview-browse" data-ui-action="quiet" data-copy="preview.browse" data-view="home">Browse other experiments</button>
+        </div>
+      </div><aside id="tool-share-inline" class="tool-share-inline" data-shell-aria-label="share" aria-label="Share experiment"></aside>
+    </div>
+  </section>
+<section data-screen="prepare" hidden><div class="preparation-heading"><div><h2 id="prepare-title" data-copy="navigation.prepare">Setup</h2></div><button id="to-measure" data-copy="prepare.measure" data-ui-action="secondary">Go to measurement</button></div><div id="guide-host">
+    <section class="guide setup" data-phone-aria="setupLabel" aria-label="Phone connection setup" inert>
+      <div class="guide-top"><p class="guide-status"><span data-phyphox-title></span> <span data-phone-text="connectionStatus">· Connection setup</span></p>
+        <button id="quick" data-guide-action="quick" type="button"><span data-phone-text="skipToAddress">Go straight to address entry →</span></button></div>
+      <ol class="guide-progress" data-phone-aria="stepsLabel" aria-label="Setup steps">
+        <li><button class="ui-tab" data-goto="equipment" aria-current="step"><span data-phone-text="equipment">Prepare devices</span></button></li>
+        <li><button class="ui-tab" data-goto="experiment"><span data-phone-text="openExperiment">Open experiment</span></button></li>
+        <li><button class="ui-tab" data-goto="remote"><span data-phone-text="connectPhone">Connect phone</span></button></li>
+      </ol>
+      <div class="guide-layout">
+        <div class="step-panel">
+          <ol class="guide-substeps" data-phone-aria="addressSteps" aria-label="Phone connection steps" data-scenes="remote address" hidden>
+            <li><button data-goto="remote"><span data-phone-text="showAddress">Show address</span></button></li><li><button data-goto="address"><span data-phone-text="connectAddress">Connect to address</span></button></li>
+          </ol>
+          <div data-scenes="equipment" id="equipment-intro">
+            <p class="step-counter"><span data-phone-text="equipmentCounter">01 / 03 · Prepare devices</span></p><h2 class="step-title" tabindex="-1"><span data-phone-text="installTitle">Install phyphox on the phone you will use as a sensor</span></h2>
+            <p class="step-description" data-phone-phrase="cameraGuide">Keep this page open on your laptop or tablet to view the graphs. Use the phone’s <strong data-phone-slot data-phone-text="cameraName">default camera</strong> to scan the installation QR code. If phyphox is already installed, open it.</p>
+            <p class="guide-note" data-phone-equipment></p>
+          </div>
+          <figure id="install-figure" class="guide-visual phone-figure" data-scenes="equipment">
+            <figcaption><span data-phone-text="installQr">Install phyphox · Android / iPhone</span></figcaption>
+            <div id="install-qr"></div>
+            <button type="button" id="install-zoom" data-ui-action="inline-link" aria-haspopup="dialog" disabled><span data-phone-text="enlargeQr">Enlarge QR code</span></button>
+            <p id="install-qr-error" class="guide-note" role="status" hidden><span data-phone-text="installFallback">Search for “phyphox” in your phone’s app store and install it.</span></p>
+            <svg class="equipment-connection" viewBox="0 0 320 88" role="img" data-phone-aria="networkDiagram" aria-label="Phone used as a sensor and laptop or tablet displaying graphs, connected to the same Wi-Fi">
+              <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M75 33h61m48 0h42" stroke-dasharray="2 6" opacity=".65"/>
+                <rect x="35" y="7" width="30" height="49" rx="6" fill="var(--sl-stage-soft)"/>
+                <path d="M46 12h8m-7 39h6"/>
+                <rect x="232" y="11" width="55" height="38" rx="3" fill="var(--sl-stage-soft)"/>
+                <path d="M232 49l-7 6h69l-7-6Z"/>
+                <g stroke="var(--sl-stage-selection)">
+                  <path d="M39 34h5l4-9 4 16 4-9h5m177 4 7-1 5-6 6 4 8-12 6 6 7-3"/>
+                  <path d="M146 26q14-12 28 0m-23 6q9-8 18 0m-13 5q4-4 8 0"/>
+                  <circle cx="160" cy="42" r="1.4" fill="currentColor" stroke="none"/>
+                </g>
+              </g>
+              <g fill="currentColor" text-anchor="middle" font-size="13">
+                <text x="50" y="77" data-phone-text="phoneSensor">Phone · sensor</text>
+                <text x="160" y="77" data-phone-text="sameWifi">Same Wi-Fi</text>
+                <text x="260" y="77" data-phone-text="laptopGraph">Laptop · graph</text>
+              </g>
+            </svg>
+          </figure>
+          <div id="equipment-network" data-scenes="equipment">
+            <h3><span data-phone-text="networkTitle">Connect both devices to the same Wi-Fi</span></h3>
+            <p class="step-description"><span data-phone-text="networkDescription">Choose the same Wi-Fi network on the phone and on the device displaying the graphs.</span></p>
+            <p class="guide-note"><strong><span data-phone-text="hotspotTitle">You can also use a hotspot.</span></strong> <span data-phone-text="hotspotDescription">Enable a hotspot on the phone or laptop. On the other device, select the hotspot’s Wi-Fi name and enter the password shown in the hotspot settings.</span></p>
+          </div>
+          <div id="experiment" data-scenes="experiment" hidden>
+            <p class="step-counter"><span data-phone-text="experimentCounter">02 / 03 · Open experiment</span></p><h2 class="step-title" tabindex="-1"><span data-phone-text="scanTitle">Scan the experiment QR code with your phone</span></h2>
+            <p class="step-description" data-phone-phrase="scanGuide">In phyphox on your phone, select <strong data-phone-slot data-phone-text="scanMenu">＋ → Add experiment from QR code</strong> and scan the code below.</p>
+            <ul class="step-instructions" data-phone-instructions hidden></ul>
+            <div class="phone-frequency">
+              <fieldset id="phone-frequency" hidden><legend><span data-phone-text="rate">Sampling rate</span></legend><div data-frequency-choices></div></fieldset>
+              <p class="guide-note" data-frequency-hint hidden></p>
+              <div id="experiment-qr"></div>
+              <button type="button" id="zoom" data-ui-action="inline-link" aria-haspopup="dialog" disabled><span data-phone-text="enlargeQr">Enlarge QR code</span></button>
+              <p id="qr-error" class="guide-note" role="status" hidden></p>
+            </div>
+            <p class="guide-note" id="local-hint" hidden><span data-phone-text="localHint">To download the experiment to the phone, open this page at a network address accessible to both devices.</span></p>
+          </div>
+          <div data-scenes="remote" hidden>
+            <p class="step-counter"><span data-phone-text="remoteCounter">03 / 03 · Connect phone</span></p><h2 class="step-title" tabindex="-1"><span data-phone-text="remoteTitle">Show the access address on the phone</span></h2>
+            <ol class="step-instructions">
+              <li data-phone-phrase="menuGuide">On the phone, open the More menu in “<span data-phone-slot data-phyphox-title></span>”.</li>
+              <li data-phone-phrase="menuAction">Select <strong data-phone-slot data-menu></strong> and confirm on your phone.</li>
+              <li><span data-phone-text="keepAddress">When a numeric address appears at the bottom, keep that screen open.</span></li>
+            </ol>
+            <p class="guide-note" data-qr-hint></p>
+          </div>
+          <div id="address-step" data-scenes="address" hidden>
+            <p class="step-counter"><span data-phone-text="remoteCounter">03 / 03 · Connect phone</span></p><h2 class="step-title" tabindex="-1"><span data-phone-text="addressTitle">Connect to the address on this device</span></h2>
+            <p class="step-description"><span data-phone-text="addressDescription">Enter the numbers shown on the phone or scan its address QR code using this device’s camera.</span></p>
+            <div class="guide-device-actions"><button type="button" id="scan"><span data-phone-text="scanAddress">Scan address QR code</span></button></div>
+            <form id="address-form">
+              <fieldset><legend><span data-phone-text="addressLegend">Phone IPv4 address and port</span></legend>
+                <div class="address"><span aria-hidden="true">http://</span><div class="octets">
+                  <input data-phone-aria="firstOctet" aria-label="First address field" required><span>.</span><input data-phone-aria="secondOctet" aria-label="Second address field" required><span>.</span><input data-phone-aria="thirdOctet" aria-label="Third address field" required><span>.</span><input data-phone-aria="fourthOctet" aria-label="Fourth address field" required>
+                </div><span aria-hidden="true">:</span><input id="port" placeholder="80" data-phone-aria="port" aria-label="Port"></div>
+              </fieldset>
+              <p class="guide-note"><span data-phone-text="portHint">Enter the numbers shown on the phone. If the address has no port at the end, leave the last field empty.</span></p>
+              <details class="guide-note"><summary><span data-phone-text="multipleAddresses">My phone shows several addresses</span></summary><p><span data-phone-text="multipleHint">A phone can have different addresses for Wi-Fi and hotspot connections. Use the address for the network this device is on. If you are unsure and one address fails, try another one shown on the phone.</span></p></details>
+            </form>
+            <p id="status" class="guide-connection-status" role="status"></p>
+            <div class="guide-device-actions" id="recover" hidden><button data-goto="experiment"><span data-phone-text="backToQr">← Show experiment QR again</span></button></div>
+            <div class="guide-device-actions" id="qr-retry" hidden><button type="button"><span data-phone-text="retryQr">Reconnect using QR address</span></button></div>
+          </div>
+          <div class="step-actions"><button id="back" type="button" hidden><span data-phone-text="previous">← Back</span></button>
+            <button id="next" class="guide-forward" data-ui-action="accent" type="button"><span data-phone-text="readyOpen">Ready · Open experiment →</span></button>
+            <a id="experiment-file" class="ui-button installation-help-trigger" data-ui-action="help" data-scenes="experiment" download hidden><span data-phone-text="download">Download experiment file</span></a>
+            <button id="phone-connect" class="guide-forward" data-ui-action="accent" form="address-form" type="submit" hidden><span data-phone-text="connect">Connect</span></button>
+            <button id="phone-disconnect" type="button" hidden><span data-phone-text="cancel">Cancel connection</span></button>
+          </div>
+          <details id="network-help" class="guide-power" data-scenes="address" hidden>
+            <summary><span data-phone-text="cannotConnect">On the same Wi-Fi but unable to connect?</span></summary>
+            <p><span data-phone-text="networkTrouble">School Wi-Fi may block communication between devices. On a Windows laptop, enable a hotspot in Settings → Network &amp; internet → Mobile hotspot and connect the phone to it. Alternatively, enable a hotspot on the phone and connect the laptop.</span></p>
+            <p><span data-phone-text="reconnectHint">After switching networks, check the address in phyphox again and reconnect.</span></p>
+          </details>
+          <details id="phone-sensor-help" class="guide-power" data-scenes="experiment" hidden>
+            <summary><span data-phone-text="unavailable">Does your phone say the experiment is unavailable?</span></summary>
+            <p class="guide-note"><span data-phone-text="unavailableHint">Your phone may lack a required sensor. Scan this QR code with another phone on the same Wi-Fi, or choose a tool your phone supports.</span></p>
+            <div class="guide-device-actions">
+              <button type="button" id="retry-with-phone"><span data-phone-text="anotherPhone">Try another phone</span></button>
+              <button type="button" id="choose-another-phone-tool"><span data-phone-text="anotherTool">Choose another tool</span></button>
+            </div>
+          </details>
+        </div>
+        <div class="guide-visual" data-scenes="experiment remote address" hidden>
+          <figure class="phone-figure screen-guide" data-scenes="experiment remote" hidden>
+            <div class="player-header">
+              <div id="platform"></div>
+              <button type="button" id="play-guide" data-ui-action="quiet"><span data-phone-text="play">Play</span></button>
+            </div>
+            <ol class="frame-bar" data-phone-aria="selectFrame" aria-label="Choose a phone guide frame"></ol>
+            <svg class="phone-screen" viewBox="0 0 272 344" aria-hidden="true"><use></use></svg>
+            <figcaption></figcaption>
+          </figure>
+          <div data-scenes="address" hidden>
+            <figure class="phone-figure" id="address-example"><figcaption><span data-phone-text="addressExample">Example phone address</span></figcaption>
+              <p class="example-url">http://<strong>192.168.0.37</strong>:<strong>8080</strong></p>
+              <div class="example-parts"><div><small><span data-phone-text="fourOctets">Four address fields</span></small><b>192 · 168 · 0 · 37</b></div><div><small><span data-phone-text="port">Port</span></small><b>8080</b></div></div>
+            </figure>
+            <div id="camera" hidden><video muted playsinline></video><div class="guide-device-actions"><button type="button" id="cancel-camera"><span data-phone-text="closeCamera">Close camera</span></button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <dialog id="experiment-qr-dialog" class="ui-dialog" data-dialog-size="wide" aria-labelledby="help-title">
+      <header class="ui-dialog-header"><h2 class="ui-dialog-title" id="help-title"><span data-phone-text="readWithApp">Scan with phyphox on your phone</span></h2><button type="button" class="ui-dialog-close" data-phone-aria="closeHelp" aria-label="Close help">✕</button></header>
+      <div class="ui-dialog-body">
+        <p id="qr-selection"></p><div id="qr-large"></div>
+      </div>
+      <footer class="ui-dialog-footer"><div class="ui-dialog-actions"><button type="button" data-ui-action="primary"><span data-phone-text="close">Close</span></button></div></footer>
+    </dialog>
+</div></section>
+<section data-screen="measure" class="measurement-layout" hidden>
+  <div class="luminous-heading"><div><h2 data-shell="measureTitle">Measure and record</h2></div></div>
+
+  <div class="recording-mode"><div role="group" data-copy-aria-label="point.mode" aria-label="Measurement mode"><button type="button" class="ui-tab" data-recording-mode="continuous" aria-pressed="true" data-copy="point.continuous">Continuous measurement</button><button type="button" class="ui-tab" data-recording-mode="point" aria-pressed="false" data-copy="point.point">One point at a time</button></div><div class="continuous-recording-setting"><button id="continuous-recording" type="button" role="switch" aria-checked="true" data-ui-action="quiet"><span data-copy="point.continuousSetting">Continuous recording</span><span class="recording-switch" aria-hidden="true"></span></button><button type="button" class="help-trigger" data-action-help="continuousRecording" data-shell-aria-label="continuousHelp" aria-label="Continuous recording help">?</button></div></div>
+  <div id="wake-lock-notice"><p class="measurement-notice" role="status" hidden></p></div>
+  <div class="measurement-notice" hidden><p id="measurement-action-message" role="status"></p><p id="sample-count" class="lab-note"></p></div>
+  <div class="luminous-overview">
+    <div class="measurement-command">
+    <div class="luminous-device"><span class="device-shape handset" aria-hidden="true"></span><div class="measurement-statuses"><span class="luminous-connection measurement-status"><span data-copy="common.connection">Connection</span><strong id="connection-status"></strong></span><span class="luminous-record-state measurement-status"><span data-copy="common.recording">Recording</span><strong id="recording-status"></strong></span></div></div>
+    <div id="measurement-sensor-settings"></div>
+    <div class="luminous-record"><div class="lab-controls recording-controls" aria-describedby="measurement-action-message"><button id="measurement-analyze" type="button" data-ui-action="accent" hidden data-shell="analyzeData">Analyze data →</button><button id="measurement-reconnect" type="button" data-ui-action="accent" hidden data-shell="reconnect">Reconnect device</button><button id="start-recording" data-ui-action="accent" data-copy="measurement.start">Start recording</button><button id="pause-recording" data-ui-action="secondary" disabled data-copy="measurement.pause">Pause</button><button id="resume-recording" data-ui-action="accent" disabled data-copy="measurement.resume">Resume recording</button><button id="finish-recording" data-ui-action="stop" disabled data-copy="measurement.finish">Finish recording</button><button id="capture-continuous-point" type="button" data-copy="point.capture" aria-describedby="measurement-action-message" hidden data-ui-action="secondary">Record point</button><button id="capture-point" type="button" data-point-action="capture" data-ui-action="accent" data-copy="point.capture" aria-describedby="measurement-action-message" hidden>Record point</button><button id="additional-recording" data-ui-action="secondary-accent" hidden data-copy="measurement.additional">Measure again</button><button id="prepare-new-experiment" type="button" data-ui-action="secondary" data-copy="point.newExperiment" hidden>New experiment</button></div></div>
+    </div>
+    <div id="live-cards" class="lab-cards"></div>
+  </div>
+
+  <div id="centripetal-recording" class="cp-radius-recording" hidden></div>
+  <div class="measurement-workspace">
+  <div class="luminous-graph">
+      <div class="live-chart-heading">
+        <h3 data-copy="measurement.chartTitle">Change over time</h3>
+        <div id="display-channels" role="group" data-shell-aria-label="graphChannels" aria-label="Channels shown on the graph"></div>
+        <div id="acceleration-unit-toggle" class="ui-segmented" role="group" data-shell-aria-label="accelerationUnit" aria-label="Acceleration display unit" data-shell-title="unitHelp" title="This changes the display unit. Recordings use m/s²." hidden>
+          <button type="button" data-acceleration-unit="si" aria-pressed="true">m/s²</button><button type="button" data-acceleration-unit="g" aria-pressed="false">g</button>
+        </div>
+        <details id="live-range" class="disclosure-menu">
+          <summary class="ui-button" data-shell-aria-label="graphRange" aria-label="Graph time range" aria-controls="live-range-options"><span id="live-range-label" data-shell="recentTen">Last 10 seconds</span></summary>
+          <div id="live-range-options" class="disclosure-menu-panel" role="group" data-shell-aria-label="graphRange" aria-label="Graph time range">
+            <button type="button" data-live-range="recent10" aria-pressed="true" data-copy="measurement.recent10">Last 10 seconds</button>
+            <button type="button" data-live-range="recent" aria-pressed="false" data-copy="measurement.recent">Last 60 seconds</button>
+            <button type="button" data-live-range="all" aria-pressed="false" data-copy="measurement.allRecords">All recorded data</button>
+          </div>
+        </details>
+      </div>
+      <div class="lab-chart"><canvas id="live-chart" role="img" data-copy-aria-label="accessibility.liveChart" aria-label="Live readings"></canvas></div>
+      <div class="luminous-graph-foot"><p id="measurement-reception" role="status"></p><p id="live-chart-summary" class="lab-note"></p></div>
+    </div>
+  <div id="point-recording">
+      <section class="point-live">
+        <h3 data-copy="point.current">Current readings</h3><button type="button" data-point-action="unitToggle" data-ui-action="quiet" data-copy="point.unitToggle" aria-pressed="false" hidden>m/s² | g</button>
+        <div class="point-live-cards"></div><p id="point-live-status" class="lab-note"></p>
+        <details id="point-components"><summary data-copy="point.components">Other measurements</summary><div id="point-component-cards"></div></details>
+
+      </section>
+      <details id="point-panel" class="point-panel point-table-section">
+        <summary class="ui-button" data-ui-action="disclosure"><span class="ui-chevron point-panel-chevron" aria-hidden="true"></span><svg class="point-panel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg><span data-copy="point.records">Recorded points</span><span id="point-table-count" class="lab-note" role="status"></span></summary>
+        <div class="point-table-body"><p id="point-table-empty" class="lab-note" data-copy="point.empty">Place the sensor where you want to measure, then select Record point.</p>
+        <div class="point-table-scroll" tabindex="0" role="region" data-shell-aria-label="pointScroll" aria-label="Scroll the recorded points table"><table class="data-table point-table"><thead><tr>
+          <th scope="col" class="point-number" data-copy="point.number">Number</th>
+          <th scope="col" class="point-variable"><div class="point-variable-heading"><span id="point-variable-name"></span><button type="button" id="point-variable-edit" class="table-cell-action" data-point-action="variable" data-ui-action="quiet" aria-haspopup="dialog" aria-controls="point-column-config" aria-expanded="false"></button></div>
+          </th><th scope="col" id="point-value-heading"></th><th scope="col" class="point-icon-column"><span class="sr-only" data-copy="point.note">Point note</span></th><th scope="col" class="point-icon-column"><span class="sr-only" data-copy="point.options">Options</span></th>
+        </tr></thead><tbody></tbody></table></div>
+        <button type="button" data-point-action="newRecords" data-ui-action="quiet" data-copy="point.newRecords" hidden>Show {count} new records</button>
+        <button type="button" id="analyze-points" data-ui-action="primary" data-shell="analyzePoints">Analyze recorded points →</button></div>
+      </details>
+      <!-- Capture draft stays wired for its planned placement beside the capture action. -->
+      <div id="point-capture-condition" hidden><label><span id="point-condition-label"></span><input type="text" inputmode="decimal" maxlength="100" data-point-field="condition" aria-describedby="point-condition-error"></label><p id="point-condition-error" class="point-error" role="status"></p></div>
+      <div id="point-column-config" class="point-input-popover" popover="manual" role="dialog" data-shell-aria-label="variableSettings" aria-label="Variable settings">
+        <div class="point-fields"><label><span data-copy="point.conditionName">Variable name</span><input type="text" maxlength="60" data-point-field="conditionName"></label><label><span data-copy="point.conditionUnit">Unit</span><input type="text" maxlength="30" data-point-field="conditionUnit"></label></div>
+        <p class="lab-note" data-copy="point.columnNote">Names and units also apply to existing records. Values are not converted automatically.</p><p id="point-column-error" class="point-error" role="status"></p>
+      </div>
+      <div id="point-note-editor" class="point-input-popover" popover="manual" role="dialog" data-shell-aria-label="pointNote" aria-label="Point note"><label><span id="point-note-label"></span><textarea maxlength="500" rows="4" aria-labelledby="point-note-label"></textarea></label><p class="point-error" role="status"></p></div>
+      <div id="point-options" class="point-input-popover" popover="manual" role="dialog" data-shell-aria-label="recordOptions" aria-label="Record details and options"></div>
+  </div>
+  </div>
+
+  <div class="luminous-notes"><details class="measurement-events"><summary><span data-shell="experimentNotes">Experiment notes</span> <span id="memo-count"></span></summary><div class="memo-toolbar"><div id="activity-actions" class="lab-controls"></div><button id="add-note" type="button" data-ui-action="secondary" disabled data-shell="addNote">+ Note</button></div><div class="memo-scroll" role="region" data-shell-aria-label="noteList" aria-label="Experiment notes" tabindex="0"><table class="data-table memo-table"><thead><tr><th scope="col" data-shell="time">Time</th><th scope="col" data-shell="note">Note</th><th scope="col"><span class="sr-only" data-shell="options">Options</span></th></tr></thead><tbody id="lab-events"></tbody></table></div><p id="memo-empty" class="lab-note" data-shell="notePrompt">Record an observation or a change in the experiment.</p></details></div>
+  <dialog id="measurement-settings" class="ui-dialog luminous-settings-dialog" aria-labelledby="measurement-settings-title"><header class="ui-dialog-header"><h2 class="ui-dialog-title" id="measurement-settings-title" data-copy="measurement.current">Current experiment</h2></header><div class="ui-dialog-body"><div class="lab-controls"><label><span data-copy="measurement.name">Experiment name</span><input id="run-name" maxlength="120" data-copy-placeholder="measurement.namePlaceholder" placeholder="My sensor experiment"></label><button id="prepare-device" data-copy="measurement.prepare">Check setup</button><button id="connect"></button><button id="reconnect" hidden data-copy="common.reconnect">Reconnect smartphone</button><button id="disconnect" disabled></button><button type="button" class="connection-help-trigger" data-connection-help aria-haspopup="dialog" aria-controls="connection-troubleshooting" data-copy="common.connectionHelp" data-shell="connectionTrouble">Having trouble connecting?</button></div><p id="device-detail" class="lab-note"></p><details class="measurement-system-events" hidden><summary data-shell="connectionHistory">Connection and recording history</summary><ol id="measurement-system-list"></ol></details><details class="measurement-preparation"><summary data-copy="measurement.review">Review setup</summary><ul id="preparation-notes"></ul></details><p class="lab-note"><a href="?mock=1" id="mock-link" data-copy="measurement.mock">Explore without a device</a></p><p class="luminous-channel-note" data-copy="measurement.channelsNote">All measurements are recorded, including hidden ones.</p></div><footer class="ui-dialog-footer"><div class="ui-dialog-actions"><button type="button" class="luminous-close" data-shell="close">Close</button></div></footer></dialog>
+</section>
+<section data-screen="saved" hidden>
+      <div class="lab-panel">
+        <h2 data-copy="saved.title">Continue a saved experiment</h2>
+        <p class="lab-note" data-copy="saved.description">These records are saved in this browser. Keep a full experiment JSON file to continue your analysis on another device.</p>
+        <ul id="saved-runs" class="lab-saved"></ul>
+      </div>
+    </section>
+    <section data-screen="analysis" class="analysis-screen" hidden>
+      <div class="analysis-topline"><div class="section-heading analysis-heading"><h1 tabindex="-1" data-copy="analysis.title">Analyze data</h1><span id="analysis-message" class="analysis-data-status"></span></div>
+      <button id="finish-for-analysis" class="recording-finish" hidden data-ui-action="stop"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="3" width="10" height="10" rx="1.5" fill="currentColor"/></svg><span data-copy="analysis.finish">Finish recording</span></button>
+      <label class="analysis-source-control"><span data-shell="analysisData">Data to analyze</span> <select id="analysis-source" data-shell-aria-label="analysisData" aria-label="Data to analyze"></select></label>
+      <nav class="analysis-tabs" data-copy-aria-label="accessibility.analysisTasks" aria-label="Analysis tasks"><span class="analysis-tab-indicator" aria-hidden="true"></span><button class="ui-tab" id="tab-overview" data-analysis-task="overview" aria-current="page" data-copy="analysis.overview">Raw data</button><button class="ui-tab" id="tab-relationship" data-analysis-task="relationship" data-copy="analysis.relationship">Relationship graph</button><button class="ui-tab" id="tab-interpretation" data-analysis-task="interpretation" data-copy="analysis.interpretation">Interpret results</button></nav><nav id="centripetal-navigation" class="analysis-tabs" style="--analysis-tab-count:3" data-shell-aria-label="worksheet" aria-label="View worksheet" hidden><span class="analysis-tab-indicator" aria-hidden="true"></span><button type="button" class="ui-tab" data-cp-step="raw" data-shell="rawData">Raw data</button><button type="button" class="ui-tab" data-cp-step="worksheet" data-shell="intervalCalculations">Intervals and calculations</button><button type="button" class="ui-tab" data-cp-step="compare" disabled data-shell="compareResults">Compare results</button></nav></div>
+      <section id="centripetal-workspace" hidden></section>
+      <div id="elevator-workspace" class="elevator-workspace" hidden></div>
+      <section class="analysis-workspace">
+        <div class="analysis-scope-bar"><div id="relationship-layout-control" class="layout-switch" role="group" data-copy-aria-label="accessibility.graphLayout" hidden aria-label="Relationship graph layout"><span class="analysis-tab-indicator" aria-hidden="true"></span><button class="ui-tab" type="button" data-relationship-mode="table" aria-pressed="false" data-copy="analysis.table">Table</button><button class="ui-tab" type="button" data-relationship-mode="split" aria-pressed="true" data-copy="analysis.split">Table &amp; graph</button><button class="ui-tab" type="button" data-relationship-mode="graph" aria-pressed="false" data-copy="analysis.graph">Graph</button></div><div class="scope-context"><div class="scope-summary"><span class="scope-dot" aria-hidden="true"></span><strong id="scope-count"></strong><span id="scope-time"></span><span id="scope-detail"></span></div><div class="scope-actions"><div class="help-action"><button id="apply-new-data" hidden></button></div><button id="edit-analysis-range" class="quiet-button" data-copy="analysis.editRange">Edit range</button><div class="history-actions"><button id="undo-analysis" data-copy-aria-label="common.undo" data-copy-title="common.undo" data-workspace-action disabled aria-label="Undo" title="Undo"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/static/lucide-history-4cae3e2950049803.svg#undo-2"></use></svg></button><button id="redo-analysis" data-copy-aria-label="common.redo" data-copy-title="common.redo" data-workspace-action disabled aria-label="Redo" title="Redo"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/static/lucide-history-4cae3e2950049803.svg#redo-2"></use></svg></button></div></div></div></div>
+        <div id="point-origin-banner" class="analysis-origin-banner" hidden><span id="point-origin-label"></span><button type="button" id="return-to-points" data-ui-action="secondary" data-shell="backToPoints">Back to recorded points</button></div>
+        <p id="analysis-feedback" class="analysis-feedback" role="alert"></p>
+        <section id="overview-pane" class="overview-pane" aria-labelledby="overview-title">
+          <div class="plot-heading"><h2 id="overview-title"></h2></div>
+          <div id="overview-stage" class="overview-stage"><canvas id="overview-chart" role="img" data-copy-aria-label="accessibility.timeChart" aria-label="Measurements over time"></canvas><div id="range-overlay" class="range-overlay" hidden><div id="range-window" class="range-window"></div><button type="button" id="range-start-handle" class="range-handle" role="slider" data-copy-aria-label="accessibility.rangeStart" aria-orientation="horizontal" aria-label="Analysis range start"><span></span></button><button type="button" id="range-end-handle" class="range-handle" role="slider" data-copy-aria-label="accessibility.rangeEnd" aria-orientation="horizontal" aria-label="Analysis range end"><span></span></button></div><p id="overview-empty" class="graph-empty" hidden data-copy="analysis.empty">No data loaded yet.</p></div>
+          <div id="overview-readout" class="overview-readout" aria-live="off"></div>
+          <div id="overview-actions" class="overview-actions"><button id="use-all-data" data-workspace-action data-ui-action="primary"><span data-copy="analysis.useAll">Explore relationships using all data</span><span aria-hidden="true">→</span></button><button id="choose-range" data-workspace-action data-copy="analysis.chooseRange" data-ui-action="primary">Select a range to analyze</button></div>
+          <form id="range-form" class="range-controls" hidden><div class="range-fields"><label class="time-field"><span data-copy="analysis.start">Start</span><span class="input-unit"><input id="time-range-start" type="number" step="any" required data-copy-aria-label="accessibility.elapsedStart" data-workspace-action aria-label="Start elapsed time"><span data-copy="analysis.seconds">s</span></span></label><span class="range-dash">—</span><label class="time-field"><span data-copy="analysis.end">End</span><span class="input-unit"><input id="time-range-end" type="number" step="any" required data-copy-aria-label="accessibility.elapsedEnd" data-workspace-action aria-label="End elapsed time"><span data-copy="analysis.seconds">s</span></span></label><div class="range-count"><strong id="range-count"></strong><small id="range-hint" data-copy="analysis.rangeHint">Selecting · Not yet applied</small></div></div><div class="range-buttons"><button id="reset-time-range" type="button" data-copy="analysis.allRange" data-ui-action="secondary">Full range</button><button id="cancel-time-range" type="button" data-copy="common.cancel" data-ui-action="quiet">Cancel</button><button id="apply-time-range" data-ui-action="accent" type="submit" data-workspace-action><span data-copy="analysis.applyRange">Analyze this range</span><span aria-hidden="true">→</span></button></div><p id="range-error" role="status"></p></form>
+          <button id="overview-table-toggle" class="table-disclosure" aria-expanded="false" aria-controls="analysis-table-pane"><span class="disclosure-chevron" aria-hidden="true">⌄</span><span data-copy="analysis.showTable">Show readings table</span></button>
+        </section>
+        <div id="analysis-layout" class="analysis-layout" data-table-open="false">
+          <section id="analysis-table-pane" class="analysis-table-pane" hidden data-copy-aria-label="analysis.tableTitle" aria-label="Readings">
+            <div class="table-tools"><strong data-copy="analysis.tableTitle">Readings</strong><div><button id="use-all-points" hidden data-workspace-action data-shell="analyzeAll">Analyze all records</button><button data-add-calculation data-workspace-action data-copy="analysis.addColumn">+ Add calculated column</button></div></div>
+            <p id="point-range-hint" class="table-selection-hint" hidden data-shell="selectAnalysis">Check the records you want to use, then choose Analyze selected data.</p>
+            <p id="hidden-column-filters" class="hidden-column-filters" hidden></p>
+            <div id="raw-scroll" class="table-scroll" tabindex="0" role="region" data-copy-aria-label="accessibility.rawScroll" aria-describedby="table-status" aria-label="Scroll raw measurements"><table class="data-table raw-table"><colgroup></colgroup><thead><tr><th scope="col"><input id="select-all" type="checkbox" data-copy-aria-label="accessibility.selectAll" data-workspace-action aria-label="Select all displayed data"></th><th scope="col" class="add-column-header"><button id="add-calculation" aria-expanded="false" aria-controls="calculation-menu" data-workspace-action data-copy="analysis.column" data-ui-action="secondary">+ Calculated column</button></th></tr></thead><tbody id="raw-rows"></tbody></table></div><p id="table-status" class="table-status"></p>
+            <div class="table-selection-slot"><div id="selection-toolbar" class="table-selection" inert><div class="help-action"><strong id="selection-count"></strong></div><div class="selection-actions"><button id="analyze-selection" data-ui-action="accent" data-workspace-action data-copy="analysis.analyzeSelection">Analyze selection</button><button id="exclude-selection" aria-expanded="false" aria-controls="selection-exclusion-panel" data-workspace-action data-copy="analysis.exclude" data-ui-action="secondary">Exclude from analysis</button><button id="restore-selection" data-workspace-action data-copy="analysis.restore" data-ui-action="secondary">Include again</button><button id="clear-selection" data-workspace-action data-copy="analysis.clearSelection" data-ui-action="quiet">Clear selection</button></div></div></div>
+            <div id="table-point-slot" class="point-slot">
+              <p class="point-empty" data-copy="analysis.pointHint">Select a point or row to inspect its data here.</p>
+              <aside id="point-inspector" class="point-inspector" data-copy-aria-label="accessibility.point" hidden aria-label="Selected sample information">
+                <strong id="point-title"></strong>
+                <span id="point-time" class="point-time"></span>
+                <dl id="point-values"></dl>
+                <div class="point-actions">
+                  <button type="button" id="point-origin" hidden data-shell="seeContinuous">View in continuous recording →</button>
+                  <button id="point-exclude" aria-expanded="false" aria-controls="selection-exclusion-panel" data-workspace-action data-copy="analysis.exclude">Exclude from analysis</button>
+                  <button id="point-restore" data-workspace-action hidden data-copy="analysis.restorePoint">Include in analysis again</button>
+                  <button id="close-point" data-ui-action="quiet" data-copy-aria-label="accessibility.clearPoint" data-copy="analysis.clearSelection" aria-label="Clear sample selection">Clear selection</button>
+                </div>
+                <details id="point-extra"><summary data-shell="extraRawInfo">Additional measurements and raw data</summary><dl id="point-extra-values"></dl></details>
+                <p id="point-filter-notice" class="muted" hidden></p>
+              </aside>
+            </div>
+          </section>
+          <aside id="analysis-tools-panel" class="analysis-tools-panel" aria-labelledby="analysis-tools-title" hidden>
+            <header><h2 id="analysis-tools-title" data-shell="analysisTools">Analysis tools</h2><button id="close-analysis-tools" data-ui-action="quiet" data-shell-aria-label="closeTools" aria-label="Close analysis tools" type="button" data-shell="close">Close</button></header>
+            <div class="mean-actions"><button type="button" id="new-mean" data-shell="intervalMean">Interval mean</button><button type="button" id="new-fit" data-shell="linearTrend">Linear trend line</button><button type="button" id="new-integral" hidden data-shell="intervalIntegral">Interval integral</button><button type="button" id="new-path" hidden data-shell="pathIntegral">Path integral</button></div>
+            <section id="mean-editor" aria-labelledby="mean-editor-title" hidden>
+              <h3 id="mean-editor-title" tabindex="-1" data-shell="meanPreview">Preview interval mean</h3>
+              <label id="mean-column-picker" hidden><span data-shell="targetData">Data source</span><select id="mean-column"></select></label>
+              <div class="mean-actions" id="path-ends" hidden><button type="button" id="path-start" data-shell="startPoint">Start point</button><button type="button" id="path-end" data-shell="endPoint">End point</button></div>
+              <div id="path-candidates" class="axis-range-popover" popover="auto" role="group" data-shell-aria-label="selectMeasurement" aria-label="Select a measurement"></div>
+              <div id="mean-times"><div class="mean-times"><label><span data-shell="start">Start</span><span class="mean-time-input"><input id="mean-start" data-shell-aria-label="startSeconds" aria-label="Start time (seconds)" type="number" step="any"><span aria-hidden="true">s</span></span></label><label><span data-shell="end">End</span><span class="mean-time-input"><input id="mean-end" data-shell-aria-label="endSeconds" aria-label="End time (seconds)" type="number" step="any"><span aria-hidden="true">s</span></span></label></div>
+              </div>
+              <div id="fit-options" hidden>
+                <div class="fit-choice">
+                  <span id="fit-type-label" data-shell="trendType">Trend line type</span>
+                  <div class="ui-segmented" role="group" aria-labelledby="fit-type-label">
+                    <button id="fit-free" type="button" aria-pressed="true">y = ax + b</button>
+                    <button id="fit-origin" type="button" aria-pressed="false">y = ax</button>
+                  </div>
+                </div>
+                <div class="fit-choice">
+                  <span id="fit-extension-label" data-shell="extendTrend">Extend trend line</span>
+                  <div class="ui-segmented" role="group" aria-labelledby="fit-extension-label">
+                    <button id="fit-measured" type="button" aria-pressed="true" data-shell="measuredRange">Measured range only</button>
+                    <button id="fit-extended" type="button" aria-pressed="false" data-shell="toIntercept">To x-intercept</button>
+                  </div>
+                </div>
+              </div>
+              <p id="mean-points-label" hidden></p>
+              <div class="mean-readout"><span id="mean-method"></span><output id="mean-preview"></output><span id="fit-intercept" hidden></span><span id="mean-problem" hidden></span></div>
+              <details><summary data-shell="calculationDetails">Calculation details</summary><p id="mean-detail"></p></details>
+              <label><span data-shell="analysisName">Analysis name</span><input id="mean-name" type="text" maxlength="80"></label>
+              <div class="mean-actions analysis-editor-actions"><button id="cancel-mean" data-ui-action="quiet" type="button" data-shell="cancel">Cancel</button><button id="apply-mean" type="button" data-ui-action="primary" data-shell="addResult">Add result</button></div>
+            </section>
+            <section id="saved-means" hidden>
+              <div class="saved-means-heading">
+                <h3 data-shell="myAnalysis">My analysis</h3>
+                <div id="mean-result-actions" class="mean-actions" role="group" data-shell-aria-label="analysisActions" aria-label="My analysis actions"></div>
+              </div>
+              <ul id="mean-results"></ul>
+            </section>
+          </aside>
+          <section id="analysis-graph-pane" class="analysis-graph-pane" hidden data-copy-aria-label="analysis.relationship" aria-label="Relationship graph">
+            <div class="plot-heading"><h2 id="graph-title" data-copy="analysis.graphTitle">Relationship between two quantities</h2><div class="graph-heading-actions"><button id="analysis-tools-toggle" data-ui-action="primary" aria-controls="analysis-tools-panel" aria-expanded="false" type="button" data-shell="analysisTools">Analysis tools</button><button id="graph-memos" type="button" aria-pressed="false" data-shell-title="showNotes" title="Show notes" data-ui-action="quiet" data-shell="note">Note</button><details id="graph-shape-menu" class="disclosure-menu"><summary class="ui-button" data-shell-aria-label="graphStyle" aria-label="Graph style"><span id="graph-type-label"></span></summary><div class="disclosure-menu-panel" role="group" data-shell-aria-label="graphStyle" aria-label="Graph style"><button type="button" data-graph-type="scatter" aria-pressed="false" data-copy="analysis.scatter">Scatter plot</button><button type="button" data-graph-type="line" aria-pressed="false" data-copy="analysis.line">Line graph</button></div></details></div></div>
+            <div class="axis-settings-bar"><strong id="axis-settings-title" data-shell="axisSettings">Axis settings</strong><div id="axis-summary" class="axis-summary" hidden></div><button type="button" id="toggle-axis-settings" data-ui-action="quiet" aria-expanded="true" aria-controls="axis-settings-panel" data-shell="collapseSettings">Hide settings</button></div>
+            <div id="axis-settings-panel" class="axis-settings-panel"><div class="axis-settings-content"><form id="graph-form" class="graph-controls">
+              <div class="graph-axis graph-axis-x"><label class="axis-select"><span data-copy="analysis.x">Horizontal axis</span><select id="graph-x" data-copy-aria-label="accessibility.graphX" data-workspace-action aria-label="Graph horizontal axis"></select></label><label id="graph-gap-control" class="graph-gap-control" hidden><input id="graph-gaps" type="checkbox" data-workspace-action><span data-copy="analysis.gaps">Connect across time gaps</span></label></div>
+              <div class="graph-axis" role="group" aria-labelledby="left-axis-label"><label class="axis-select"><span id="left-axis-label" data-copy="analysis.y">Vertical axis</span><select id="graph-y" data-copy-aria-label="accessibility.graphY" data-workspace-action aria-label="Graph vertical axis"></select></label><button type="button" id="add-right-axis" class="axis-add" data-shell-aria-label="addRightAxis" aria-label="Add a right vertical axis" data-shell-title="addRightAxis" title="Add a right vertical axis" data-workspace-action>+</button></div>
+              <div id="right-axis-controls" class="graph-axis" role="group" aria-labelledby="right-axis-label" hidden><label class="axis-select"><span id="right-axis-label" data-shell="rightAxis">Right axis</span><select id="graph-y-right" data-shell-aria-label="graphRightAxis" aria-label="Right vertical axis" data-workspace-action></select></label><button type="button" id="remove-right-axis" data-shell-aria-label="removeRightAxis" aria-label="Remove right vertical axis" data-shell-title="removeRightAxis" title="Remove right vertical axis" data-workspace-action>×</button></div>
+            </form></div></div>
+            <div class="graph-main"><div class="graph-summary"><span id="graph-count"></span><span id="graph-legend"><span class="graph-used" data-copy="analysis.included">● Included</span><span class="graph-excluded" data-copy="analysis.excluded">○ Excluded</span></span></div><div class="graph-stage"><div id="graph-plot" class="graph-plot"><canvas id="analysis-chart" tabindex="0" role="img" data-copy-aria-label="accessibility.chart" aria-label="Analysis graph"></canvas>
+              <button id="path-zero" type="button" data-shell-title="yToZero" title="Extend the vertical axis to zero" hidden><span aria-hidden="true">↓</span> <span data-shell="extendToZero">Include zero</span></button>
+              <div id="mean-range-overlay" class="range-overlay" hidden>
+                <button type="button" class="range-handle" role="slider" data-shell-aria-label="meanStart" aria-label="Start of mean interval" aria-orientation="horizontal"><span></span></button>
+                <button type="button" class="range-handle" role="slider" data-shell-aria-label="meanEnd" aria-label="End of mean interval" aria-orientation="horizontal"><span></span></button>
+              </div></div><p id="graph-empty" class="graph-empty" hidden></p></div>
+              <div id="path-playback" class="path-playback" hidden>
+                <div id="path-value"><span class="path-value-label" data-shell="cumulativeValue">Cumulative value</span><strong id="path-number">—</strong></div>
+                <button id="path-run" type="button" data-ui-action="primary" disabled data-shell="pathIntegral">Path integral</button>
+              </div>
+              <section id="integral-result" class="integral-result" aria-labelledby="integral-result-title" hidden>
+                <div class="plot-heading"><h3 id="integral-result-title" data-shell="cumulativeIntegral">Cumulative integral</h3><button type="button" id="analyze-integral" data-ui-action="quiet" hidden data-shell="analyzeResult">Analyze this result</button></div>
+                <div id="integral-guidance" class="integral-guidance" hidden>
+                  <span class="integral-guidance-label" data-shell-phrase="chooseIntegral">Choose an integration <span class="integral-guidance-end" data-shell-slot="end">method<button type="button" class="help-trigger" data-action-help="integralChoice" data-shell-aria-label="integralHelp" aria-label="Help choosing interval or path integration">?</button></span></span>
+                  <span class="integral-guidance-note" data-shell-phrase="integralOrder">In this interval, following the measurement order may give a different <span class="integral-guidance-end" data-shell-slot="end">result.<button type="button" class="help-trigger" data-action-help="integralChoice" data-shell-aria-label="integralHelp" aria-label="Help choosing interval or path integration">?</button></span></span>
+                </div>
+                <div class="integral-stage"><canvas id="integral-chart" tabindex="0" role="img" data-shell-aria-label="cumulativeGraph" aria-label="Cumulative graph. Use the arrow keys to change the time shown."></canvas></div>
+                <p id="integral-cursor" class="integral-cursor"></p>
+              </section></div>
+            <details id="graph-memo-notice" class="graph-memo-notice" hidden></details>
+            <div id="graph-point-slot" class="point-slot" hidden><p class="point-empty" data-copy="analysis.graphPointHint">Select a graph point to inspect its data here.</p></div>
+            <div class="relationship-actions"><div class="relationship-exports"><button type="button" data-export="png" data-copy="analysis.png">Save graph image</button><button type="button" data-export="analysis-csv" data-copy="analysis.csv">Save analysis CSV</button></div><div class="relationship-finish"><div class="help-action"><button id="use-graph-for-reflection" data-ui-action="accent" data-workspace-action><span data-copy="analysis.useGraph">Interpret this graph</span><span aria-hidden="true">→</span></button></div></div></div>
+          </section>
+        </div>
+<section id="reflection-pane" class="reflection-pane" hidden aria-labelledby="reflection-title">
+          <header class="reflection-header">
+            <div><h2 id="reflection-title" tabindex="-1" data-copy="reflection.title">Explain the relationship you found</h2></div>
+
+          </header>
+          <div id="reflection-stale" class="reflection-stale" role="status" hidden><div><strong data-copy="reflection.staleTitle">The relationship graph has changed.</strong><p data-copy="reflection.staleNote">The graph you used when writing your explanation is kept below.</p></div><button id="reflection-refresh"><span data-copy="reflection.refresh">Use current graph</span><span aria-hidden="true">↻</span></button></div>
+          <p id="reflection-notice" class="reflection-notice" role="status"></p>
+          <div class="reflection-layout">
+            <div class="reflection-evidence-column">
+            <aside class="reflection-evidence" aria-labelledby="reflection-evidence-title">
+              <div class="evidence-heading"><div><h3 id="reflection-evidence-title" data-copy="reflection.evidence">Evidence for my explanation</h3></div><span class="evidence-badge" data-copy="reflection.graph">Saved graph</span><button id="reflection-memos" type="button" aria-pressed="false" data-ui-action="quiet" data-shell="note">Note</button></div>
+              <p id="reflection-run-name" class="evidence-run-name"></p>
+              <p id="reflection-evidence-caption" class="evidence-caption"></p>
+              <div id="reflection-evidence-body">
+                <div class="reflection-chart-stage"><canvas id="reflection-chart" role="img" data-copy-aria-label="accessibility.evidence" aria-label="Saved evidence graph"></canvas></div>
+                <section id="reflection-integral" class="integral-result" aria-labelledby="reflection-integral-title" hidden>
+                  <h3 id="reflection-integral-title" data-shell="cumulativeIntegral">Cumulative integral</h3><div class="integral-stage"><canvas id="reflection-integral-chart" tabindex="0" role="img" data-shell-aria-label="savedCumulativeGraph" aria-label="Saved cumulative graph"></canvas></div>
+                  <p id="reflection-integral-cursor" class="integral-cursor"></p>
+                </section>
+                <details id="reflection-memo-notice" class="graph-memo-notice" hidden></details>
+                <p id="reflection-scope" class="evidence-scope"></p><p id="reflection-invalid" class="evidence-warning" hidden></p>
+                <details id="reflection-statistics" class="evidence-statistics" hidden><summary><span data-copy="reflection.statistics">View trend line statistics</span><span aria-hidden="true">＋</span></summary><p id="reflection-equation"></p><p id="reflection-stat-detail"></p></details>
+                <p id="reflection-no-trend" class="evidence-no-trend" data-copy="reflection.noTrend">This graph has no trend line. The distribution of points and measured values can also support your explanation.</p>
+              </div>
+              <div id="reflection-empty" class="reflection-empty" hidden><span aria-hidden="true">↗</span><p data-copy="reflection.empty">Explore a graph to use in your explanation.</p><button id="reflection-empty-back" data-copy="reflection.emptyBack" data-ui-action="secondary">Go to relationship graph</button></div>
+              <div class="evidence-foot"><span data-copy="reflection.changeEvidence">To change your evidence</span><button id="reflection-back" data-ui-action="quiet" class="quiet-button"><span data-copy="reflection.back">Return to relationship graph</span><span aria-hidden="true">↗</span></button></div>
+            </aside>
+            <footer class="reflection-footer"><div><span id="reflection-save-status" class="reflection-save-status" role="status"></span></div><div class="reflection-export-actions"><button data-export="json"><span data-copy="reflection.json">Save file to continue later</span><small>JSON</small></button><button id="reflection-print-button" data-ui-action="accent"><span data-copy="reflection.print">Print investigation · PDF</span><span aria-hidden="true">↗</span></button></div></footer>
+            <p id="reflection-save-error" class="reflection-save-error" role="alert"></p>
+            </div>
+            <div class="reflection-writing"><div class="writing-intro"><span data-copy="reflection.writing">My interpretation</span><small id="reflection-progress"></small></div><div id="reflection-questions"></div>
+              <div id="reflection-analysis-hints" class="reflection-hints">
+                <details id="reflection-exclusions" hidden><summary data-copy="reflection.exclusions">Excluded data can also support your explanation</summary><p data-copy="reflection.exclusionHint">Consider how your reasons for excluding data relate to your explanation.</p><ul id="reflection-reasons"></ul></details>
+                <details id="reflection-calculations" hidden><summary data-copy="reflection.calculations">Why did you calculate another quantity?</summary><ul id="reflection-formulas"></ul></details>
+              </div>
+              <p id="reflection-extension-hint" class="reflection-hint" hidden><span aria-hidden="true">↗</span><span data-copy="reflection.extensionHint">How does interpreting the measured range differ from interpreting the extended line?</span></p>
+              <details id="reflection-zero-meaning" class="reflection-hints" hidden><summary data-copy="reflection.zeroTitle">Explore the x-intercept</summary><p data-copy="reflection.zeroHint">The x-intercept is the X value where the trend line reaches Y = 0. Values estimated outside the measured range are distinct from measurements.</p></details>
+            </div>
+          </div>
+        </section>
+        <div id="analysis-toast" class="analysis-toast" role="status" hidden><span></span><button id="undo-toast" data-copy="common.undo">Undo</button><button id="dismiss-toast" data-copy-aria-label="accessibility.closeToast" aria-label="Dismiss notification">×</button></div>
+      </section>
+      <div id="selection-exclusion-panel" class="column-filter-panel selection-exclusion-panel" popover="auto" role="dialog" data-copy-aria-label="accessibility.exclude" aria-label="Exclude selected data from analysis"><strong data-copy="analysis.exclude">Exclude from analysis</strong><label><span data-copy="analysis.exclusionReason">Reason for exclusion (optional)</span><input id="exclusion-reason" maxlength="200" data-copy-placeholder="analysis.reasonPlaceholder" data-workspace-action placeholder="You may leave this blank"></label><div class="button-row"><button id="cancel-selection-exclusion" data-copy="common.cancel" data-ui-action="quiet">Cancel</button><button id="apply-selection-exclusion" data-workspace-action data-copy="analysis.applyExclusion" data-ui-action="primary">Exclude</button></div></div>
+      <div id="column-filter-panel" class="column-filter-panel" popover="auto" role="dialog" data-copy-aria-label="accessibility.columnFilter" aria-label="Column filter"></div>
+      <div id="calculation-menu" class="column-filter-panel calculation-menu" popover="auto" role="dialog" data-copy-aria-label="accessibility.calculation" aria-label="Calculated column"></div>
+      <dialog id="calculation-dialog" class="ui-dialog calculation-dialog" data-dialog-size="compact" aria-labelledby="calculation-title">
+        <form class="ui-dialog-form" novalidate>
+          <header class="ui-dialog-header"><h2 class="ui-dialog-title" id="calculation-title"></h2></header><div class="ui-dialog-body">
+          <div data-calculation-fields><div class="calculation-names"><label><span data-copy="calculation.name">Column name</span><input name="columnName" maxlength="60" required></label><div class="calculation-unit"><div class="help-action"><label for="calculation-unit" data-copy="calculation.unit">Unit (optional)</label></div><input id="calculation-unit" name="unit" maxlength="30"></div></div>
+          <div class="calculation-operand" data-operand="lhs"><span>A</span><select data-kind data-copy-aria-label="accessibility.inputAKind" aria-label="Input A type"><option value="column" data-copy="calculation.column">Data column</option><option value="constant" data-copy="calculation.number">Number</option></select><select data-column data-copy-aria-label="accessibility.inputAColumn" aria-label="Input A column"></select><input data-value type="number" step="any" data-copy-aria-label="accessibility.inputANumber" hidden aria-label="Input A number"></div>
+          <label class="calculation-operation"><span data-copy="calculation.operation">Operation</span><select name="op" data-copy-aria-label="accessibility.calculationOperation" aria-label="Calculation operation"><option value="+">＋</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option><option value="^" data-copy="calculation.power">Power (Aᴮ)</option></select></label>
+          <div class="calculation-operand" data-operand="rhs"><span>B</span><select data-kind data-copy-aria-label="accessibility.inputBKind" aria-label="Input B type"><option value="column" data-copy="calculation.column">Data column</option><option value="constant" data-copy="calculation.number">Number</option></select><select data-column data-copy-aria-label="accessibility.inputBColumn" aria-label="Input B column"></select><input data-value type="number" step="any" data-copy-aria-label="accessibility.inputBNumber" hidden aria-label="Input B number"></div>
+          </div>
+          <div class="calculation-preview"><p data-expression></p><p data-substitution hidden></p><table data-copy-aria-label="accessibility.calculationPreview" aria-label="Calculation preview"><thead><tr><th data-copy="calculation.sampleId">Number</th><th data-copy="calculation.inputA">Input A</th><th data-copy="calculation.inputB">Input B</th><th data-copy="calculation.result">Result</th></tr></thead><tbody data-preview></tbody></table><p data-empty hidden data-copy="calculation.empty">No analysis data available for preview.</p></div>
+          <p data-error class="calculation-editor-error" role="status"></p>
+          </div><footer class="ui-dialog-footer"><div class="ui-dialog-actions"><button type="button" data-cancel data-copy="common.cancel">Cancel</button><button type="submit" data-copy="calculation.add" data-ui-action="primary">Add column</button></div></footer>
+        </form>
+      </dialog>
+      <details class="event-log"><summary data-copy="common.events">Notes and events</summary><ol id="analysis-events"></ol></details>
+    </section>
+</main><dialog id="connection-troubleshooting" class="ui-dialog connection-troubleshooting" aria-labelledby="connection-troubleshooting-title">
+  <header class="ui-dialog-header"><div><p class="ui-dialog-label" data-shell="connectionHelp">Connection help</p><h2 id="connection-troubleshooting-title" class="ui-dialog-title" tabindex="-1" data-shell="troubleTitle">Having trouble connecting your micro:bit?</h2></div><form method="dialog" class="ui-dialog-dismiss"><button type="submit" class="ui-dialog-close" data-shell-aria-label="closeConnectionHelp" aria-label="Close connection help">✕</button></form></header>
+  <div class="ui-dialog-body">
+  <section><h3 data-shell="boardMissing">Can't see your micro:bit in the list?</h3><p data-shell="boardPower">Check that the board is on and near the computer. If you just disconnected it, wait a moment and search again.</p></section>
+  <section><h3 data-shell="otherConnection">Is it connected somewhere else?</h3><p data-shell="closeOtherApps">Close other tabs or apps using the micro:bit and try again.</p></section>
+  <section><h3 data-shell="stillDisconnected">Still unable to connect?</h3><p data-shell-phrase="resetBoard">Press the <strong>reset button</strong> on the back of the micro:bit once, or disconnect both USB and battery power, <strong>reconnect the power</strong>, and try again.</p>
+    <figure><img src="assets/static/reset-e29a9b90dd5a2125.png" data-shell-alt="resetAlt" alt="Back of a micro:bit V2. An arrow marks the reset button between the USB port and battery connector." width="1440" height="600" loading="lazy" decoding="async"><figcaption data-shell="resetCaption">Reset button on the back of the micro:bit</figcaption></figure>
+  </section>
+  </div>
+  <footer class="ui-dialog-footer"><form method="dialog" class="ui-dialog-actions"><button type="submit" data-shell="close">Close</button></form></footer>
+</dialog>
+<dialog id="installation-troubleshooting" class="ui-dialog connection-troubleshooting" aria-labelledby="installation-troubleshooting-title">
+  <header class="ui-dialog-header"><h2 id="installation-troubleshooting-title" class="ui-dialog-title" tabindex="-1" data-shell="usbHelp">USB installation help</h2><form method="dialog" class="ui-dialog-dismiss"><button type="submit" class="ui-dialog-close" data-shell-aria-label="closeInstallHelp" aria-label="Close installation help">✕</button></form></header>
+  <div class="ui-dialog-body">
+    <section><h3 data-shell="usbMissing">My board is missing from the list</h3><p data-shell="usbCable">Connect your micro:bit V2 using a USB data cable. A charge-only cable cannot install programs. Try another USB port or data cable.</p></section>
+    <section><h3 data-shell="usbInstallFails">My board connects but the installation fails</h3><p data-shell="usbRelease">Disconnect other tabs or programs using the board, then try again. If an installation is running, wait for it to finish or show an error.</p></section>
+    <section><h3 data-shell="programFails">My board does not work after installation</h3><p data-shell="fullInstall">Reconnect Bluetooth and turn your board off and on. If it still does not work, connect it via USB and reinstall the full program.</p><button type="button" id="recover-program" data-shell="usbRecovery">Reinstall via USB</button></section>
+    <section><h3 data-shell="alternativeInstall">I want to install the program another way</h3><p data-shell-phrase="driveInstall">If your computer shows the board as a <strong>MICROBIT drive</strong>, copy the program file onto it. Downloading the file to a phone or tablet alone does not install it.</p>
+      <p id="installation-program-name"></p>
+      <ol><li data-shell="downloadStep">Use the button below to download the program for your selected sensor.</li><li data-shell-phrase="copyHex">Connect your micro:bit V2 to the computer via USB and <strong>copy the downloaded .hex file to the MICROBIT drive</strong>.</li><li data-shell-phrase="afterCopy">Wait for the copy to finish and the board to restart. Close this window and choose “<strong>The correct program is already installed</strong>”. In the next step, check the Bluetooth connection and look for new readings.</li></ol>
+      <p data-shell="driveMissing">If the drive does not appear, check the cable and USB connection.</p>
+      <button type="button" id="download-program" data-shell="downloadProgram">Download program file</button><p id="installation-download-blocked" class="lab-note" hidden data-shell="downloadBlocked">Finish recording, save your work, and disconnect the device. Then open the preparation screen of a real experiment to download the file.</p>
+      <p id="installation-download-status" role="status"></p>
+    </section>
+  </div>
+  <footer class="ui-dialog-footer"><form method="dialog" class="ui-dialog-actions"><button type="submit" data-shell="close">Close</button></form></footer>
+</dialog>
+<dialog id="leave-dialog" class="ui-dialog" data-dialog-size="compact" aria-labelledby="leave-dialog-title" aria-describedby="leave-dialog-note"><form method="dialog" class="ui-dialog-form">
+  <header class="ui-dialog-header"><h2 id="leave-dialog-title" class="ui-dialog-title" data-copy="dialogs.leaveTitle">Save this experiment?</h2></header>
+  <div class="ui-dialog-body"><p id="leave-dialog-note" class="ui-dialog-description" data-copy="dialogs.leaveNote">Your current measurements and analysis will be saved before continuing.</p></div>
+  <footer class="ui-dialog-footer"><div class="ui-dialog-actions"><button value="cancel" autofocus data-copy="dialogs.stay">Stay in this experiment</button><button id="leave-save" value="save" data-ui-action="primary"></button></div></footer>
+</form></dialog>
+<dialog id="csv-mapping" class="ui-dialog" aria-labelledby="csv-mapping-title"><form method="dialog" class="ui-dialog-form">
+  <header class="ui-dialog-header"><h2 id="csv-mapping-title" class="ui-dialog-title" tabindex="-1" autofocus data-copy="dialogs.csvTitle">Check CSV columns</h2></header>
+  <div class="ui-dialog-body"><p class="ui-dialog-description" data-copy="dialogs.csvNote">Choose the columns and units to import. Data without time information can also be imported.</p><div id="csv-columns"></div></div>
+  <footer class="ui-dialog-footer"><div class="ui-dialog-actions"><button value="cancel" data-copy="common.cancel">Cancel</button><button value="apply" data-copy="dialogs.import" data-ui-action="primary">Import with these settings</button></div></footer>
+</form></dialog>
+<noscript data-shell="needsJavaScript">Enable JavaScript to use this app.</noscript></body></html>
+
+

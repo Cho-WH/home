@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 554" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif" fill="#19394e" lang="en" xml:lang="en">
+  <title id="title">Turntable motion and the two sensor traces</title>
+  <desc id="desc">The board and battery rotate on a level disc past a fixed magnet. The plots share a time axis and have different vertical scales. The shaded interval shows steady rotation. The acceleration magnitude stays nearly constant and the magnetic field peaks are evenly spaced in time.</desc>
+  <defs>
+    <linearGradient id="platter" x2=".32" y2="1">
+      <stop stop-color="#effbfc"/>
+      <stop offset="1" stop-color="#bbdfe6"/>
+    </linearGradient>
+    <path id="pulse" d="M-15 0 C-6 0 -6 -1 -3 -23 C-2 -36 -1 -44 0 -44 C2 -44 3 -30 4 -20 C6 -2 8 0 15 0"/>
+  </defs>
+  <rect width="640" height="554" rx="16" fill="#fbfcfc"/>
+  <!-- Perspective view. The magnet and its stand are outside the swept disc. -->
+  <g stroke="#35576a" stroke-width="3" stroke-linejoin="round">
+    <path d="M215 160 H249 V191 Q232 199 215 191 Z" fill="#8ba8b7"/>
+    <path d="M78 117 A155 58 0 0 1 388 117 V130 A155 58 0 0 1 78 130 Z" fill="#9dc4cf"/>
+    <ellipse cx="233" cy="117" rx="155" ry="58" fill="url(#platter)"/>
+    <ellipse cx="233" cy="117" rx="120" ry="43" stroke="#91bdc9" stroke-width="1.5" fill="none" stroke-dasharray="4 6"/>
+    <ellipse cx="233" cy="117" rx="6" ry="4" fill="#35576a"/>
+    <path d="M179 91 Q184 126 279 119 M179 87 Q187 119 279 113" fill="none" stroke="#9c594b" stroke-width="2.5"/>
+    <g transform="matrix(.92,-.09,.34,.71,143,72)">
+      <rect x="0" y="0" width="71" height="38" rx="5" fill="#405560"/>
+      <g fill="#f3c173" stroke="#a87943" stroke-width="1.3">
+        <rect x="6" y="4" width="57" height="12" rx="4"/>
+        <rect x="6" y="21" width="57" height="12" rx="4"/>
+      </g>
+      <path d="M14 5 V15 M53 22 V32" stroke="#ffdfad" stroke-width="4"/>
+    </g>
+    <g transform="matrix(.94,-.13,.31,.78,263,108)">
+      <path d="M0 4 Q0 0 5 0 H57 Q64 0 64 6 V39 H0 Z" fill="#345065"/>
+      <rect x="26" y="-3" width="11" height="7" rx="1" fill="#cad5d9" stroke-width="1.3"/>
+      <rect x="23" y="10" width="17" height="14" rx="2" fill="#172f42" stroke-width="1.3"/>
+      <path d="M26 14 H37 M26 20 H37" stroke="#b87370" stroke-width="2.5" stroke-dasharray="2 2"/>
+      <g fill="#b1c4cb" stroke-width="1.2"><circle cx="10" cy="16" r="4"/><circle cx="53" cy="16" r="4"/></g>
+      <path d="M5 34 H59" stroke="#edbd68" stroke-width="7" stroke-dasharray="9 2"/>
+    </g>
+    <path d="M421 133 V172 H406 L401 180 H447 L441 172 H432 V133" fill="#aebfc5"/>
+    <path d="M409 112 L439 108 L448 116 L417 121 Z" fill="#cc8580"/>
+    <path d="M409 112 L417 121 V139 L409 130 Z" fill="#9e5550"/>
+    <path d="M417 121 L448 116 V133 L417 139 Z" fill="#bd645b"/>
+    <path d="M432 119 L448 116 V133 L432 136 Z" fill="#89b6cd" stroke-width="1.6"/>
+  </g>
+  <g fill="none" stroke="#087975" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M222 44 Q271 33 312 51 M302 40 L313 51 L298 53"/>
+  </g>
+  <g fill="none" stroke="#637c88" stroke-width="1.7">
+    <path d="M67 43 H131 L157 73"/>
+    <path d="M318 127 L350 169 V180"/>
+    <path d="M444 108 L465 79 H477"/>
+  </g>
+  <g font-size="21" font-weight="600">
+    <text x="35" y="36">Battery</text>
+    <text x="350" y="202" text-anchor="middle">Board</text>
+    <text x="481" y="85">Fixed magnet</text>
+  </g>
+  <path d="M32 210 H608" stroke="#d4e1e4" stroke-width="2"/>
+  <!-- Both plots share time coordinates. Each row uses its own vertical scale. -->
+  <rect x="217" y="263" width="216" height="219" rx="2" fill="#d9efed"/>
+  <g fill="none" stroke="#7ba9a5" stroke-dasharray="4 5" stroke-width="1.5">
+    <path d="M217 263 V342 M217 391 V482 M433 263 V482"/>
+  </g>
+  <g font-size="24" font-weight="650">
+    <text x="36" y="248">Acceleration magnitude</text>
+    <text x="36" y="379" fill="#a24d25">Magnetic field magnitude</text>
+  </g>
+  <g stroke="#95aab3" stroke-width="1.6" fill="none"><path d="M38 270 V336 H600 M38 397 V467 H600"/></g>
+  <path d="M42 322 H77 C106 322 121 318 146 306 S184 283 205 280 Q212 279 217 280 C232 282 246 278 259 280 S290 279 305 280 S336 278 350 280 S382 279 397 280 S422 279 433 280 C452 280 466 285 486 295 S540 322 575 322 H596" fill="none" stroke="#245771" stroke-width="4.8" stroke-linecap="round"/>
+  <g transform="translate(0 453)" stroke="#b6532a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M42 0 H87 M137 0 H156 M192 0 H202 M232 0 H238 M268 0 H274 M304 0 H310 M340 0 H346 M376 0 H382 M412 0 H418 M448 0 H462 M498 0 H519 M567 0 H599"/>
+    <use href="#pulse" transform="translate(112) scale(1.67 1)"/>
+    <use href="#pulse" transform="translate(174) scale(1.2 1)"/>
+    <use href="#pulse" x="217"/><use href="#pulse" x="253"/><use href="#pulse" x="289"/>
+    <use href="#pulse" x="325"/><use href="#pulse" x="361"/><use href="#pulse" x="397"/><use href="#pulse" x="433"/>
+    <use href="#pulse" transform="translate(480) scale(1.2 1)"/>
+    <use href="#pulse" transform="translate(543) scale(1.6 1)"/>
+  </g>
+  <path d="M217 478 V486 H433 V478" fill="none" stroke="#087975" stroke-width="2.5"/>
+  <g font-size="23"><text x="325" y="517" text-anchor="middle" fill="#086c67" font-weight="700">Steady rotation</text><text x="600" y="499" text-anchor="end">Time</text></g>
+</svg>

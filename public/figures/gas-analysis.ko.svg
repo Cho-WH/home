@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 510" role="img" aria-labelledby="title desc" lang="ko" xml:lang="ko">
+  <title id="title">선택한 구간의 온도와 압력 분석</title>
+  <desc id="desc">시간 그래프에서 두 손잡이 사이의 자료를 선택합니다. 온도와 절대압력의 측정점에 맞춘 추세선을 점선으로 연장하면 압력이 0 hPa인 지점에서 가로축과 만납니다.</desc>
+  <defs>
+    <clipPath id="selected"><rect x="166" y="68" width="283" height="64"/></clipPath>
+    <path id="series" d="M36 119L57 120L68 116L79 117L93 113L110 115L126 110L140 112L155 111L170 108L182 109L196 104L208 105L221 101L232 103L248 98L261 100L271 97L290 98L308 93L316 94L329 91L344 92L354 87L364 89L382 86L393 88L405 84L416 86L431 80L447 83L464 78L478 79L495 75L508 77L518 74L534 76L548 73L563 75L578 72L594 73L604 71"/>
+  </defs>
+  <rect width="640" height="510" rx="20" fill="#f9fbf8"/>
+  <g font-family="system-ui, 'Malgun Gothic', sans-serif" fill="#25434a">
+    <text x="32" y="47" font-size="28" font-weight="680">분석할 구간 선택</text>
+    <rect x="32" y="64" width="576" height="69" rx="7" stroke="#a6b9b9" stroke-width="2" fill="#fff"/>
+    <path d="M166 65H449V132H166Z" fill="#d6ece8"/>
+    <g fill="none" stroke-linejoin="round">
+      <use href="#series" stroke="#9eb5b7" stroke-width="3.5"/>
+      <use href="#series" clip-path="url(#selected)" stroke="#236f73" stroke-width="4"/>
+    </g>
+    <g fill="#277477"><rect x="160" y="64" width="12" height="69" rx="6"/><rect x="443" y="64" width="12" height="69" rx="6"/></g>
+    <path d="M166 88v22m283-22v22" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    <rect x="32" y="153" width="576" height="279" rx="10" fill="#fff" stroke="#d4e0dc" stroke-width="1.8"/>
+    <text x="52" y="190" font-size="24" font-weight="600">절대압력 (hPa)</text>
+    <g fill="none" stroke="#e1e8e5" stroke-width="1.5"><path d="M72 236h514M72 281h514M72 327h514"/></g>
+    <path d="M71 208v166h518" fill="none" stroke="#546d73" stroke-width="2.5"/>
+    <text x="62" y="381" font-size="21" text-anchor="end">0</text>
+    <path d="M109 374L487 235.7" fill="none" stroke="#398184" stroke-width="3.5" stroke-dasharray="10 7"/>
+    <path d="M487 235.7L587 199" fill="none" stroke="#17686b" stroke-width="3.5"/>
+    <g fill="#247579"><circle cx="488" cy="234.3" r="2.7"/><circle cx="491" cy="237.2" r="2.7"/><circle cx="496" cy="229.4" r="2.7"/><circle cx="500" cy="232.9" r="2.7"/><circle cx="504" cy="233.4" r="2.7"/><circle cx="507" cy="225.3" r="2.7"/><circle cx="509" cy="228.6" r="2.7"/><circle cx="514" cy="221.8" r="2.7"/><circle cx="515" cy="227.4" r="2.7"/><circle cx="518" cy="228.3" r="2.7"/><circle cx="522" cy="222.8" r="2.7"/><circle cx="525" cy="218.7" r="2.7"/><circle cx="529" cy="222.3" r="2.7"/><circle cx="532" cy="218.2" r="2.7"/><circle cx="534" cy="221.5" r="2.7"/><circle cx="537" cy="213.4" r="2.7"/><circle cx="540" cy="217.3" r="2.7"/><circle cx="544" cy="212.8" r="2.7"/><circle cx="547" cy="217.7" r="2.7"/><circle cx="549" cy="210.0" r="2.7"/><circle cx="552" cy="211.9" r="2.7"/><circle cx="555" cy="208.8" r="2.7"/><circle cx="559" cy="212.3" r="2.7"/><circle cx="562" cy="206.2" r="2.7"/><circle cx="564" cy="208.5" r="2.7"/><circle cx="566" cy="202.7" r="2.7"/><circle cx="570" cy="208.3" r="2.7"/><circle cx="572" cy="204.5" r="2.7"/><circle cx="575" cy="205.4" r="2.7"/><circle cx="578" cy="201.3" r="2.7"/><circle cx="582" cy="203.9" r="2.7"/><circle cx="584" cy="200.2" r="2.7"/></g>
+    <circle cx="109" cy="374" r="8" fill="#fff" stroke="#ae7130" stroke-width="4"/>
+    <path d="M112 386l10 15h11" fill="none" stroke="#af773c" stroke-width="2"/>
+    <text x="139" y="409" fill="#875825" font-size="22" font-weight="600">P = 0 hPa</text>
+    <text x="588" y="410" font-size="24" font-weight="600" text-anchor="end">온도 (°C)</text>
+    <g fill="#357d76"><rect x="32" y="456" width="54" height="30" rx="15"/><rect x="327" y="456" width="54" height="30" rx="15"/></g>
+    <g fill="#fff"><circle cx="71" cy="471" r="10.6"/><circle cx="366" cy="471" r="10.6"/></g>
+    <g font-size="23" font-weight="600">
+      <text x="98" y="479">추세선 표시</text>
+      <text x="393" y="479">x축까지 연장</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,202 @@
+<!--
+  Adapted from phyphox Inclination at commit 992afc3d6bd4ad27791dc6563f2336ae1c8a85e0.
+  https://github.com/phyphox/phyphox-experiments/blob/992afc3d6bd4ad27791dc6563f2336ae1c8a85e0/inclination.phyphox
+  Copyright 2016 Dr. Sebastian Staacks, 2nd Institute of Physics, RWTH Aachen University.
+  SPDX-License-Identifier: GPL-3.0-only
+  Modified 2026-11-19 for MicrobitLab: Korean labels and connection guidance,
+  with the upstream icon and multilingual translations omitted.
+-->
+<phyphox version="1.14" locale="ko">
+  <title>기울기</title>
+  <category>스마트폰 센서 실험실</category>
+  <description>내장 가속도 센서로 스마트폰의 기울기를 측정합니다. 스마트폰을 표면에 올려놓고 움직임이 멈추면 각도를 읽으세요. 다른 기기에서 측정값을 보려면 메뉴에서 원격 접근을 허용하세요.</description>
+  <translations>
+    <translation locale="en">
+      <title>Inclination</title>
+      <category>Smartphone Sensor Lab</category>
+      <description>Use the built-in accelerometer to measure inclination. Place the phone on a surface and read the angles after it stops moving. To view live readings on a tablet or laptop on the same network, enable remote access in the menu.</description>
+      <link label="phyphox 실험 설명" translation="phyphox">https://phyphox.org/wiki/index.php?title=Experiment:_Inclination</link>
+      <string original="시간">Time</string>
+      <string original="눕힌 자세">Face up</string>
+      <string original="상하 기울기">Pitch</string>
+      <string original="각도">Angle</string>
+      <string original="좌우 기울기">Roll</string>
+      <string original="스마트폰을 눕힌 자세를 기준으로 상하와 좌우의 기울기를 읽어요.">Read pitch and roll relative to the phone lying flat.</string>
+      <string original="세로 자세">Portrait</string>
+      <string original="스마트폰을 세로로 세운 자세를 기준으로 상하와 좌우의 기울기를 읽어요.">Read pitch and roll relative to the phone standing in portrait orientation.</string>
+      <string original="가로 자세">Landscape</string>
+      <string original="스마트폰을 가로로 세운 자세를 기준으로 상하와 좌우의 기울기를 읽어요.">Read pitch and roll relative to the phone standing in landscape orientation.</string>
+      <string original="경사면">Slope</string>
+      <string original="경사각">Slope angle</string>
+      <string original="경사 방향 각도">Uphill direction angle</string>
+      <string original="스마트폰을 화면이 위로 향하게 표면에 올려놓으세요. 경사각은 수평면과 이루는 각도이고, 경사 방향 각도는 스마트폰을 기준으로 기울어진 방향을 나타내요.">Place the phone screen up on a surface. Slope angle measures inclination from the horizontal. Uphill direction angle gives the direction of the slope relative to the phone.</string>
+    </translation>
+  </translations>
+  <link label="phyphox 실험 설명">https://phyphox.org/wiki/index.php?title=Experiment:_Inclination</link>
+  <data-containers>
+    <container size="1">accX</container>
+    <container size="1">accY</container>
+    <container size="1">accZ</container>
+    <container size="1">accT</container>
+    <container size="0">tiltFlatUD</container>
+    <container size="0">tiltFlatLR</container>
+    <container size="0">tiltUprightUD</container>
+    <container size="0">tiltUprightLR</container>
+    <container size="0">tiltSideUD</container>
+    <container size="0">tiltSideLR</container>
+    <container size="0">angle</container>
+    <container size="0">anglePlane</container>
+    <container size="0">t</container>
+  </data-containers>
+  <input>
+    <sensor type="accelerometer" rate="2" average="true">
+      <output component="x">accX</output>
+      <output component="y">accY</output>
+      <output component="z">accZ</output>
+      <output component="t">accT</output>
+    </sensor>
+  </input>
+  <views>
+    <view label="눕힌 자세">
+      <graph label="상하 기울기" timeOnX="true" labelX="시간" unitX="s" labelY="각도" unitY="°" partialUpdate="true" style="lines">
+        <input axis="x">t</input>
+        <input axis="y">tiltFlatUD</input>
+      </graph>
+      <value label="상하 기울기" size="2" precision="2" scientific="false" unit="°">
+        <input>tiltFlatUD</input>
+      </value>
+      <separator height="1"/>
+      <graph label="좌우 기울기" timeOnX="true" labelX="시간" unitX="s" labelY="각도" unitY="°" partialUpdate="true" style="lines">
+        <input axis="x">t</input>
+        <input axis="y">tiltFlatLR</input>
+      </graph>
+      <value label="좌우 기울기" size="2" precision="2" scientific="false" unit="°">
+        <input>tiltFlatLR</input>
+      </value>
+      <info label="스마트폰을 눕힌 자세를 기준으로 상하와 좌우의 기울기를 읽어요."/>
+    </view>
+    <view label="세로 자세">
+      <graph label="상하 기울기" timeOnX="true" labelX="시간" unitX="s" labelY="각도" unitY="°" partialUpdate="true" style="lines">
+        <input axis="x">t</input>
+        <input axis="y">tiltUprightUD</input>
+      </graph>
+      <value label="상하 기울기" size="2" precision="2" scientific="false" unit="°">
+        <input>tiltUprightUD</input>
+      </value>
+      <separator height="1"/>
+      <graph label="좌우 기울기" timeOnX="true" labelX="시간" unitX="s" labelY="각도" unitY="°" partialUpdate="true" style="lines">
+        <input axis="x">t</input>
+        <input axis="y">tiltUprightLR</input>
+      </graph>
+      <value label="좌우 기울기" size="2" precision="2" scientific="false" unit="°">
+        <input>tiltUprightLR</input>
+      </value>
+      <info label="스마트폰을 세로로 세운 자세를 기준으로 상하와 좌우의 기울기를 읽어요."/>
+    </view>
+    <view label="가로 자세">
+      <graph label="상하 기울기" timeOnX="true" labelX="시간" unitX="s" labelY="각도" unitY="°" partialUpdate="true" style="lines">
+        <input axis="x">t</input>
+        <input axis="y">tiltSideUD</input>
+      </graph>
+      <value label="상하 기울기" size="2" precision="2" scientific="false" unit="°">
+        <input>tiltSideUD</input>
+      </value>
+      <separator height="1"/>
+      <graph label="좌우 기울기" timeOnX="true" labelX="시간" unitX="s" labelY="각도" unitY="°" partialUpdate="true" style="lines">
+        <input axis="x">t</input>
+        <input axis="y">tiltSideLR</input>
+      </graph>
+      <value label="좌우 기울기" size="2" precision="2" scientific="false" unit="°">
+        <input>tiltSideLR</input>
+      </value>
+      <info label="스마트폰을 가로로 세운 자세를 기준으로 상하와 좌우의 기울기를 읽어요."/>
+    </view>
+    <view label="경사면">
+      <graph label="경사각" timeOnX="true" labelX="시간" unitX="s" labelY="각도" unitY="°" partialUpdate="true" style="lines">
+        <input axis="x">t</input>
+        <input axis="y">angle</input>
+      </graph>
+      <value label="경사각" size="2" precision="2" scientific="false" unit="°">
+        <input>angle</input>
+      </value>
+      <separator height="1"/>
+      <graph label="경사 방향 각도" timeOnX="true" labelX="시간" unitX="s" labelY="각도" unitY="°" partialUpdate="true" style="lines">
+        <input axis="x">t</input>
+        <input axis="y">anglePlane</input>
+      </graph>
+      <value label="경사 방향 각도" size="2" precision="2" scientific="false" unit="°">
+        <input>anglePlane</input>
+      </value>
+      <info label="스마트폰을 화면이 위로 향하게 표면에 올려놓으세요. 경사각은 수평면과 이루는 각도이고, 경사 방향 각도는 스마트폰을 기준으로 기울어진 방향을 나타내요."/>
+    </view>
+  </views>
+  <analysis sleep="0.5">
+    <formula formula="atan2([1_],[2_])*57.29577951">
+      <input clear="false">accY</input>
+      <input clear="false">accZ</input>
+      <output clear="false">tiltFlatUD</output>
+    </formula>
+    <formula formula="atan2([1_],[2_])*57.29577951">
+      <input clear="false">accX</input>
+      <input clear="false">accZ</input>
+      <output clear="false">tiltFlatLR</output>
+    </formula>
+    <formula formula="atan2([1_],[2_])*57.29577951">
+      <input clear="false">accZ</input>
+      <input clear="false">accY</input>
+      <output clear="false">tiltUprightUD</output>
+    </formula>
+    <formula formula="atan2([1_],[2_])*57.29577951">
+      <input clear="false">accX</input>
+      <input clear="false">accY</input>
+      <output clear="false">tiltUprightLR</output>
+    </formula>
+    <formula formula="atan2([1_],[2_])*57.29577951">
+      <input clear="false">accY</input>
+      <input clear="false">accX</input>
+      <output clear="false">tiltSideUD</output>
+    </formula>
+    <formula formula="atan2([1_],[2_])*57.29577951">
+      <input clear="false">accZ</input>
+      <input clear="false">accX</input>
+      <output clear="false">tiltSideLR</output>
+    </formula>
+    <formula formula="atan2(sqrt([1_]*[1_]+[2_]*[2_]),[3_])*57.29577951">
+      <input clear="false">accX</input>
+      <input clear="false">accY</input>
+      <input clear="false">accZ</input>
+      <output clear="false">angle</output>
+    </formula>
+    <formula formula="atan2([1_],[2_])*57.29577951">
+      <input clear="false">accX</input>
+      <input clear="false">accY</input>
+      <output clear="false">anglePlane</output>
+    </formula>
+    <append>
+      <input clear="false">accT</input>
+      <output clear="false">t</output>
+    </append>
+  </analysis>
+  <export>
+    <set name="눕힌 자세">
+      <data name="Time (s)">t</data>
+      <data name="Tilt up/down (deg)">tiltFlatUD</data>
+      <data name="Tilt left/right (deg)">tiltFlatLR</data>
+    </set>
+    <set name="세로 자세">
+      <data name="Time (s)">t</data>
+      <data name="Tilt up/down (deg)">tiltUprightUD</data>
+      <data name="Tilt left/right (deg)">tiltUprightLR</data>
+    </set>
+    <set name="가로 자세">
+      <data name="Time (s)">t</data>
+      <data name="Tilt up/down (deg)">tiltSideUD</data>
+      <data name="Tilt left/right (deg)">tiltSideLR</data>
+    </set>
+    <set name="경사면">
+      <data name="Time (s)">t</data>
+      <data name="Inclination (deg)">angle</data>
+      <data name="Rotation (deg)">anglePlane</data>
+    </set>
+  </export>
+</phyphox>

@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ko" data-lab-variant="smartphone" data-visual-theme="luminous" data-app-state="loading"><head><base href="../../../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>// Runs before app startup: no experiment, connection or analytics state exists yet.
+(() => {
+  const base = new URL('.', document.baseURI);
+  const current = new URL(location.href);
+  if (document.documentElement.lang === 'en' || current.searchParams.get('lang') === 'ko') return;
+  let preferred;
+  try { preferred = localStorage.getItem('sensor-lab:language:' + base.pathname); } catch { /* Browser preference remains available. */ }
+  const language = (navigator.languages?.[0] || navigator.language || 'ko').toLowerCase().split('-')[0];
+  const locale = preferred === 'ko' || preferred === 'en' ? preferred : language === 'ko' ? 'ko' : 'en';
+  if (locale !== 'en' || !current.pathname.startsWith(base.pathname)) return;
+  current.pathname = base.pathname + 'en/' + current.pathname.slice(base.pathname.length);
+  document.documentElement.dataset.languageRedirect = 'true';
+  location.replace(current.href);
+})();
+</script>
+<title>음향 진동수와 주기 · 센서 실험실</title>
+<meta name="description" content="일정한 높이의 단일음을 듣고 진동수(Hz)와 주기(s)를 측정해요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" data-shell-content="siteName" content="센서 실험실">
+<meta property="og:title" content="음향 진동수와 주기 · 센서 실험실">
+<meta property="og:description" content="일정한 높이의 단일음을 듣고 진동수(Hz)와 주기(s)를 측정해요.">
+<meta property="og:url" content="https://lab.sco.pe.kr/smartphone/sensors/audio-frequency/">
+<meta property="og:image" content="https://lab.sco.pe.kr/public/assets/branding/sensor-lab-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-shell-content="socialAlt" content="측정에서 발견까지 문구와 micro:bit 센서 실험실 아이콘, 사진처럼 겹쳐진 장비 준비·측정·분석 화면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="음향 진동수와 주기 · 센서 실험실">
+<meta name="twitter:description" content="일정한 높이의 단일음을 듣고 진동수(Hz)와 주기(s)를 측정해요.">
+<meta name="twitter:image" content="https://lab.sco.pe.kr/public/assets/branding/sensor-lab-social.png">
+<meta name="twitter:image:alt" data-shell-content="twitterAlt" content="micro:bit 센서 실험실 — 측정에서 발견까지, 준비·측정·분석 화면">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/static/sensor-lab-favicon-16-6aeb8ec33eb5b7d5.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/static/sensor-lab-favicon-32-b45fef171e3ec789.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/static/sensor-lab-favicon-96-3a3e3cf00025dfca.png?v=2">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/static/sensor-lab-favicon-2545d0c568f86694.svg?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/static/sensor-lab-home-180-fce0a129fd142d2b.png">
+<link rel="manifest" href="public/manifest.json">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link data-app-font rel="preload" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2" as="font" type="font/woff2" crossorigin><link data-app-font rel="preload" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2" as="font" type="font/woff2" crossorigin><link data-app-font rel="preload" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin><link data-app-font rel="preload" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2" as="font" type="font/woff2" crossorigin><link data-app-font rel="preload" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2" as="font" type="font/woff2" crossorigin>
+<link data-app-style rel="stylesheet" href="assets/guide-e295f934a5a9.css">
+<link data-app-style rel="stylesheet" href="assets/luminous-eca9dbd129f2.css">
+<link data-app-style rel="stylesheet" href="assets/phone-4c9fa2090de3.css">
+<style data-startup-style>
+  #app-startup { position:fixed;z-index:100;inset:0;display:grid;align-content:center;justify-items:center;gap:20px;box-sizing:border-box;padding:24px;background:#f6f8fc;color:#0b1f3b;font:14px/1.6 system-ui,'Malgun Gothic',sans-serif;text-align:center; }
+  .startup-visual { display:grid;justify-items:center;gap:20px;animation:startup-appear 180ms ease-out 200ms both; }
+  .startup-visual img { width:48px;height:48px; }
+  .startup-progress { width:100px;height:3px;background:#dce5ef;border-radius:2px;overflow:hidden; }
+  .startup-progress::after { content:'';display:block;width:40%;height:100%;background:#587b9d;animation:startup-progress 1.6s ease-in-out infinite; }
+  #startup-message { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%); }
+  #app-startup small { position:absolute;max-width:28rem;visibility:hidden;animation:startup-recovery 0s 15s forwards; }
+  #app-startup[data-slow] #startup-message, [data-app-state=error] #startup-message { position:static;width:auto;height:auto;margin:0;clip-path:none; }
+  #app-startup[data-slow] small, [data-app-state=error] #app-startup small { position:static;visibility:visible;animation:none; }
+  [data-app-state=error] .startup-visual { display:none; }
+  [data-app-state=loading] [data-app-region] { visibility:hidden; }
+  [data-app-state=ready] [data-app-region] { animation:startup-content 180ms ease-out; }
+  [data-app-state=error] [data-app-region] { display:none!important; }
+  #app-startup[hidden] { display:none!important; }
+  @keyframes startup-content { from { opacity:.35; } to { opacity:1; } }
+  @keyframes startup-appear { from { opacity:0; } to { opacity:1; } }
+  @keyframes startup-progress { from { transform:translateX(-100%); } to { transform:translateX(350%); } }
+  @keyframes startup-recovery { to { position:static;visibility:visible; } }
+  @media(prefers-reduced-motion:reduce) { .startup-progress::after { animation:none; } .startup-visual { animation:startup-appear 0s 200ms both; } [data-app-state=ready] [data-app-region] { animation:none; } }
+</style>
+<script defer src="assets/chart.umd-142c618355d6.js"></script><script defer src="assets/idb-8.0.4.umd-84a1b83a8219.js"></script><script defer src="assets/papaparse-5.7.0.min-4d5d2d6e3282.js"></script><link rel="modulepreload" href="assets/startup-PH4GQULK.js"><link rel="modulepreload" href="assets/chunk-2SGUT5UW.js"><link rel="modulepreload" href="assets/chunk-4HMOYWEA.js"><link rel="modulepreload" href="assets/chunk-HP5EEOYD.js"><link rel="modulepreload" href="assets/chunk-7E7ZHSIB.js"><link rel="modulepreload" href="assets/chunk-7OIC5KQP.js"><script type="module" src="assets/bootstrap-6TS227UY.js"></script><link rel="canonical" href="https://lab.sco.pe.kr/smartphone/sensors/audio-frequency/"><link rel="alternate" hreflang="ko" href="https://lab.sco.pe.kr/smartphone/sensors/audio-frequency/"><link rel="alternate" hreflang="en" href="https://lab.sco.pe.kr/en/smartphone/sensors/audio-frequency/"><link rel="alternate" hreflang="x-default" href="https://lab.sco.pe.kr/smartphone/sensors/audio-frequency/"></head>
+<body><div id="app-startup" role="status"><div class="startup-visual" aria-hidden="true"><img src="assets/static/sensor-lab-light-ac601bd528c7ac39.svg" alt="" width="48" height="48"><span class="startup-progress"></span></div><p id="startup-message" data-shell="startupLoading" data-shell-data-slow-message="startupSlow" data-shell-data-error-message="startupError" data-slow-message="화면을 여는 데 시간이 걸리고 있어요." data-error-message="실험실을 열지 못했어요.">센서 실험실을 불러오는 중</p><small data-shell="startupRecovery">계속 열리지 않으면 연결 상태를 확인한 뒤 브라우저를 새로고침해 주세요.</small></div><a class="skip-link" href="#main" data-copy="common.skip">본문으로 이동</a>
+<aside class="luminous-sidebar" data-app-region inert>
+    <div class="luminous-logo"><a id="lab-home-link" class="luminous-home-link" href="smartphone/" data-local-href="smartphone/" data-shell-aria-label="phoneHome" aria-label="스마트폰 센서 실험실 홈"><span class="luminous-mark" aria-hidden="true"></span><div class="luminous-brand-text"><span class="luminous-wordmark device-wordmark" data-shell="phoneDevice">스마트폰</span><h1 data-copy="common.appName">센서 실험실</h1></div></a><div class="mobile-file-slot"></div></div>
+    <nav class="lab-nav" data-copy-aria-label="accessibility.screens" aria-label="실험 화면"><button type="button" data-view="home" aria-current="page" data-copy="navigation.home">실험 선택</button><button type="button" data-view="prepare" data-copy="navigation.prepare">장비 준비</button><button type="button" data-view="measure" data-copy="navigation.measure">측정·기록</button><button type="button" data-view="analysis" data-copy="navigation.analysis">자료 분석</button><button type="button" data-view="saved" data-copy="navigation.saved">저장된 실험</button></nav>
+    <div class="luminous-orbit" aria-hidden="true"><span></span><i></i></div><small class="luminous-signature"><span data-shell="phoneDevice">스마트폰</span> <span data-shell="signature">센서로 만나는 과학</span></small>
+  </aside>
+  <header class="lab-identity" data-app-region inert>
+    <div class="lab-brand"><p id="experiment-title"></p><span id="tour-status" class="tour-status" hidden data-shell-title="tourDescription" title="예시 장치로 기능을 체험하고 있어요. 기록은 현재 창에만 보관되며 새로고침하면 초기화됩니다." data-shell="tourState">둘러보기 상태</span><button id="show-experiment-guide" type="button" aria-haspopup="dialog" hidden><span id="experiment-guide-label"></span><span id="experiment-guide-label-compact"></span></button></div>
+    <div class="lab-status" data-copy-aria-label="accessibility.experimentStatus" aria-label="실험 상태"><span><span data-copy="common.storage">저장</span><strong id="storage-status"></strong></span></div>
+    <div class="lab-controls" id="file-tools"><button id="exit-tour" hidden data-shell="exitTour">둘러보기 종료</button><button id="open-file" data-copy="files.open">실험 파일 열기</button><input id="file-input" type="file" accept=".json,.csv" hidden><button id="retry-save" hidden data-copy="files.retry">다시 저장</button><button id="new-experiment" data-copy="files.newExperiment">새 실험 준비</button><details class="luminous-export disclosure-menu"><summary class="ui-button" aria-controls="file-save-options" data-shell="saveFile">파일 저장</summary><div id="file-save-options" class="luminous-export-options disclosure-menu-panel"><div><button id="export-json" disabled data-copy="files.json">실험 저장 · JSON</button><small data-shell="jsonHelp">측정값·사건·분석을 함께 보관</small></div><div><button id="export-csv" disabled data-copy="files.csv">원자료 CSV</button><button id="export-points-csv" hidden data-shell="pointsCsv">한 점 기록 CSV 저장</button><small data-shell="csvHelp">측정값을 표 계산 프로그램에서 열기</small></div></div></details></div>
+    <button type="button" class="luminous-settings" aria-haspopup="dialog" aria-controls="measurement-settings" data-shell="deviceSettings">장치·실험 설정</button>
+    <img class="lab-compatibility-logo" src="assets/static/works-with-phyphox-5d0001202916bc2c.svg" width="132" height="44" alt="Works with phyphox" decoding="async">
+  </header>
+<main id="main" class="lab-shell" tabindex="-1" data-app-region inert>
+<div id="global-notices"><p id="lab-error" class="lab-error" role="alert" hidden></p><p id="lab-notice" class="lab-note" role="status"></p></div>
+<aside id="connection-notice" class="connection-notice" aria-labelledby="connection-notice-title" hidden>
+  <strong id="connection-notice-title"></strong><p id="connection-notice-message"></p>
+  <div class="connection-notice-actions"><a id="connection-bluefy" href="https://apps.apple.com/kr/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener noreferrer" hidden data-shell="installBluefy">Bluefy 설치 (App Store)</a><button id="connection-copy-address" type="button" data-ui-action="quiet" data-shell="copyAddress">현재 주소 복사</button></div>
+  <p id="connection-copy-status" role="status"></p><label id="connection-copy-fallback" hidden><span data-shell="manualAddress">직접 복사할 주소</span><input id="connection-address" type="text" readonly></label>
+  <details id="connection-help"><summary data-shell="supportedBrowsers">지원 환경 안내</summary><p id="connection-help-message"></p><p data-shell="savedBrowserHelp">저장된 실험 파일은 이 브라우저에서도 열어 분석할 수 있어요.</p><div id="connection-ios-help" hidden><p data-shell="bluefyHelp">Bluefy는 Web Bluetooth를 제공하는 별도 브라우저 앱이에요. 설치 후 이 페이지의 주소를 Bluefy에서 열어 주세요. 이 실험실과의 실물 연결은 아직 확인하지 않았어요.</p><p data-shell="bluefyProgram">micro:bit에는 해당 센서 프로그램이 먼저 설치되어 있어야 해요. Bluefy 설치만으로 센서 프로그램이 설치되지는 않아요.</p><p data-shell="transferFiles">다른 브라우저에는 저장된 실험이 자동으로 옮겨지지 않아요. 필요한 자료는 실험 파일로 저장해 옮겨 주세요.</p></div></details>
+</aside>
+<div id="current-experiment" class="current-experiment" hidden><span id="current-experiment-label"></span><button id="return-current" data-copy="navigation.returnCurrent">현재 실험으로 돌아가기</button></div>
+<section data-screen="home" class="lab-home">
+    <div class="home-intro">
+      <p class="eyebrow" data-copy="common.appName">센서 실험실</p>
+      <h2 data-copy="home.title">무엇을 탐구할까요?</h2>
+      <p data-copy="home.description">센서로 자유롭게 측정하거나, 실험 활동의 안내를 따라 시작하세요.</p>
+    </div>
+    <div class="home-sensors-heading">
+      <h3 data-copy="home.sensors">센서로 측정하기</h3>
+      <p class="home-section-description" data-copy="home.sensorsDescription">측정하고 싶은 것을 골라보세요.</p>
+      <a href="lab" data-local-href="lab" class="home-lab-link"><span data-shell-phrase="otherBoard"><strong class="home-lab-highlight">마이크로비트</strong>로도 실험할 수 있어요!</span><span class="home-lab-arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div id="sensor-cards" class="experiment-cards"></div>
+    <h3 data-copy="home.activities">실험 활동 시작하기</h3>
+    <div id="activity-cards" class="experiment-cards"></div>
+    <footer class="home-footer">
+      <span class="home-footer-credit"><span data-shell="author">만든이</span> <strong>Cho-WH</strong></span>
+      <span class="home-footer-links">
+        <a href="https://sco.pe.kr/" data-shell-aria-label="portal" aria-label="과학 도구 포털 sco.pe.kr">sco.pe.kr</a>
+        
+        <span aria-hidden="true">·</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSeFQ6-D5LSpBsnNGR5puV3tYZLlMwBc7-nr1RJDmyzgQLvhUQ/viewform" target="_blank" rel="noopener noreferrer" data-shell-aria-label="feedbackTab" aria-label="의견 남기기 (새 탭)" data-shell="feedback">의견 남기기</a>
+      </span>
+      <div class="language-controls" role="group" data-shell-aria-label="language" aria-label="언어">
+  <button type="button" data-locale="ko" aria-pressed="true" lang="ko">한국어</button><span aria-hidden="true">·</span><button type="button" data-locale="en" aria-pressed="false" lang="en">English</button>
+</div>
+    </footer>
+  </section>
+  <section data-screen="preview" class="experiment-preview" hidden>
+    <header class="preview-intro">
+      <p id="preview-eyebrow" data-copy="preview.eyebrow" class="eyebrow">실험 소개</p><div class="preview-heading"><h2 id="preview-title">음향 진동수와 주기</h2></div>
+      <p id="preview-question" class="preview-question" data-copy="preview.question">소리가 높아지면 진동수와 주기는 어떻게 달라질까요?</p><p id="preview-description">일정한 높이의 단일음을 듣고 진동수(Hz)와 주기(s)를 측정해요. 여러 음이 섞이면 값이 불안정할 수 있어요.</p>
+    </header>
+    <div class="preview-layout">
+      <div class="preview-content">
+        <section class="preview-section" aria-labelledby="preview-channels-heading"><h3 id="preview-channels-heading" data-copy="preview.channelsHeading">측정할 값</h3><p id="preview-channels" class="preview-channels"><span>진동수<small> Hz</small></span><span>주기<small> s</small></span></p></section>
+        <section class="preview-section" aria-labelledby="preview-preparation-heading"><h3 id="preview-preparation-heading" data-copy="preview.preparationHeading">시작 전에 알아두세요</h3><ul id="preview-preparation"><li>스마트폰의 phyphox에서 실험을 열고 마이크 사용을 허용해요.</li><li>스마트폰과 측정값을 볼 태블릿이나 노트북을 연결해요.</li><li>한 번에 한 가지 높이의 소리를 몇 초 동안 내고, 음 높이를 바꿔 진동수와 주기를 비교해요.</li></ul></section>
+        <section class="preview-section preview-equipment" aria-labelledby="preview-equipment-heading"><h3 id="preview-equipment-heading" data-copy="preview.equipmentHeading">준비할 것</h3><ul id="preview-equipment"><li>스마트폰</li><li>태블릿 또는 노트북</li></ul></section>
+      <section id="preview-curriculum-section" class="preview-section" aria-labelledby="preview-curriculum-heading" hidden><h3 id="preview-curriculum-heading" data-copy="home.curriculumLabel">교육과정 연결</h3><p id="preview-curriculum"></p></section>
+      <p id="preview-transition-note" class="lab-note"></p>
+        <div class="lab-controls preview-actions">
+        <button id="activate-experiment" data-ui-action="accent" data-copy="preview.start">처음부터 준비하기</button>
+        <button id="activate-prepared" data-copy="preview.prepared">이미 준비했어요</button>
+        <span id="preview-tour-control" class="preview-tour-control" hidden><button id="preview-tour" type="button" data-shell="tour">둘러보기</button><button type="button" class="help-trigger" data-action-help="tour" data-shell-aria-label="tourHelp" aria-label="둘러보기 도움말">?</button></span>
+        <button id="preview-browse" data-ui-action="quiet" data-copy="preview.browse" data-view="home">다른 실험 보기</button>
+        </div>
+      </div><aside id="tool-share-inline" class="tool-share-inline" data-shell-aria-label="share" aria-label="도구 공유"></aside>
+    </div>
+  </section>
+<section data-screen="prepare" hidden><div class="preparation-heading"><div><h2 id="prepare-title" data-copy="navigation.prepare">장비 준비</h2></div><button id="to-measure" data-copy="prepare.measure" data-ui-action="secondary">측정 화면으로</button></div><div id="guide-host">
+    <section class="guide setup" data-phone-aria="setupLabel" aria-label="휴대폰 연결 준비" inert>
+      <div class="guide-top"><p class="guide-status"><span data-phyphox-title></span> <span data-phone-text="connectionStatus">· 연결 준비</span></p>
+        <button id="quick" data-guide-action="quick" type="button"><span data-phone-text="skipToAddress">주소 입력으로 바로 가기 →</span></button></div>
+      <ol class="guide-progress" data-phone-aria="stepsLabel" aria-label="준비 단계">
+        <li><button class="ui-tab" data-goto="equipment" aria-current="step"><span data-phone-text="equipment">기기 준비</span></button></li>
+        <li><button class="ui-tab" data-goto="experiment"><span data-phone-text="openExperiment">실험 열기</span></button></li>
+        <li><button class="ui-tab" data-goto="remote"><span data-phone-text="connectPhone">휴대폰 연결</span></button></li>
+      </ol>
+      <div class="guide-layout">
+        <div class="step-panel">
+          <ol class="guide-substeps" data-phone-aria="addressSteps" aria-label="휴대폰 연결 단계" data-scenes="remote address" hidden>
+            <li><button data-goto="remote"><span data-phone-text="showAddress">주소 띄우기</span></button></li><li><button data-goto="address"><span data-phone-text="connectAddress">주소 연결</span></button></li>
+          </ol>
+          <div data-scenes="equipment" id="equipment-intro">
+            <p class="step-counter"><span data-phone-text="equipmentCounter">01 / 03 · 기기 준비</span></p><h2 class="step-title" tabindex="-1"><span data-phone-text="installTitle">센서로 사용할 휴대폰에 phyphox를 설치하세요</span></h2>
+            <p class="step-description" data-phone-phrase="cameraGuide">노트북이나 태블릿에는 그래프를 볼 수 있도록 이 화면을 열어 두세요. 센서로 사용할 휴대폰의 <strong data-phone-slot data-phone-text="cameraName">기본 카메라</strong>로 설치 QR을 읽으세요. 이미 설치했다면 phyphox를 열어 주세요.</p>
+            <p class="guide-note" data-phone-equipment></p>
+          </div>
+          <figure id="install-figure" class="guide-visual phone-figure" data-scenes="equipment">
+            <figcaption><span data-phone-text="installQr">phyphox 설치 QR · Android / iPhone</span></figcaption>
+            <div id="install-qr"></div>
+            <button type="button" id="install-zoom" data-ui-action="inline-link" aria-haspopup="dialog" disabled><span data-phone-text="enlargeQr">QR 크게 보기</span></button>
+            <p id="install-qr-error" class="guide-note" role="status" hidden><span data-phone-text="installFallback">휴대폰의 앱 스토어에서 ‘phyphox’를 검색해 설치하세요.</span></p>
+            <svg class="equipment-connection" viewBox="0 0 320 88" role="img" data-phone-aria="networkDiagram" aria-label="센서로 사용할 휴대폰과 그래프를 볼 노트북이나 태블릿이 같은 Wi-Fi에 연결된 모습">
+              <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M75 33h61m48 0h42" stroke-dasharray="2 6" opacity=".65"/>
+                <rect x="35" y="7" width="30" height="49" rx="6" fill="var(--sl-stage-soft)"/>
+                <path d="M46 12h8m-7 39h6"/>
+                <rect x="232" y="11" width="55" height="38" rx="3" fill="var(--sl-stage-soft)"/>
+                <path d="M232 49l-7 6h69l-7-6Z"/>
+                <g stroke="var(--sl-stage-selection)">
+                  <path d="M39 34h5l4-9 4 16 4-9h5m177 4 7-1 5-6 6 4 8-12 6 6 7-3"/>
+                  <path d="M146 26q14-12 28 0m-23 6q9-8 18 0m-13 5q4-4 8 0"/>
+                  <circle cx="160" cy="42" r="1.4" fill="currentColor" stroke="none"/>
+                </g>
+              </g>
+              <g fill="currentColor" text-anchor="middle" font-size="13">
+                <text x="50" y="77" data-phone-text="phoneSensor">휴대폰 · 센서</text>
+                <text x="160" y="77" data-phone-text="sameWifi">같은 Wi-Fi</text>
+                <text x="260" y="77" data-phone-text="laptopGraph">노트북 · 그래프</text>
+              </g>
+            </svg>
+          </figure>
+          <div id="equipment-network" data-scenes="equipment">
+            <h3><span data-phone-text="networkTitle">두 기기를 같은 Wi-Fi에 연결하세요</span></h3>
+            <p class="step-description"><span data-phone-text="networkDescription">휴대폰과 그래프를 볼 기기에서 같은 Wi-Fi 이름을 선택하세요.</span></p>
+            <p class="guide-note"><strong><span data-phone-text="hotspotTitle">핫스팟을 쓸 수도 있어요.</span></strong> <span data-phone-text="hotspotDescription">휴대폰이나 노트북 중 한쪽에서 핫스팟을 켜세요. 다른 기기의 Wi-Fi 목록에서 핫스팟 이름을 선택하고, 핫스팟 설정에 표시된 비밀번호를 입력하세요.</span></p>
+          </div>
+          <div id="experiment" data-scenes="experiment" hidden>
+            <p class="step-counter"><span data-phone-text="experimentCounter">02 / 03 · 실험 열기</span></p><h2 class="step-title" tabindex="-1"><span data-phone-text="scanTitle">휴대폰으로 실험 QR을 읽으세요</span></h2>
+            <p class="step-description" data-phone-phrase="scanGuide">휴대폰의 phyphox에서 <strong data-phone-slot data-phone-text="scanMenu">＋ → QR 코드로 실험 추가</strong>를 누르고 아래 QR을 비추세요.</p>
+            <ul class="step-instructions" data-phone-instructions hidden></ul>
+            <div class="phone-frequency">
+              <fieldset id="phone-frequency" hidden><legend><span data-phone-text="rate">측정 빈도</span></legend><div data-frequency-choices></div></fieldset>
+              <p class="guide-note" data-frequency-hint hidden></p>
+              <div id="experiment-qr"></div>
+              <button type="button" id="zoom" data-ui-action="inline-link" aria-haspopup="dialog" disabled><span data-phone-text="enlargeQr">QR 크게 보기</span></button>
+              <p id="qr-error" class="guide-note" role="status" hidden></p>
+            </div>
+            <p class="guide-note" id="local-hint" hidden><span data-phone-text="localHint">휴대폰으로 실험 파일을 받으려면 두 기기에서 열 수 있는 네트워크 주소로 이 페이지를 여세요.</span></p>
+          </div>
+          <div data-scenes="remote" hidden>
+            <p class="step-counter"><span data-phone-text="remoteCounter">03 / 03 · 휴대폰 연결</span></p><h2 class="step-title" tabindex="-1"><span data-phone-text="remoteTitle">휴대폰에 접속 주소를 띄우세요</span></h2>
+            <ol class="step-instructions">
+              <li data-phone-phrase="menuGuide">휴대폰의 ‘<span data-phone-slot data-phyphox-title></span>’ 화면에서 더보기 메뉴를 여세요.</li>
+              <li data-phone-phrase="menuAction"><strong data-phone-slot data-menu></strong> 항목을 선택하고 안내를 확인하세요.</li>
+              <li><span data-phone-text="keepAddress">화면 아래에 숫자 주소가 보이면 그 화면을 열어 두세요.</span></li>
+            </ol>
+            <p class="guide-note" data-qr-hint></p>
+          </div>
+          <div id="address-step" data-scenes="address" hidden>
+            <p class="step-counter"><span data-phone-text="remoteCounter">03 / 03 · 휴대폰 연결</span></p><h2 class="step-title" tabindex="-1"><span data-phone-text="addressTitle">이 기기에서 주소를 연결하세요</span></h2>
+            <p class="step-description"><span data-phone-text="addressDescription">휴대폰에 표시된 숫자를 옮겨 적거나 이 기기의 카메라로 휴대폰의 주소 QR을 읽으세요.</span></p>
+            <div class="guide-device-actions"><button type="button" id="scan"><span data-phone-text="scanAddress">주소 QR 읽기</span></button></div>
+            <form id="address-form">
+              <fieldset><legend><span data-phone-text="addressLegend">휴대폰 IPv4 주소와 포트</span></legend>
+                <div class="address"><span aria-hidden="true">http://</span><div class="octets">
+                  <input data-phone-aria="firstOctet" aria-label="주소 첫째 칸" required><span>.</span><input data-phone-aria="secondOctet" aria-label="주소 둘째 칸" required><span>.</span><input data-phone-aria="thirdOctet" aria-label="주소 셋째 칸" required><span>.</span><input data-phone-aria="fourthOctet" aria-label="주소 넷째 칸" required>
+                </div><span aria-hidden="true">:</span><input id="port" placeholder="80" data-phone-aria="port" aria-label="포트"></div>
+              </fieldset>
+              <p class="guide-note"><span data-phone-text="portHint">휴대폰에 보이는 숫자만 입력하세요. 주소 끝에 포트가 없으면 마지막 칸은 비워 두세요.</span></p>
+              <details class="guide-note"><summary><span data-phone-text="multipleAddresses">휴대폰에 주소가 여러 개 떠요</span></summary><p><span data-phone-text="multipleHint">휴대폰은 Wi-Fi와 핫스팟 등 연결 경로마다 주소가 다를 수 있어요. 이 기기와 같은 네트워크의 주소를 사용하세요. 어느 주소인지 모르겠다면 하나를 입력하고, 연결되지 않으면 휴대폰에 표시된 다른 주소로 다시 시도하세요.</span></p></details>
+            </form>
+            <p id="status" class="guide-connection-status" role="status"></p>
+            <div class="guide-device-actions" id="recover" hidden><button data-goto="experiment"><span data-phone-text="backToQr">← 실험 QR 다시 보기</span></button></div>
+            <div class="guide-device-actions" id="qr-retry" hidden><button type="button"><span data-phone-text="retryQr">QR 주소로 다시 연결</span></button></div>
+          </div>
+          <div class="step-actions"><button id="back" type="button" hidden><span data-phone-text="previous">← 이전</span></button>
+            <button id="next" class="guide-forward" data-ui-action="accent" type="button"><span data-phone-text="readyOpen">준비됐어요 · 실험 열기 →</span></button>
+            <a id="experiment-file" class="ui-button installation-help-trigger" data-ui-action="help" data-scenes="experiment" download hidden><span data-phone-text="download">실험 파일 직접 다운로드</span></a>
+            <button id="phone-connect" class="guide-forward" data-ui-action="accent" form="address-form" type="submit" hidden><span data-phone-text="connect">연결</span></button>
+            <button id="phone-disconnect" type="button" hidden><span data-phone-text="cancel">연결 취소</span></button>
+          </div>
+          <details id="network-help" class="guide-power" data-scenes="address" hidden>
+            <summary><span data-phone-text="cannotConnect">같은 Wi-Fi인데 연결이 안 되나요?</span></summary>
+            <p><span data-phone-text="networkTrouble">학교 Wi-Fi에서는 기기끼리의 통신이 제한될 수 있어요. Windows 노트북은 ‘설정 → 네트워크 및 인터넷 → 모바일 핫스팟’에서 핫스팟을 켤 수 있어요. 휴대폰을 여기에 연결하거나, 휴대폰에서 핫스팟을 켜고 노트북을 연결하세요.</span></p>
+            <p><span data-phone-text="reconnectHint">연결을 바꾼 뒤에는 phyphox에 표시된 주소를 다시 확인하고 연결하세요.</span></p>
+          </details>
+          <details id="phone-sensor-help" class="guide-power" data-scenes="experiment" hidden>
+            <summary><span data-phone-text="unavailable">휴대폰에 사용할 수 없다고 나오나요?</span></summary>
+            <p class="guide-note"><span data-phone-text="unavailableHint">이 실험에 필요한 센서가 휴대폰에 없을 수 있어요. 같은 Wi-Fi에 연결한 다른 휴대폰에서 이 QR을 읽거나, 이 휴대폰으로 측정할 수 있는 다른 도구를 고르세요.</span></p>
+            <div class="guide-device-actions">
+              <button type="button" id="retry-with-phone"><span data-phone-text="anotherPhone">다른 휴대폰으로 시도</span></button>
+              <button type="button" id="choose-another-phone-tool"><span data-phone-text="anotherTool">다른 도구 고르기</span></button>
+            </div>
+          </details>
+        </div>
+        <div class="guide-visual" data-scenes="experiment remote address" hidden>
+          <figure class="phone-figure screen-guide" data-scenes="experiment remote" hidden>
+            <div class="player-header">
+              <div id="platform"></div>
+              <button type="button" id="play-guide" data-ui-action="quiet"><span data-phone-text="play">재생</span></button>
+            </div>
+            <ol class="frame-bar" data-phone-aria="selectFrame" aria-label="휴대폰 안내 장면 선택"></ol>
+            <svg class="phone-screen" viewBox="0 0 272 344" aria-hidden="true"><use></use></svg>
+            <figcaption></figcaption>
+          </figure>
+          <div data-scenes="address" hidden>
+            <figure class="phone-figure" id="address-example"><figcaption><span data-phone-text="addressExample">휴대폰 주소 입력 예시</span></figcaption>
+              <p class="example-url">http://<strong>192.168.0.37</strong>:<strong>8080</strong></p>
+              <div class="example-parts"><div><small><span data-phone-text="fourOctets">주소 네 칸</span></small><b>192 · 168 · 0 · 37</b></div><div><small><span data-phone-text="port">포트</span></small><b>8080</b></div></div>
+            </figure>
+            <div id="camera" hidden><video muted playsinline></video><div class="guide-device-actions"><button type="button" id="cancel-camera"><span data-phone-text="closeCamera">카메라 닫기</span></button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <dialog id="experiment-qr-dialog" class="ui-dialog" data-dialog-size="wide" aria-labelledby="help-title">
+      <header class="ui-dialog-header"><h2 class="ui-dialog-title" id="help-title"><span data-phone-text="readWithApp">휴대폰의 phyphox로 읽으세요</span></h2><button type="button" class="ui-dialog-close" data-phone-aria="closeHelp" aria-label="도움말 닫기">✕</button></header>
+      <div class="ui-dialog-body">
+        <p id="qr-selection"></p><div id="qr-large"></div>
+      </div>
+      <footer class="ui-dialog-footer"><div class="ui-dialog-actions"><button type="button" data-ui-action="primary"><span data-phone-text="close">닫기</span></button></div></footer>
+    </dialog>
+</div></section>
+<section data-screen="measure" class="measurement-layout" hidden>
+  <div class="luminous-heading"><div><h2 data-shell="measureTitle">측정·기록</h2></div></div>
+
+  <div class="recording-mode"><div role="group" data-copy-aria-label="point.mode" aria-label="측정 방식"><button type="button" class="ui-tab" data-recording-mode="continuous" aria-pressed="true" data-copy="point.continuous">연속 측정</button><button type="button" class="ui-tab" data-recording-mode="point" aria-pressed="false" data-copy="point.point">한 점씩 측정</button></div><div class="continuous-recording-setting"><button id="continuous-recording" type="button" role="switch" aria-checked="true" data-ui-action="quiet"><span data-copy="point.continuousSetting">연속 기록</span><span class="recording-switch" aria-hidden="true"></span></button><button type="button" class="help-trigger" data-action-help="continuousRecording" data-shell-aria-label="continuousHelp" aria-label="연속 기록 도움말">?</button></div></div>
+  <div id="wake-lock-notice"><p class="measurement-notice" role="status" hidden></p></div>
+  <div class="measurement-notice" hidden><p id="measurement-action-message" role="status"></p><p id="sample-count" class="lab-note"></p></div>
+  <div class="luminous-overview">
+    <div class="measurement-command">
+    <div class="luminous-device"><span class="device-shape handset" aria-hidden="true"></span><div class="measurement-statuses"><span class="luminous-connection measurement-status"><span data-copy="common.connection">연결</span><strong id="connection-status"></strong></span><span class="luminous-record-state measurement-status"><span data-copy="common.recording">기록</span><strong id="recording-status"></strong></span></div></div>
+    <div id="measurement-sensor-settings"></div>
+    <div class="luminous-record"><div class="lab-controls recording-controls" aria-describedby="measurement-action-message"><button id="measurement-analyze" type="button" data-ui-action="accent" hidden data-shell="analyzeData">자료 분석하기 →</button><button id="measurement-reconnect" type="button" data-ui-action="accent" hidden data-shell="reconnect">장치 다시 연결</button><button id="start-recording" data-ui-action="accent" data-copy="measurement.start">기록 시작</button><button id="pause-recording" data-ui-action="secondary" disabled data-copy="measurement.pause">일시정지</button><button id="resume-recording" data-ui-action="accent" disabled data-copy="measurement.resume">기록 재개</button><button id="finish-recording" data-ui-action="stop" disabled data-copy="measurement.finish">기록 마치기</button><button id="capture-continuous-point" type="button" data-copy="point.capture" aria-describedby="measurement-action-message" hidden data-ui-action="secondary">한 점 기록</button><button id="capture-point" type="button" data-point-action="capture" data-ui-action="accent" data-copy="point.capture" aria-describedby="measurement-action-message" hidden>한 점 기록</button><button id="additional-recording" data-ui-action="secondary-accent" hidden data-copy="measurement.additional">추가 측정</button><button id="prepare-new-experiment" type="button" data-ui-action="secondary" data-copy="point.newExperiment" hidden>새 실험</button></div></div>
+    </div>
+    <div id="live-cards" class="lab-cards"></div>
+  </div>
+
+  <div id="centripetal-recording" class="cp-radius-recording" hidden></div>
+  <div class="measurement-workspace">
+  <div class="luminous-graph">
+      <div class="live-chart-heading">
+        <h3 data-copy="measurement.chartTitle">시간에 따른 변화</h3>
+        <div id="display-channels" role="group" data-shell-aria-label="graphChannels" aria-label="그래프에 표시할 항목"></div>
+        <div id="acceleration-unit-toggle" class="ui-segmented" role="group" data-shell-aria-label="accelerationUnit" aria-label="가속도 표시 단위" data-shell-title="unitHelp" title="표시 단위만 바꿉니다. 기록은 m/s²로 저장됩니다." hidden>
+          <button type="button" data-acceleration-unit="si" aria-pressed="true">m/s²</button><button type="button" data-acceleration-unit="g" aria-pressed="false">g</button>
+        </div>
+        <details id="live-range" class="disclosure-menu">
+          <summary class="ui-button" data-shell-aria-label="graphRange" aria-label="그래프 표시 구간" aria-controls="live-range-options"><span id="live-range-label" data-shell="recentTen">최근 10초</span></summary>
+          <div id="live-range-options" class="disclosure-menu-panel" role="group" data-shell-aria-label="graphRange" aria-label="그래프 표시 구간">
+            <button type="button" data-live-range="recent10" aria-pressed="true" data-copy="measurement.recent10">최근 10초</button>
+            <button type="button" data-live-range="recent" aria-pressed="false" data-copy="measurement.recent">최근 60초</button>
+            <button type="button" data-live-range="all" aria-pressed="false" data-copy="measurement.allRecords">전체 기록</button>
+          </div>
+        </details>
+      </div>
+      <div class="lab-chart"><canvas id="live-chart" role="img" data-copy-aria-label="accessibility.liveChart" aria-label="실시간 측정값"></canvas></div>
+      <div class="luminous-graph-foot"><p id="measurement-reception" role="status"></p><p id="live-chart-summary" class="lab-note"></p></div>
+    </div>
+  <div id="point-recording">
+      <section class="point-live">
+        <h3 data-copy="point.current">현재 수신값</h3><button type="button" data-point-action="unitToggle" data-ui-action="quiet" data-copy="point.unitToggle" aria-pressed="false" hidden>m/s² | g</button>
+        <div class="point-live-cards"></div><p id="point-live-status" class="lab-note"></p>
+        <details id="point-components"><summary data-copy="point.components">다른 측정 항목</summary><div id="point-component-cards"></div></details>
+
+      </section>
+      <details id="point-panel" class="point-panel point-table-section">
+        <summary class="ui-button" data-ui-action="disclosure"><span class="ui-chevron point-panel-chevron" aria-hidden="true"></span><svg class="point-panel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg><span data-copy="point.records">한 점 기록표</span><span id="point-table-count" class="lab-note" role="status"></span></summary>
+        <div class="point-table-body"><p id="point-table-empty" class="lab-note" data-copy="point.empty">원하는 위치에 센서를 놓고 한 점 기록을 눌러 보세요.</p>
+        <div class="point-table-scroll" tabindex="0" role="region" data-shell-aria-label="pointScroll" aria-label="한 점 기록표 스크롤"><table class="data-table point-table"><thead><tr>
+          <th scope="col" class="point-number" data-copy="point.number">번호</th>
+          <th scope="col" class="point-variable"><div class="point-variable-heading"><span id="point-variable-name"></span><button type="button" id="point-variable-edit" class="table-cell-action" data-point-action="variable" data-ui-action="quiet" aria-haspopup="dialog" aria-controls="point-column-config" aria-expanded="false"></button></div>
+          </th><th scope="col" id="point-value-heading"></th><th scope="col" class="point-icon-column"><span class="sr-only" data-copy="point.note">점 메모</span></th><th scope="col" class="point-icon-column"><span class="sr-only" data-copy="point.options">옵션</span></th>
+        </tr></thead><tbody></tbody></table></div>
+        <button type="button" data-point-action="newRecords" data-ui-action="quiet" data-copy="point.newRecords" hidden>새 기록 {count}개 보기</button>
+        <button type="button" id="analyze-points" data-ui-action="primary" data-shell="analyzePoints">한 점 기록 분석하기 →</button></div>
+      </details>
+      <!-- Capture draft stays wired for its planned placement beside the capture action. -->
+      <div id="point-capture-condition" hidden><label><span id="point-condition-label"></span><input type="text" inputmode="decimal" maxlength="100" data-point-field="condition" aria-describedby="point-condition-error"></label><p id="point-condition-error" class="point-error" role="status"></p></div>
+      <div id="point-column-config" class="point-input-popover" popover="manual" role="dialog" data-shell-aria-label="variableSettings" aria-label="변인 설정">
+        <div class="point-fields"><label><span data-copy="point.conditionName">변인 이름</span><input type="text" maxlength="60" data-point-field="conditionName"></label><label><span data-copy="point.conditionUnit">단위</span><input type="text" maxlength="30" data-point-field="conditionUnit"></label></div>
+        <p class="lab-note" data-copy="point.columnNote">이름과 단위는 기존 기록에도 적용되며 숫자는 자동 환산하지 않습니다.</p><p id="point-column-error" class="point-error" role="status"></p>
+      </div>
+      <div id="point-note-editor" class="point-input-popover" popover="manual" role="dialog" data-shell-aria-label="pointNote" aria-label="점 메모"><label><span id="point-note-label"></span><textarea maxlength="500" rows="4" aria-labelledby="point-note-label"></textarea></label><p class="point-error" role="status"></p></div>
+      <div id="point-options" class="point-input-popover" popover="manual" role="dialog" data-shell-aria-label="recordOptions" aria-label="기록 정보와 옵션"></div>
+  </div>
+  </div>
+
+  <div class="luminous-notes"><details class="measurement-events"><summary><span data-shell="experimentNotes">실험 메모</span> <span id="memo-count"></span></summary><div class="memo-toolbar"><div id="activity-actions" class="lab-controls"></div><button id="add-note" type="button" data-ui-action="secondary" disabled data-shell="addNote">+ 메모</button></div><div class="memo-scroll" role="region" data-shell-aria-label="noteList" aria-label="실험 메모 목록" tabindex="0"><table class="data-table memo-table"><thead><tr><th scope="col" data-shell="time">시각</th><th scope="col" data-shell="note">메모</th><th scope="col"><span class="sr-only" data-shell="options">옵션</span></th></tr></thead><tbody id="lab-events"></tbody></table></div><p id="memo-empty" class="lab-note" data-shell="notePrompt">관찰한 내용이나 실험 중 바뀐 점을 남겨 보세요.</p></details></div>
+  <dialog id="measurement-settings" class="ui-dialog luminous-settings-dialog" aria-labelledby="measurement-settings-title"><header class="ui-dialog-header"><h2 class="ui-dialog-title" id="measurement-settings-title" data-copy="measurement.current">현재 실험</h2></header><div class="ui-dialog-body"><div class="lab-controls"><label><span data-copy="measurement.name">실험 이름</span><input id="run-name" maxlength="120" data-copy-placeholder="measurement.namePlaceholder" placeholder="나의 센서 실험"></label><button id="prepare-device" data-copy="measurement.prepare">장비 준비 확인</button><button id="connect"></button><button id="reconnect" hidden data-copy="common.reconnect">스마트폰 다시 연결</button><button id="disconnect" disabled></button><button type="button" class="connection-help-trigger" data-connection-help aria-haspopup="dialog" aria-controls="connection-troubleshooting" data-copy="common.connectionHelp" data-shell="connectionTrouble">연결에 문제가 있나요?</button></div><p id="device-detail" class="lab-note"></p><details class="measurement-system-events" hidden><summary data-shell="connectionHistory">연결·기록 이력</summary><ol id="measurement-system-list"></ol></details><details class="measurement-preparation"><summary data-copy="measurement.review">준비 내용 다시 보기</summary><ul id="preparation-notes"></ul></details><p class="lab-note"><a href="?mock=1" id="mock-link" data-copy="measurement.mock">기기 없이 둘러보기</a></p><p class="luminous-channel-note" data-copy="measurement.channelsNote">표시를 꺼도 모든 측정 항목은 기록돼요.</p></div><footer class="ui-dialog-footer"><div class="ui-dialog-actions"><button type="button" class="luminous-close" data-shell="close">닫기</button></div></footer></dialog>
+</section>
+<section data-screen="saved" hidden>
+      <div class="lab-panel">
+        <h2 data-copy="saved.title">저장된 실험 이어하기</h2>
+        <p class="lab-note" data-copy="saved.description">이 브라우저에 저장된 기록입니다. 전체 실험 JSON을 따로 보관하면 다른 기기에서도 이어서 분석할 수 있습니다.</p>
+        <ul id="saved-runs" class="lab-saved"></ul>
+      </div>
+    </section>
+    <section data-screen="analysis" class="analysis-screen" hidden>
+      <div class="analysis-topline"><div class="section-heading analysis-heading"><h1 tabindex="-1" data-copy="analysis.title">자료 분석</h1><span id="analysis-message" class="analysis-data-status"></span></div>
+      <button id="finish-for-analysis" class="recording-finish" hidden data-ui-action="stop"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="3" width="10" height="10" rx="1.5" fill="currentColor"/></svg><span data-copy="analysis.finish">기록 마치기</span></button>
+      <label class="analysis-source-control"><span data-shell="analysisData">분석할 자료</span> <select id="analysis-source" data-shell-aria-label="analysisData" aria-label="분석할 자료"></select></label>
+      <nav class="analysis-tabs" data-copy-aria-label="accessibility.analysisTasks" aria-label="분석 작업"><span class="analysis-tab-indicator" aria-hidden="true"></span><button class="ui-tab" id="tab-overview" data-analysis-task="overview" aria-current="page" data-copy="analysis.overview">원 자료 보기</button><button class="ui-tab" id="tab-relationship" data-analysis-task="relationship" data-copy="analysis.relationship">관계 그래프</button><button class="ui-tab" id="tab-interpretation" data-analysis-task="interpretation" data-copy="analysis.interpretation">결과 해석</button></nav><nav id="centripetal-navigation" class="analysis-tabs" style="--analysis-tab-count:3" data-shell-aria-label="worksheet" aria-label="활동지 보기" hidden><span class="analysis-tab-indicator" aria-hidden="true"></span><button type="button" class="ui-tab" data-cp-step="raw" data-shell="rawData">원자료</button><button type="button" class="ui-tab" data-cp-step="worksheet" data-shell="intervalCalculations">구간·계산</button><button type="button" class="ui-tab" data-cp-step="compare" disabled data-shell="compareResults">결과 비교</button></nav></div>
+      <section id="centripetal-workspace" hidden></section>
+      <div id="elevator-workspace" class="elevator-workspace" hidden></div>
+      <section class="analysis-workspace">
+        <div class="analysis-scope-bar"><div id="relationship-layout-control" class="layout-switch" role="group" data-copy-aria-label="accessibility.graphLayout" hidden aria-label="관계 그래프 보기 방식"><span class="analysis-tab-indicator" aria-hidden="true"></span><button class="ui-tab" type="button" data-relationship-mode="table" aria-pressed="false" data-copy="analysis.table">표</button><button class="ui-tab" type="button" data-relationship-mode="split" aria-pressed="true" data-copy="analysis.split">표 &amp; 그래프</button><button class="ui-tab" type="button" data-relationship-mode="graph" aria-pressed="false" data-copy="analysis.graph">그래프</button></div><div class="scope-context"><div class="scope-summary"><span class="scope-dot" aria-hidden="true"></span><strong id="scope-count"></strong><span id="scope-time"></span><span id="scope-detail"></span></div><div class="scope-actions"><div class="help-action"><button id="apply-new-data" hidden></button></div><button id="edit-analysis-range" class="quiet-button" data-copy="analysis.editRange">구간 수정</button><div class="history-actions"><button id="undo-analysis" data-copy-aria-label="common.undo" data-copy-title="common.undo" data-workspace-action disabled aria-label="되돌리기" title="되돌리기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/static/lucide-history-4cae3e2950049803.svg#undo-2"></use></svg></button><button id="redo-analysis" data-copy-aria-label="common.redo" data-copy-title="common.redo" data-workspace-action disabled aria-label="다시 실행" title="다시 실행"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/static/lucide-history-4cae3e2950049803.svg#redo-2"></use></svg></button></div></div></div></div>
+        <div id="point-origin-banner" class="analysis-origin-banner" hidden><span id="point-origin-label"></span><button type="button" id="return-to-points" data-ui-action="secondary" data-shell="backToPoints">한 점 기록으로 돌아가기</button></div>
+        <p id="analysis-feedback" class="analysis-feedback" role="alert"></p>
+        <section id="overview-pane" class="overview-pane" aria-labelledby="overview-title">
+          <div class="plot-heading"><h2 id="overview-title"></h2></div>
+          <div id="overview-stage" class="overview-stage"><canvas id="overview-chart" role="img" data-copy-aria-label="accessibility.timeChart" aria-label="측정 항목의 시간 변화"></canvas><div id="range-overlay" class="range-overlay" hidden><div id="range-window" class="range-window"></div><button type="button" id="range-start-handle" class="range-handle" role="slider" data-copy-aria-label="accessibility.rangeStart" aria-orientation="horizontal" aria-label="분석 구간 시작"><span></span></button><button type="button" id="range-end-handle" class="range-handle" role="slider" data-copy-aria-label="accessibility.rangeEnd" aria-orientation="horizontal" aria-label="분석 구간 끝"><span></span></button></div><p id="overview-empty" class="graph-empty" hidden data-copy="analysis.empty">아직 불러온 자료가 없어요.</p></div>
+          <div id="overview-readout" class="overview-readout" aria-live="off"></div>
+          <div id="overview-actions" class="overview-actions"><button id="use-all-data" data-workspace-action data-ui-action="primary"><span data-copy="analysis.useAll">전체 자료로 관계 보기</span><span aria-hidden="true">→</span></button><button id="choose-range" data-workspace-action data-copy="analysis.chooseRange" data-ui-action="primary">구간 골라 분석하기</button></div>
+          <form id="range-form" class="range-controls" hidden><div class="range-fields"><label class="time-field"><span data-copy="analysis.start">시작</span><span class="input-unit"><input id="time-range-start" type="number" step="any" required data-copy-aria-label="accessibility.elapsedStart" data-workspace-action aria-label="시작 경과 시간"><span data-copy="analysis.seconds">초</span></span></label><span class="range-dash">—</span><label class="time-field"><span data-copy="analysis.end">끝</span><span class="input-unit"><input id="time-range-end" type="number" step="any" required data-copy-aria-label="accessibility.elapsedEnd" data-workspace-action aria-label="끝 경과 시간"><span data-copy="analysis.seconds">초</span></span></label><div class="range-count"><strong id="range-count"></strong><small id="range-hint" data-copy="analysis.rangeHint">선택 중 · 아직 분석에 적용하지 않음</small></div></div><div class="range-buttons"><button id="reset-time-range" type="button" data-copy="analysis.allRange" data-ui-action="secondary">전체 구간</button><button id="cancel-time-range" type="button" data-copy="common.cancel" data-ui-action="quiet">취소</button><button id="apply-time-range" data-ui-action="accent" type="submit" data-workspace-action><span data-copy="analysis.applyRange">이 구간으로 분석</span><span aria-hidden="true">→</span></button></div><p id="range-error" role="status"></p></form>
+          <button id="overview-table-toggle" class="table-disclosure" aria-expanded="false" aria-controls="analysis-table-pane"><span class="disclosure-chevron" aria-hidden="true">⌄</span><span data-copy="analysis.showTable">측정값 표 보기</span></button>
+        </section>
+        <div id="analysis-layout" class="analysis-layout" data-table-open="false">
+          <section id="analysis-table-pane" class="analysis-table-pane" hidden data-copy-aria-label="analysis.tableTitle" aria-label="측정값 표">
+            <div class="table-tools"><strong data-copy="analysis.tableTitle">측정값 표</strong><div><button id="use-all-points" hidden data-workspace-action data-shell="analyzeAll">전체 기록 분석</button><button data-add-calculation data-workspace-action data-copy="analysis.addColumn">+ 계산 열 추가</button></div></div>
+            <p id="point-range-hint" class="table-selection-hint" hidden data-shell="selectAnalysis">분석할 기록을 체크한 뒤 ‘선택 자료 분석’을 누르세요.</p>
+            <p id="hidden-column-filters" class="hidden-column-filters" hidden></p>
+            <div id="raw-scroll" class="table-scroll" tabindex="0" role="region" data-copy-aria-label="accessibility.rawScroll" aria-describedby="table-status" aria-label="측정 원자료 연속 스크롤"><table class="data-table raw-table"><colgroup></colgroup><thead><tr><th scope="col"><input id="select-all" type="checkbox" data-copy-aria-label="accessibility.selectAll" data-workspace-action aria-label="표시된 자료 전체 선택"></th><th scope="col" class="add-column-header"><button id="add-calculation" aria-expanded="false" aria-controls="calculation-menu" data-workspace-action data-copy="analysis.column" data-ui-action="secondary">+ 계산 열</button></th></tr></thead><tbody id="raw-rows"></tbody></table></div><p id="table-status" class="table-status"></p>
+            <div class="table-selection-slot"><div id="selection-toolbar" class="table-selection" inert><div class="help-action"><strong id="selection-count"></strong></div><div class="selection-actions"><button id="analyze-selection" data-ui-action="accent" data-workspace-action data-copy="analysis.analyzeSelection">선택 자료로 분석</button><button id="exclude-selection" aria-expanded="false" aria-controls="selection-exclusion-panel" data-workspace-action data-copy="analysis.exclude" data-ui-action="secondary">분석에서 제외</button><button id="restore-selection" data-workspace-action data-copy="analysis.restore" data-ui-action="secondary">다시 포함</button><button id="clear-selection" data-workspace-action data-copy="analysis.clearSelection" data-ui-action="quiet">선택 해제</button></div></div></div>
+            <div id="table-point-slot" class="point-slot">
+              <p class="point-empty" data-copy="analysis.pointHint">점이나 행을 선택하면 여기에서 자료를 살펴볼 수 있어요.</p>
+              <aside id="point-inspector" class="point-inspector" data-copy-aria-label="accessibility.point" hidden aria-label="선택한 자료 정보">
+                <strong id="point-title"></strong>
+                <span id="point-time" class="point-time"></span>
+                <dl id="point-values"></dl>
+                <div class="point-actions">
+                  <button type="button" id="point-origin" hidden data-shell="seeContinuous">연속 기록에서 보기 →</button>
+                  <button id="point-exclude" aria-expanded="false" aria-controls="selection-exclusion-panel" data-workspace-action data-copy="analysis.exclude">분석에서 제외</button>
+                  <button id="point-restore" data-workspace-action hidden data-copy="analysis.restorePoint">분석에 다시 포함</button>
+                  <button id="close-point" data-ui-action="quiet" data-copy-aria-label="accessibility.clearPoint" data-copy="analysis.clearSelection" aria-label="자료 선택 해제">선택 해제</button>
+                </div>
+                <details id="point-extra"><summary data-shell="extraRawInfo">추가 측정값·원자료 정보</summary><dl id="point-extra-values"></dl></details>
+                <p id="point-filter-notice" class="muted" hidden></p>
+              </aside>
+            </div>
+          </section>
+          <aside id="analysis-tools-panel" class="analysis-tools-panel" aria-labelledby="analysis-tools-title" hidden>
+            <header><h2 id="analysis-tools-title" data-shell="analysisTools">분석 도구</h2><button id="close-analysis-tools" data-ui-action="quiet" data-shell-aria-label="closeTools" aria-label="분석 도구 닫기" type="button" data-shell="close">닫기</button></header>
+            <div class="mean-actions"><button type="button" id="new-mean" data-shell="intervalMean">구간 평균</button><button type="button" id="new-fit" data-shell="linearTrend">선형 추세선</button><button type="button" id="new-integral" hidden data-shell="intervalIntegral">구간 적분</button><button type="button" id="new-path" hidden data-shell="pathIntegral">경로 적분</button></div>
+            <section id="mean-editor" aria-labelledby="mean-editor-title" hidden>
+              <h3 id="mean-editor-title" tabindex="-1" data-shell="meanPreview">구간 평균 미리보기</h3>
+              <label id="mean-column-picker" hidden><span data-shell="targetData">대상 자료</span><select id="mean-column"></select></label>
+              <div class="mean-actions" id="path-ends" hidden><button type="button" id="path-start" data-shell="startPoint">시작점</button><button type="button" id="path-end" data-shell="endPoint">도착점</button></div>
+              <div id="path-candidates" class="axis-range-popover" popover="auto" role="group" data-shell-aria-label="selectMeasurement" aria-label="측정점 선택"></div>
+              <div id="mean-times"><div class="mean-times"><label><span data-shell="start">시작</span><span class="mean-time-input"><input id="mean-start" data-shell-aria-label="startSeconds" aria-label="시작 시간 (초)" type="number" step="any"><span aria-hidden="true">s</span></span></label><label><span data-shell="end">끝</span><span class="mean-time-input"><input id="mean-end" data-shell-aria-label="endSeconds" aria-label="끝 시간 (초)" type="number" step="any"><span aria-hidden="true">s</span></span></label></div>
+              </div>
+              <div id="fit-options" hidden>
+                <div class="fit-choice">
+                  <span id="fit-type-label" data-shell="trendType">추세선 종류</span>
+                  <div class="ui-segmented" role="group" aria-labelledby="fit-type-label">
+                    <button id="fit-free" type="button" aria-pressed="true">y = ax + b</button>
+                    <button id="fit-origin" type="button" aria-pressed="false">y = ax</button>
+                  </div>
+                </div>
+                <div class="fit-choice">
+                  <span id="fit-extension-label" data-shell="extendTrend">추세선 연장</span>
+                  <div class="ui-segmented" role="group" aria-labelledby="fit-extension-label">
+                    <button id="fit-measured" type="button" aria-pressed="true" data-shell="measuredRange">측정 범위만</button>
+                    <button id="fit-extended" type="button" aria-pressed="false" data-shell="toIntercept">x절편까지</button>
+                  </div>
+                </div>
+              </div>
+              <p id="mean-points-label" hidden></p>
+              <div class="mean-readout"><span id="mean-method"></span><output id="mean-preview"></output><span id="fit-intercept" hidden></span><span id="mean-problem" hidden></span></div>
+              <details><summary data-shell="calculationDetails">계산 자세히</summary><p id="mean-detail"></p></details>
+              <label><span data-shell="analysisName">분석 이름</span><input id="mean-name" type="text" maxlength="80"></label>
+              <div class="mean-actions analysis-editor-actions"><button id="cancel-mean" data-ui-action="quiet" type="button" data-shell="cancel">취소</button><button id="apply-mean" type="button" data-ui-action="primary" data-shell="addResult">결과 추가</button></div>
+            </section>
+            <section id="saved-means" hidden>
+              <div class="saved-means-heading">
+                <h3 data-shell="myAnalysis">내 분석</h3>
+                <div id="mean-result-actions" class="mean-actions" role="group" data-shell-aria-label="analysisActions" aria-label="내 분석 작업"></div>
+              </div>
+              <ul id="mean-results"></ul>
+            </section>
+          </aside>
+          <section id="analysis-graph-pane" class="analysis-graph-pane" hidden data-copy-aria-label="analysis.relationship" aria-label="관계 그래프">
+            <div class="plot-heading"><h2 id="graph-title" data-copy="analysis.graphTitle">두 물리량의 관계</h2><div class="graph-heading-actions"><button id="analysis-tools-toggle" data-ui-action="primary" aria-controls="analysis-tools-panel" aria-expanded="false" type="button" data-shell="analysisTools">분석 도구</button><button id="graph-memos" type="button" aria-pressed="false" data-shell-title="showNotes" title="메모 표시" data-ui-action="quiet" data-shell="note">메모</button><details id="graph-shape-menu" class="disclosure-menu"><summary class="ui-button" data-shell-aria-label="graphStyle" aria-label="그래프 모양"><span id="graph-type-label"></span></summary><div class="disclosure-menu-panel" role="group" data-shell-aria-label="graphStyle" aria-label="그래프 모양"><button type="button" data-graph-type="scatter" aria-pressed="false" data-copy="analysis.scatter">산점도</button><button type="button" data-graph-type="line" aria-pressed="false" data-copy="analysis.line">꺾은선 그래프</button></div></details></div></div>
+            <div class="axis-settings-bar"><strong id="axis-settings-title" data-shell="axisSettings">축 설정</strong><div id="axis-summary" class="axis-summary" hidden></div><button type="button" id="toggle-axis-settings" data-ui-action="quiet" aria-expanded="true" aria-controls="axis-settings-panel" data-shell="collapseSettings">설정 접기</button></div>
+            <div id="axis-settings-panel" class="axis-settings-panel"><div class="axis-settings-content"><form id="graph-form" class="graph-controls">
+              <div class="graph-axis graph-axis-x"><label class="axis-select"><span data-copy="analysis.x">가로축</span><select id="graph-x" data-copy-aria-label="accessibility.graphX" data-workspace-action aria-label="그래프 가로축"></select></label><label id="graph-gap-control" class="graph-gap-control" hidden><input id="graph-gaps" type="checkbox" data-workspace-action><span data-copy="analysis.gaps">시간 공백 연결</span></label></div>
+              <div class="graph-axis" role="group" aria-labelledby="left-axis-label"><label class="axis-select"><span id="left-axis-label" data-copy="analysis.y">세로축</span><select id="graph-y" data-copy-aria-label="accessibility.graphY" data-workspace-action aria-label="그래프 세로축"></select></label><button type="button" id="add-right-axis" class="axis-add" data-shell-aria-label="addRightAxis" aria-label="오른쪽 세로축 추가" data-shell-title="addRightAxis" title="오른쪽 세로축 추가" data-workspace-action>+</button></div>
+              <div id="right-axis-controls" class="graph-axis" role="group" aria-labelledby="right-axis-label" hidden><label class="axis-select"><span id="right-axis-label" data-shell="rightAxis">오른쪽 축</span><select id="graph-y-right" data-shell-aria-label="graphRightAxis" aria-label="그래프 오른쪽 세로축" data-workspace-action></select></label><button type="button" id="remove-right-axis" data-shell-aria-label="removeRightAxis" aria-label="오른쪽 세로축 제거" data-shell-title="removeRightAxis" title="오른쪽 세로축 제거" data-workspace-action>×</button></div>
+            </form></div></div>
+            <div class="graph-main"><div class="graph-summary"><span id="graph-count"></span><span id="graph-legend"><span class="graph-used" data-copy="analysis.included">● 분석 포함</span><span class="graph-excluded" data-copy="analysis.excluded">○ 제외</span></span></div><div class="graph-stage"><div id="graph-plot" class="graph-plot"><canvas id="analysis-chart" tabindex="0" role="img" data-copy-aria-label="accessibility.chart" aria-label="분석 그래프"></canvas>
+              <button id="path-zero" type="button" data-shell-title="yToZero" title="세로축을 0까지 펼치기" hidden><span aria-hidden="true">↓</span> <span data-shell="extendToZero">0까지 펼치기</span></button>
+              <div id="mean-range-overlay" class="range-overlay" hidden>
+                <button type="button" class="range-handle" role="slider" data-shell-aria-label="meanStart" aria-label="평균 구간 시작" aria-orientation="horizontal"><span></span></button>
+                <button type="button" class="range-handle" role="slider" data-shell-aria-label="meanEnd" aria-label="평균 구간 끝" aria-orientation="horizontal"><span></span></button>
+              </div></div><p id="graph-empty" class="graph-empty" hidden></p></div>
+              <div id="path-playback" class="path-playback" hidden>
+                <div id="path-value"><span class="path-value-label" data-shell="cumulativeValue">누적값</span><strong id="path-number">—</strong></div>
+                <button id="path-run" type="button" data-ui-action="primary" disabled data-shell="pathIntegral">경로 적분</button>
+              </div>
+              <section id="integral-result" class="integral-result" aria-labelledby="integral-result-title" hidden>
+                <div class="plot-heading"><h3 id="integral-result-title" data-shell="cumulativeIntegral">누적 적분</h3><button type="button" id="analyze-integral" data-ui-action="quiet" hidden data-shell="analyzeResult">이 결과로 분석</button></div>
+                <div id="integral-guidance" class="integral-guidance" hidden>
+                  <span class="integral-guidance-label" data-shell-phrase="chooseIntegral">적분 방법 <span class="integral-guidance-end" data-shell-slot="end">선택<button type="button" class="help-trigger" data-action-help="integralChoice" data-shell-aria-label="integralHelp" aria-label="구간 적분과 경로 적분 선택 도움말">?</button></span></span>
+                  <span class="integral-guidance-note" data-shell-phrase="integralOrder">현재 구간에서는 측정한 순서대로 계산하면 값이 달라질 수 <span class="integral-guidance-end" data-shell-slot="end">있어요.<button type="button" class="help-trigger" data-action-help="integralChoice" data-shell-aria-label="integralHelp" aria-label="구간 적분과 경로 적분 선택 도움말">?</button></span></span>
+                </div>
+                <div class="integral-stage"><canvas id="integral-chart" tabindex="0" role="img" data-shell-aria-label="cumulativeGraph" aria-label="누적 그래프. 방향키로 조회 시각을 이동할 수 있습니다."></canvas></div>
+                <p id="integral-cursor" class="integral-cursor"></p>
+              </section></div>
+            <details id="graph-memo-notice" class="graph-memo-notice" hidden></details>
+            <div id="graph-point-slot" class="point-slot" hidden><p class="point-empty" data-copy="analysis.graphPointHint">그래프의 점을 선택하면 여기에서 자료를 살펴볼 수 있어요.</p></div>
+            <div class="relationship-actions"><div class="relationship-exports"><button type="button" data-export="png" data-copy="analysis.png">그래프 이미지 저장</button><button type="button" data-export="analysis-csv" data-copy="analysis.csv">분석 자료 CSV 저장</button></div><div class="relationship-finish"><div class="help-action"><button id="use-graph-for-reflection" data-ui-action="accent" data-workspace-action><span data-copy="analysis.useGraph">이 그래프로 해석하기</span><span aria-hidden="true">→</span></button></div></div></div>
+          </section>
+        </div>
+<section id="reflection-pane" class="reflection-pane" hidden aria-labelledby="reflection-title">
+          <header class="reflection-header">
+            <div><h2 id="reflection-title" tabindex="-1" data-copy="reflection.title">발견한 관계를 설명해요</h2></div>
+
+          </header>
+          <div id="reflection-stale" class="reflection-stale" role="status" hidden><div><strong data-copy="reflection.staleTitle">관계 그래프의 분석이 바뀌었어요.</strong><p data-copy="reflection.staleNote">아래에는 설명을 작성할 때 가져온 그래프가 남아 있어요.</p></div><button id="reflection-refresh"><span data-copy="reflection.refresh">현재 그래프로 바꾸기</span><span aria-hidden="true">↻</span></button></div>
+          <p id="reflection-notice" class="reflection-notice" role="status"></p>
+          <div class="reflection-layout">
+            <div class="reflection-evidence-column">
+            <aside class="reflection-evidence" aria-labelledby="reflection-evidence-title">
+              <div class="evidence-heading"><div><h3 id="reflection-evidence-title" data-copy="reflection.evidence">내 설명의 근거</h3></div><span class="evidence-badge" data-copy="reflection.graph">가져온 그래프</span><button id="reflection-memos" type="button" aria-pressed="false" data-ui-action="quiet" data-shell="note">메모</button></div>
+              <p id="reflection-run-name" class="evidence-run-name"></p>
+              <p id="reflection-evidence-caption" class="evidence-caption"></p>
+              <div id="reflection-evidence-body">
+                <div class="reflection-chart-stage"><canvas id="reflection-chart" role="img" data-copy-aria-label="accessibility.evidence" aria-label="보관한 근거 그래프"></canvas></div>
+                <section id="reflection-integral" class="integral-result" aria-labelledby="reflection-integral-title" hidden>
+                  <h3 id="reflection-integral-title" data-shell="cumulativeIntegral">누적 적분</h3><div class="integral-stage"><canvas id="reflection-integral-chart" tabindex="0" role="img" data-shell-aria-label="savedCumulativeGraph" aria-label="보관한 누적 그래프"></canvas></div>
+                  <p id="reflection-integral-cursor" class="integral-cursor"></p>
+                </section>
+                <details id="reflection-memo-notice" class="graph-memo-notice" hidden></details>
+                <p id="reflection-scope" class="evidence-scope"></p><p id="reflection-invalid" class="evidence-warning" hidden></p>
+                <details id="reflection-statistics" class="evidence-statistics" hidden><summary><span data-copy="reflection.statistics">추세선 수치 살펴보기</span><span aria-hidden="true">＋</span></summary><p id="reflection-equation"></p><p id="reflection-stat-detail"></p></details>
+                <p id="reflection-no-trend" class="evidence-no-trend" data-copy="reflection.noTrend">추세선을 사용하지 않은 그래프예요. 점의 분포와 측정값도 설명의 근거가 될 수 있어요.</p>
+              </div>
+              <div id="reflection-empty" class="reflection-empty" hidden><span aria-hidden="true">↗</span><p data-copy="reflection.empty">설명에 사용할 그래프를 먼저 살펴볼까요?</p><button id="reflection-empty-back" data-copy="reflection.emptyBack" data-ui-action="secondary">관계 그래프로 가기</button></div>
+              <div class="evidence-foot"><span data-copy="reflection.changeEvidence">근거를 바꾸고 싶다면</span><button id="reflection-back" data-ui-action="quiet" class="quiet-button"><span data-copy="reflection.back">관계 그래프로 돌아가기</span><span aria-hidden="true">↗</span></button></div>
+            </aside>
+            <footer class="reflection-footer"><div><span id="reflection-save-status" class="reflection-save-status" role="status"></span></div><div class="reflection-export-actions"><button data-export="json"><span data-copy="reflection.json">이어하기용 파일 저장</span><small>JSON</small></button><button id="reflection-print-button" data-ui-action="accent"><span data-copy="reflection.print">탐구 기록 인쇄 · PDF</span><span aria-hidden="true">↗</span></button></div></footer>
+            <p id="reflection-save-error" class="reflection-save-error" role="alert"></p>
+            </div>
+            <div class="reflection-writing"><div class="writing-intro"><span data-copy="reflection.writing">나의 해석</span><small id="reflection-progress"></small></div><div id="reflection-questions"></div>
+              <div id="reflection-analysis-hints" class="reflection-hints">
+                <details id="reflection-exclusions" hidden><summary data-copy="reflection.exclusions">제외한 자료도 설명의 근거가 될 수 있어요</summary><p data-copy="reflection.exclusionHint">자료를 제외한 이유가 설명과 어떻게 연결되는지 살펴보세요.</p><ul id="reflection-reasons"></ul></details>
+                <details id="reflection-calculations" hidden><summary data-copy="reflection.calculations">다른 물리량으로 바꿔 살펴본 이유는 무엇인가요?</summary><ul id="reflection-formulas"></ul></details>
+              </div>
+              <p id="reflection-extension-hint" class="reflection-hint" hidden><span aria-hidden="true">↗</span><span data-copy="reflection.extensionHint">측정한 구간과 직선을 연장한 구간의 해석에는 어떤 차이가 있나요?</span></p>
+              <details id="reflection-zero-meaning" class="reflection-hints" hidden><summary data-copy="reflection.zeroTitle">x절편의 의미 살펴보기</summary><p data-copy="reflection.zeroHint">x절편은 추세선에서 Y값이 0이 되는 X값이에요. 측정 범위를 벗어난 추정은 실제 측정값과 구분해야 해요.</p></details>
+            </div>
+          </div>
+        </section>
+        <div id="analysis-toast" class="analysis-toast" role="status" hidden><span></span><button id="undo-toast" data-copy="common.undo">되돌리기</button><button id="dismiss-toast" data-copy-aria-label="accessibility.closeToast" aria-label="알림 닫기">×</button></div>
+      </section>
+      <div id="selection-exclusion-panel" class="column-filter-panel selection-exclusion-panel" popover="auto" role="dialog" data-copy-aria-label="accessibility.exclude" aria-label="선택한 자료 분석에서 제외"><strong data-copy="analysis.exclude">분석에서 제외</strong><label><span data-copy="analysis.exclusionReason">제외 사유 (선택)</span><input id="exclusion-reason" maxlength="200" data-copy-placeholder="analysis.reasonPlaceholder" data-workspace-action placeholder="비워 두어도 괜찮아요"></label><div class="button-row"><button id="cancel-selection-exclusion" data-copy="common.cancel" data-ui-action="quiet">취소</button><button id="apply-selection-exclusion" data-workspace-action data-copy="analysis.applyExclusion" data-ui-action="primary">제외하기</button></div></div>
+      <div id="column-filter-panel" class="column-filter-panel" popover="auto" role="dialog" data-copy-aria-label="accessibility.columnFilter" aria-label="열 필터"></div>
+      <div id="calculation-menu" class="column-filter-panel calculation-menu" popover="auto" role="dialog" data-copy-aria-label="accessibility.calculation" aria-label="계산 열"></div>
+      <dialog id="calculation-dialog" class="ui-dialog calculation-dialog" data-dialog-size="compact" aria-labelledby="calculation-title">
+        <form class="ui-dialog-form" novalidate>
+          <header class="ui-dialog-header"><h2 class="ui-dialog-title" id="calculation-title"></h2></header><div class="ui-dialog-body">
+          <div data-calculation-fields><div class="calculation-names"><label><span data-copy="calculation.name">열 이름</span><input name="columnName" maxlength="60" required></label><div class="calculation-unit"><div class="help-action"><label for="calculation-unit" data-copy="calculation.unit">단위 (선택)</label></div><input id="calculation-unit" name="unit" maxlength="30"></div></div>
+          <div class="calculation-operand" data-operand="lhs"><span>A</span><select data-kind data-copy-aria-label="accessibility.inputAKind" aria-label="A 입력 종류"><option value="column" data-copy="calculation.column">자료 열</option><option value="constant" data-copy="calculation.number">숫자</option></select><select data-column data-copy-aria-label="accessibility.inputAColumn" aria-label="A 자료 열"></select><input data-value type="number" step="any" data-copy-aria-label="accessibility.inputANumber" hidden aria-label="A 숫자"></div>
+          <label class="calculation-operation"><span data-copy="calculation.operation">연산</span><select name="op" data-copy-aria-label="accessibility.calculationOperation" aria-label="계산 연산"><option value="+">＋</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option><option value="^" data-copy="calculation.power">거듭제곱 (Aᴮ)</option></select></label>
+          <div class="calculation-operand" data-operand="rhs"><span>B</span><select data-kind data-copy-aria-label="accessibility.inputBKind" aria-label="B 입력 종류"><option value="column" data-copy="calculation.column">자료 열</option><option value="constant" data-copy="calculation.number">숫자</option></select><select data-column data-copy-aria-label="accessibility.inputBColumn" aria-label="B 자료 열"></select><input data-value type="number" step="any" data-copy-aria-label="accessibility.inputBNumber" hidden aria-label="B 숫자"></div>
+          </div>
+          <div class="calculation-preview"><p data-expression></p><p data-substitution hidden></p><table data-copy-aria-label="accessibility.calculationPreview" aria-label="계산 결과 미리보기"><thead><tr><th data-copy="calculation.sampleId">번호</th><th data-copy="calculation.inputA">입력 A</th><th data-copy="calculation.inputB">입력 B</th><th data-copy="calculation.result">결과</th></tr></thead><tbody data-preview></tbody></table><p data-empty hidden data-copy="calculation.empty">미리 볼 분석 자료가 없습니다.</p></div>
+          <p data-error class="calculation-editor-error" role="status"></p>
+          </div><footer class="ui-dialog-footer"><div class="ui-dialog-actions"><button type="button" data-cancel data-copy="common.cancel">취소</button><button type="submit" data-copy="calculation.add" data-ui-action="primary">열 추가</button></div></footer>
+        </form>
+      </dialog>
+      <details class="event-log"><summary data-copy="common.events">메모·기록 이력</summary><ol id="analysis-events"></ol></details>
+    </section>
+</main><dialog id="connection-troubleshooting" class="ui-dialog connection-troubleshooting" aria-labelledby="connection-troubleshooting-title">
+  <header class="ui-dialog-header"><div><p class="ui-dialog-label" data-shell="connectionHelp">연결 도움말</p><h2 id="connection-troubleshooting-title" class="ui-dialog-title" tabindex="-1" data-shell="troubleTitle">micro:bit 연결이 잘 안 되나요?</h2></div><form method="dialog" class="ui-dialog-dismiss"><button type="submit" class="ui-dialog-close" data-shell-aria-label="closeConnectionHelp" aria-label="연결 도움말 닫기">✕</button></form></header>
+  <div class="ui-dialog-body">
+  <section><h3 data-shell="boardMissing">목록에 micro:bit가 보이지 않나요?</h3><p data-shell="boardPower">전원이 켜져 있는지 확인하고 컴퓨터 가까이에 두세요. 연결을 끊은 직후라면 잠시 기다렸다가 다시 찾아보세요.</p></section>
+  <section><h3 data-shell="otherConnection">다른 곳에서 연결 중인가요?</h3><p data-shell="closeOtherApps">micro:bit를 사용하는 다른 탭이나 앱을 닫고 다시 시도하세요.</p></section>
+  <section><h3 data-shell="stillDisconnected">그래도 연결되지 않나요?</h3><p data-shell-phrase="resetBoard">micro:bit 뒤쪽의 <strong>리셋 버튼</strong>을 한 번 누르거나, USB 케이블과 배터리를 모두 분리해 <strong>전원을 다시 연결</strong>한 뒤 시도하세요.</p>
+    <figure><img src="assets/static/reset-e29a9b90dd5a2125.png" data-shell-alt="resetAlt" alt="micro:bit V2 뒷면의 USB 포트와 배터리 잭 주변 확대 그림. 두 단자 사이의 리셋 버튼을 화살표로 표시" width="1440" height="600" loading="lazy" decoding="async"><figcaption data-shell="resetCaption">micro:bit 뒷면의 리셋 버튼</figcaption></figure>
+  </section>
+  </div>
+  <footer class="ui-dialog-footer"><form method="dialog" class="ui-dialog-actions"><button type="submit" data-shell="close">닫기</button></form></footer>
+</dialog>
+<dialog id="installation-troubleshooting" class="ui-dialog connection-troubleshooting" aria-labelledby="installation-troubleshooting-title">
+  <header class="ui-dialog-header"><h2 id="installation-troubleshooting-title" class="ui-dialog-title" tabindex="-1" data-shell="usbHelp">USB 설치 도움말</h2><form method="dialog" class="ui-dialog-dismiss"><button type="submit" class="ui-dialog-close" data-shell-aria-label="closeInstallHelp" aria-label="설치 도움말 닫기">✕</button></form></header>
+  <div class="ui-dialog-body">
+    <section><h3 data-shell="usbMissing">보드가 목록에 없어요</h3><p data-shell="usbCable">micro:bit V2를 데이터 전송용 USB 케이블로 연결해 주세요. 충전 전용 케이블로는 설치할 수 없어요. 다른 USB 포트나 데이터 케이블로도 확인해 보세요.</p></section>
+    <section><h3 data-shell="usbInstallFails">연결은 되는데 설치가 안 돼요</h3><p data-shell="usbRelease">보드를 사용 중인 다른 탭이나 프로그램의 연결을 해제한 뒤 다시 시도하세요. 현재 설치가 진행 중이라면 완료되거나 오류가 표시될 때까지 기다려 주세요.</p></section>
+    <section><h3 data-shell="programFails">설치 후에도 작동하지 않아요</h3><p data-shell="fullInstall">Bluetooth를 다시 연결하고 보드의 전원을 껐다 켜도 작동하지 않으면, USB로 연결해 프로그램 전체를 다시 설치해 보세요.</p><button type="button" id="recover-program" data-shell="usbRecovery">USB 복구 설치</button></section>
+    <section><h3 data-shell="alternativeInstall">다른 방법으로 설치하고 싶어요</h3><p data-shell-phrase="driveInstall">컴퓨터에서 보드가 <strong>MICROBIT 드라이브</strong>로 보인다면 파일을 복사해 설치할 수 있어요. 휴대폰·태블릿에서 파일을 받는 것만으로 설치되지는 않아요.</p>
+      <p id="installation-program-name"></p>
+      <ol><li data-shell="downloadStep">아래 버튼으로 선택한 센서의 프로그램 파일을 받으세요.</li><li data-shell-phrase="copyHex">micro:bit V2를 컴퓨터에 USB로 연결하고, 받은 <strong>.hex 파일을 MICROBIT 드라이브에 복사</strong>하세요.</li><li data-shell-phrase="afterCopy">복사가 끝나고 보드가 다시 시작할 때까지 기다린 뒤, 이 창을 닫고 <strong>이미 올바른 프로그램이 있어요</strong>를 선택하세요. 다음 단계에서 Bluetooth 연결과 새 측정값을 확인합니다.</li></ol>
+      <p data-shell="driveMissing">드라이브가 보이지 않으면 먼저 케이블과 USB 연결을 확인해 주세요.</p>
+      <button type="button" id="download-program" data-shell="downloadProgram">프로그램 파일 받기</button><p id="installation-download-blocked" class="lab-note" hidden data-shell="downloadBlocked">기록·저장을 마치고 장치 연결을 해제한 뒤 실제 실험의 준비 화면에서 파일을 받을 수 있어요.</p>
+      <p id="installation-download-status" role="status"></p>
+    </section>
+  </div>
+  <footer class="ui-dialog-footer"><form method="dialog" class="ui-dialog-actions"><button type="submit" data-shell="close">닫기</button></form></footer>
+</dialog>
+<dialog id="leave-dialog" class="ui-dialog" data-dialog-size="compact" aria-labelledby="leave-dialog-title" aria-describedby="leave-dialog-note"><form method="dialog" class="ui-dialog-form">
+  <header class="ui-dialog-header"><h2 id="leave-dialog-title" class="ui-dialog-title" data-copy="dialogs.leaveTitle">현재 실험을 보관할까요?</h2></header>
+  <div class="ui-dialog-body"><p id="leave-dialog-note" class="ui-dialog-description" data-copy="dialogs.leaveNote">현재 기록과 분석을 저장한 뒤 계속합니다.</p></div>
+  <footer class="ui-dialog-footer"><div class="ui-dialog-actions"><button value="cancel" autofocus data-copy="dialogs.stay">현재 실험에 머물기</button><button id="leave-save" value="save" data-ui-action="primary"></button></div></footer>
+</form></dialog>
+<dialog id="csv-mapping" class="ui-dialog" aria-labelledby="csv-mapping-title"><form method="dialog" class="ui-dialog-form">
+  <header class="ui-dialog-header"><h2 id="csv-mapping-title" class="ui-dialog-title" tabindex="-1" autofocus data-copy="dialogs.csvTitle">CSV 열 확인</h2></header>
+  <div class="ui-dialog-body"><p class="ui-dialog-description" data-copy="dialogs.csvNote">가져올 열과 단위를 선택하세요. 시각이 없는 자료도 가져올 수 있어요.</p><div id="csv-columns"></div></div>
+  <footer class="ui-dialog-footer"><div class="ui-dialog-actions"><button value="cancel" data-copy="common.cancel">취소</button><button value="apply" data-copy="dialogs.import" data-ui-action="primary">이 설정으로 가져오기</button></div></footer>
+</form></dialog>
+<noscript data-shell="needsJavaScript">이 앱을 사용하려면 JavaScript를 허용해 주세요.</noscript></body></html>
+
+

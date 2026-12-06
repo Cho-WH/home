@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 554" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif" fill="#19394e" lang="ko" xml:lang="ko">
+  <title id="title">센서 측정값과 회전 주기로 구심가속도 비교하기</title>
+  <desc id="desc">수평 등속 회전을 옆에서 보면, 가속도 센서가 감지하는 값은 축을 향하는 수평 성분 a와 위쪽 지지 성분의 벡터합이에요. 지지 성분의 크기는 g이고, 합성된 크기의 구간 평균은 Ā예요. 위에서 보면 구심가속도는 항상 회전축을 향해요. 반지름 r과 주기 T로도 그 크기를 구해 두 결과를 비교해요.</desc>
+  <defs>
+    <marker id="support" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="3.8" markerHeight="3.8" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#526976"/></marker>
+    <marker id="inward" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="3.8" markerHeight="3.8" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#087975"/></marker>
+    <marker id="reading" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="3.8" markerHeight="3.8" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#245771"/></marker>
+  </defs>
+  <rect width="640" height="554" rx="16" fill="#fbfcfc"/>
+  <rect x="18" y="18" width="296" height="382" rx="14" fill="#eef5f8" stroke="#c6d9df" stroke-width="1.5"/>
+  <rect x="326" y="18" width="296" height="382" rx="14" fill="#fbf3eb" stroke="#e3d1c6" stroke-width="1.5"/>
+  <g text-anchor="middle" font-size="25" font-weight="700">
+    <text x="166" y="57">가속도 센서 측정값</text>
+    <text x="474" y="57">회전 반지름과 주기</text>
+  </g>
+  <!-- Side view. Specific force is the upward support component plus the inward component. -->
+  <path d="M86 223 V98 H229" fill="none" stroke="#7995a2" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <path d="M214 223 V208 H229" fill="none" stroke="#91a9b4" stroke-width="1.7"/>
+  <g fill="none" stroke-width="4.5">
+    <path d="M229 223 V98" stroke="#526976" marker-end="url(#support)"/>
+    <path d="M229 223 H86" stroke="#087975" marker-end="url(#inward)"/>
+    <path d="M229 223 L86 98" stroke="#245771" marker-end="url(#reading)"/>
+  </g>
+  <circle cx="229" cy="223" r="5" fill="#19394e"/>
+  <g font-size="25" text-anchor="middle" font-style="italic" font-weight="600">
+    <text x="248" y="163" fill="#526976">g</text>
+    <text x="148" y="250" fill="#087975">a</text>
+    <text x="142" y="174" fill="#245771">Ā</text>
+  </g>
+  <!-- Top view. The dashed radius ends on the chip's circular path. -->
+  <circle cx="476" cy="167" r="76" fill="#dcecef" stroke="#477084" stroke-width="2.8"/>
+  <circle cx="476" cy="167" r="57" fill="none" stroke="#b3cdd4" stroke-width="1.4"/>
+  <path d="M396 132 A87 87 0 0 1 452 83" fill="none" stroke="#a75630" stroke-width="3.3"/>
+  <path d="M451 77 L462 81 L454 91 Z" fill="#a75630"/>
+  <path d="M476 167 L422.26 220.74" fill="none" stroke="#5f7985" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="476" cy="167" r="5" fill="#294c60"/>
+  <path d="M552 167 H490" fill="none" stroke="#087975" stroke-width="4.5" marker-end="url(#inward)"/>
+  <circle cx="552" cy="167" r="6" fill="#a75630" stroke="#fff" stroke-width="1.6"/>
+  <g text-anchor="middle" font-size="25" font-style="italic" font-weight="600">
+    <text x="437" y="194" fill="#526976">r</text>
+    <text x="520" y="155" fill="#087975">a</text>
+  </g>
+  <g font-size="19.5" text-anchor="middle">
+    <text x="166" y="291">g · 위쪽 지지 성분의 크기</text>
+    <text x="166" y="321">Ā · 측정한 크기의 구간 평균</text>
+    <text x="474" y="291">r · 축에서 센서 칩까지의 거리</text>
+    <text x="474" y="321">T · 한 바퀴 도는 시간</text>
+  </g>
+  <path d="M40 341 H292 M348 341 H600" fill="none" stroke="#bfcfd2" stroke-width="1.5"/>
+  <g font-size="28" font-weight="600" text-anchor="middle">
+    <text x="166" y="380" fill="#245771">Ā² = g² + a²</text>
+    <text x="474" y="380" fill="#914521">a = 4π²r / T²</text>
+  </g>
+  <path d="M166 401 V409 Q166 420 178 420 H306 Q320 420 320 433 M474 401 V409 Q474 420 462 420 H334 Q320 420 320 433" fill="none" stroke="#74919b" stroke-width="2.5"/>
+  <path d="M313 432 H327 L320 441 Z" fill="#74919b"/>
+  <rect x="37" y="446" width="566" height="86" rx="12" fill="#e4f1ef" stroke="#a8ccc6" stroke-width="1.5"/>
+  <g stroke="#376a68" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M59 461 H88 L100 473 V517 H59 Z" fill="#fff"/>
+    <path d="M88 461 V474 H100" fill="none"/>
+    <path d="M67 485 H90" stroke="#245771"/><path d="M67 494 H93" stroke="#a75630"/><path d="M67 505 H84" stroke="#94a8a8"/>
+  </g>
+  <text x="116" y="482" font-size="25" font-weight="700">구심가속도 a 비교</text>
+  <text x="116" y="511" font-size="19">두 값의 차이와 그 이유를 보고서에 정리해요.</text>
+</svg>

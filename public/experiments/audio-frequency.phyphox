@@ -1,0 +1,161 @@
+<!-- Adapted 2026-11-19 from phyphox Frequency History, GNU GPL v3.
+     Copyright 2016 Dr. Sebastian Staacks, 2nd Institute of Physics, RWTH Aachen University.
+     https://github.com/phyphox/phyphox-experiments/blob/af5c1a52a888426f0acff0284bb6a6564e113afb/frequency_history.phyphox
+     See COPYING.txt. The adaptation localizes the interface and records a gap when a frame has no period estimate. -->
+<phyphox version="1.14" locale="ko">
+  <title>음향 진동수와 주기</title>
+  <category>스마트폰 센서 실험실</category>
+  <description>스마트폰 마이크로 일정한 높이의 단일음을 듣고 진동수와 주기를 구합니다. 여러 음이 섞이면 값이 불안정할 수 있어요.</description>
+  <translations>
+    <translation locale="en">
+      <title>Sound frequency and period</title>
+      <category>Smartphone Sensor Lab</category>
+      <description>Measure the frequency and period of a steady single tone with the phone microphone. A mixture of tones may produce unstable readings.</description>
+      <string original="시간">Time</string>
+      <string original="진동수와 주기">Frequency and period</string>
+      <string original="진동수">Frequency</string>
+      <string original="주기">Period</string>
+    </translation>
+  </translations>
+  <data-containers>
+    <container size="480">recording</container>
+    <container>sample_count</container>
+    <container>rate</container>
+    <container>tmax</container>
+    <container size="480">time</container>
+    <container size="480">autocorrelation_t</container>
+    <container size="480">autocorrelation</container>
+    <container>dt</container>
+    <container>t0</container>
+    <container>t1</container>
+    <container>t2</container>
+    <container size="480">search_t</container>
+    <container size="480">search_y</container>
+    <container>period_estimate</container>
+    <container>accepted_period</container>
+    <container>frame_period</container>
+    <container>frame_frequency</container>
+    <container>now</container>
+    <container size="0">time_hist</container>
+    <container size="0">period</container>
+    <container size="0">frequency</container>
+  </data-containers>
+  <input>
+    <audio rate="48000">
+      <output>recording</output>
+      <output component="rate">rate</output>
+    </audio>
+  </input>
+  <views>
+    <view label="진동수와 주기">
+      <value label="진동수" unit="Hz" precision="1">
+        <input>frequency</input>
+      </value>
+      <value label="주기" unit="s" precision="5">
+        <input>period</input>
+      </value>
+      <graph label="진동수" labelX="시간" unitX="s" labelY="진동수" unitY="Hz" timeOnX="true" style="dots" partialUpdate="true" logY="true">
+        <input axis="x">time_hist</input>
+        <input axis="y">frequency</input>
+      </graph>
+      <graph label="주기" labelX="시간" unitX="s" labelY="주기" unitY="s" timeOnX="true" style="dots" partialUpdate="true">
+        <input axis="x">time_hist</input>
+        <input axis="y">period</input>
+      </graph>
+    </view>
+  </views>
+  <analysis sleep="0.01" requireFill="recording" requireFillThreshold="480">
+    <count>
+      <input clear="false">recording</input>
+      <output>sample_count</output>
+    </count>
+    <divide>
+      <input type="value">479</input>
+      <input clear="false">rate</input>
+      <output>tmax</output>
+    </divide>
+    <ramp>
+      <input as="start" type="value">0</input>
+      <input as="stop">tmax</input>
+      <output>time</output>
+    </ramp>
+    <!-- Find the next peak near four times the first falling zero crossing. -->
+    <autocorrelation>
+      <input as="x">time</input>
+      <input as="y">recording</input>
+      <output as="x">autocorrelation_t</output>
+      <output as="y">autocorrelation</output>
+    </autocorrelation>
+    <threshold falling="true">
+      <input as="x" clear="false">autocorrelation_t</input>
+      <input as="y" clear="false">autocorrelation</input>
+      <output>t0</output>
+    </threshold>
+    <multiply>
+      <input clear="false">t0</input>
+      <input type="value">2</input>
+      <output>dt</output>
+    </multiply>
+    <add>
+      <input>t0</input>
+      <input clear="false">dt</input>
+      <output>t1</output>
+    </add>
+    <add>
+      <input clear="false">t1</input>
+      <input>dt</input>
+      <output>t2</output>
+    </add>
+    <rangefilter>
+      <input>autocorrelation_t</input>
+      <input as="min">t1</input>
+      <input as="max">t2</input>
+      <input>autocorrelation</input>
+      <output>search_t</output>
+      <output>search_y</output>
+    </rangefilter>
+    <max>
+      <input as="y">search_y</input>
+      <input as="x">search_t</input>
+      <output as="position">period_estimate</output>
+    </max>
+    <rangefilter>
+      <input>period_estimate</input>
+      <input as="min" type="value">0.0001</input>
+      <input as="max" type="value">0.0075</input>
+      <output>accepted_period</output>
+    </rangefilter>
+    <!-- The one-value buffer keeps the estimate if present and NaN otherwise. -->
+    <append>
+      <input type="value">NaN</input>
+      <input>accepted_period</input>
+      <output>frame_period</output>
+    </append>
+    <divide>
+      <input type="value">1</input>
+      <input clear="false">frame_period</input>
+      <output>frame_frequency</output>
+    </divide>
+    <timer>
+      <output>now</output>
+    </timer>
+    <rangefilter>
+      <input>sample_count</input>
+      <input as="min" type="value">480</input>
+      <input>now</input>
+      <input>frame_period</input>
+      <input>frame_frequency</input>
+      <output>sample_count</output>
+      <output clear="false">time_hist</output>
+      <output clear="false">period</output>
+      <output clear="false">frequency</output>
+    </rangefilter>
+  </analysis>
+  <export>
+    <set name="진동수와 주기">
+      <data name="Time (s)">time_hist</data>
+      <data name="Period (s)">period</data>
+      <data name="Frequency (Hz)">frequency</data>
+    </set>
+  </export>
+</phyphox>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 474" role="img" aria-labelledby="title desc" lang="ko" xml:lang="ko">
+  <title id="title">높이 그래프의 기울기로 속도 구하기</title>
+  <desc id="desc">1초의 시간 창에서 다섯 높이 측정점에 직선을 맞춥니다. 이 직선의 높이는 2.0 m에서 0.5 m로 낮아집니다. 기울기는 −1.5 m/s이며, 이 값을 창 가운데 시각의 속도로 사용합니다.</desc>
+  <rect width="640" height="474" rx="16" fill="#fbfcfa"/>
+  <g font-family="system-ui, 'Malgun Gothic', sans-serif" fill="#233e49">
+    <text x="28" y="43" font-size="27" font-weight="650">상대 높이 (m)</text>
+    <g font-size="21" fill="#435a61">
+      <circle cx="40" cy="79" r="6.5" fill="#267b79"/>
+      <text x="57" y="86">측정한 높이</text>
+      <path d="M307 79h37" stroke="#985a24" stroke-width="4"/>
+      <text x="356" y="86">측정점에 맞춘 직선</text>
+    </g>
+    <!-- Horizontal run is 1 s; the fitted height changes from 2.0 m to 0.5 m. -->
+    <g fill="none" stroke="#dce4de" stroke-width="1.5"><path d="M70 145H600M70 198H600M70 251H600M70 304H600"/></g>
+    <path d="M70 116V327H600" fill="none" stroke="#536b70" stroke-width="2.3"/>
+    <g text-anchor="end" font-size="22" fill="#41565b">
+      <text x="60" y="152">2.0</text><text x="60" y="205">1.5</text>
+      <text x="60" y="258">1.0</text><text x="60" y="311">0.5</text>
+    </g>
+    <path d="M82 145H506V304" fill="none" stroke="#9c622f" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <path d="M492 145v14h14" fill="none" stroke="#ac8258" stroke-width="1.5"/>
+    <g font-size="23" font-weight="650" fill="#814d23">
+      <text x="294" y="135" text-anchor="middle">1 s</text>
+      <text x="518" y="233">−1.5 m</text>
+    </g>
+    <path d="M82 136.5V145M188 184.75V200.1M294 224.5V211.8M400 264.25V279.6M506 304V295.5" fill="none" stroke="#728b89" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <path d="M82 145L506 304" fill="none" stroke="#985a24" stroke-width="4.3"/>
+    <g fill="#267b79" stroke="#fbfcfa" stroke-width="1.7">
+      <circle cx="82" cy="136.5" r="6.7"/><circle cx="188" cy="200.1" r="6.7"/>
+      <circle cx="294" cy="211.8" r="6.7"/><circle cx="400" cy="279.6" r="6.7"/><circle cx="506" cy="295.5" r="6.7"/>
+    </g>
+    <path d="M82 327v6m106-6v6m106-6v6m106-6v6m106-6v6" stroke="#536b70" stroke-width="2"/>
+    <g text-anchor="middle" font-size="21" fill="#41565b">
+      <text x="82" y="358">0.00</text><text x="188" y="358">0.25</text><text x="294" y="358">0.50</text>
+      <text x="400" y="358">0.75</text><text x="506" y="358">1.00</text>
+    </g>
+    <text x="300" y="390" font-size="24" font-weight="550" text-anchor="middle">창 안의 시간 (s)</text>
+    <rect x="24" y="410" width="592" height="47" rx="10" fill="#f6eddf"/>
+    <text x="320" y="442" text-anchor="middle" font-size="25" font-weight="650" fill="#774c29">v ≈ Δh / Δt = −1.5 m / 1 s = −1.5 m/s</text>
+  </g>
+</svg>

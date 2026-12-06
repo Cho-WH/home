@@ -1,0 +1,43 @@
+<phyphox version="1.14" locale="ko">
+  <title>조도 · 1 Hz</title>
+  <category>스마트폰 센서 실험실</category>
+  <description>조도 센서에 닿는 빛을 측정합니다. 같은 네트워크의 태블릿이나 노트북에서 실시간 값을 보려면 메뉴에서 원격 접근을 허용하세요.</description>
+  <translations>
+    <translation locale="en">
+      <title>Illuminance · 1 Hz</title>
+      <category>Smartphone Sensor Lab</category>
+      <description>Measure the light reaching the light sensor. To view live readings on a tablet or laptop on the same network, enable remote access in the menu.</description>
+      <string original="그래프">Graph</string>
+      <string original="시간">Time</string>
+      <string original="수치">Values</string>
+      <string original="조도">Illuminance</string>
+    </translation>
+  </translations>
+  <data-containers>
+    <container size="0">illum_time</container>
+    <container size="0">illum</container>
+  </data-containers>
+  <input>
+    <sensor type="light" rate="1" rateStrategy="limit">
+      <output component="t">illum_time</output>
+      <output component="x">illum</output>
+    </sensor>
+  </input>
+  <views>
+    <view label="그래프">
+      <graph label="조도" labelX="시간" unitX="s" labelY="조도" unitY="lx" timeOnX="true" partialUpdate="true">
+        <input axis="x">illum_time</input>
+        <input axis="y">illum</input>
+      </graph>
+    </view>
+    <view label="수치">
+      <value label="조도" size="2" precision="1" unit="lx"><input>illum</input></value>
+    </view>
+  </views>
+  <export>
+    <set name="조도">
+      <data name="Time (s)">illum_time</data>
+      <data name="Illuminance (lx)">illum</data>
+    </set>
+  </export>
+</phyphox>

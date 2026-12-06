@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-labelledby="title desc">
+  <title id="title">DC supply and circuit components</title>
+  <desc id="desc">DC supply with output controls and red and black terminals, a resistor with color bands and a small lamp in a holder.</desc>
+  <!-- Original vector illustration; power supply styling follows ina219-circuit.svg. -->
+  <defs>
+    <linearGradient id="face" x2="0" y2="1"><stop stop-color="#fcfdfb"/><stop offset="1" stop-color="#dce5e2"/></linearGradient>
+    <linearGradient id="metal" x2="1" y2="0"><stop stop-color="#82959e"/><stop offset=".45" stop-color="#e2e9e9"/><stop offset="1" stop-color="#85969e"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#f9fcfc" stop-opacity=".95"/><stop offset=".6" stop-color="#d6e9ec" stop-opacity=".75"/><stop offset="1" stop-color="#8eafb7" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="resistor" x2="0" y2="1"><stop stop-color="#eed9ae"/><stop offset=".5" stop-color="#fff0ce"/><stop offset="1" stop-color="#c9a97b"/></linearGradient>
+  </defs>
+  <!-- Shallow perspective matches the equipment posters without implying a wired circuit. -->
+  <g stroke-linejoin="round">
+    <path d="M30 68 58 44H224L198 68Z" fill="#eef3f0" stroke="#b9c9c5" stroke-width="2"/>
+    <path d="M198 68 224 44V162L198 186Z" fill="#a5b8b6" stroke="#91a6a6" stroke-width="2"/>
+    <rect x="30" y="68" width="168" height="118" rx="9" fill="url(#face)" stroke="#aabcb4" stroke-width="2"/>
+    <path d="M43 186v7h26v-7m92 0v7h24v-7" fill="#435263"/>
+    <rect x="44" y="84" width="89" height="46" rx="5" fill="#243c40"/>
+    <rect x="49" y="89" width="79" height="36" rx="3" fill="#304e50"/>
+    <text x="89" y="114" text-anchor="middle" font-family="sans-serif" font-size="22" letter-spacing="4" fill="#bee3cf">DC</text>
+    <circle cx="164" cy="107" r="19" fill="#99aca9"/>
+    <circle cx="162" cy="104" r="18" fill="url(#face)" stroke="#aabcb4" stroke-width="2"/>
+    <path d="M162 91v8M44 140h139" stroke="#8b9f99" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="66" cy="162" r="12" fill="#d75953" stroke="#ae3e3d" stroke-width="2"/>
+    <circle cx="66" cy="162" r="5" fill="#782b2c"/>
+    <circle cx="114" cy="162" r="12" fill="#35434d" stroke="#26323a" stroke-width="2"/>
+    <circle cx="114" cy="162" r="5" fill="#15222c"/>
+    <path d="M83 157v10m-5-5h10m43 0h10" stroke="#53686c" stroke-width="2" stroke-linecap="round"/>
+    <rect x="162" y="155" width="16" height="16" rx="3" fill="#52676b"/>
+    <path d="M170 159v5" stroke="#dce7e2" stroke-width="2"/>
+    <path d="m207 88 9-8m-9 20 9-8m-9 20 9-8m-9 20 9-8" stroke="#718e90" stroke-width="3"/>
+  </g>
+  <!-- Miniature lamp and socket, unlit. -->
+  <path d="M274 156 294 144H356L374 157V178L356 190H291L274 177Z" fill="#677b82"/>
+  <path d="M274 156 294 144H356L374 157 354 171H293Z" fill="#d6dfe0" stroke="#a2b3b7" stroke-width="2"/>
+  <ellipse cx="324" cy="150" rx="24" ry="12" fill="#4b616b"/>
+  <rect x="309" y="119" width="30" height="33" rx="7" fill="url(#metal)" stroke="#8b9fa6" stroke-width="2"/>
+  <path d="m310 128 28-4m-28 12 28-4m-27 12 26-4" stroke="#718790" stroke-width="3"/>
+  <path d="M310 121c0-11-14-17-14-36a28 28 0 0 1 56 0c0 19-14 25-14 36Z" fill="url(#glass)" stroke="#95b4be" stroke-width="2"/>
+  <path d="M318 121 314 91m16 30 4-30m-20 0 5-4 5 6 5-6 5 4" fill="none" stroke="#9d855b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M305 85c0-10 5-17 13-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <g fill="#d1bb86" stroke="#a18e69" stroke-width="2"><ellipse cx="290" cy="157" rx="6" ry="4"/><ellipse cx="355" cy="157" rx="6" ry="4"/></g>
+  <!-- Axial resistor with leads and colour bands. -->
+  <g transform="translate(140 212) rotate(-6)">
+    <path d="M0 0h41m88 0h49" stroke="url(#metal)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M39-9q0-7 9-7h12l10 4h27l10-4h12q9 0 9 7V9q0 7-9 7h-12l-10-4H70l-10 4H48q-9 0-9-7Z" fill="url(#resistor)" stroke="#bea17b" stroke-width="1.5"/>
+    <path d="M53-16v32m15-29v26" stroke="#a74437" stroke-width="6"/>
+    <path d="M85-12v24" stroke="#795235" stroke-width="6"/>
+    <path d="M113-16v32" stroke="#b89a48" stroke-width="5"/>
+  </g>
+</svg>

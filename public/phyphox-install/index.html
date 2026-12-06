@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko" data-visual-theme="luminous">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-viewer="installTitle">phyphox 설치 · 스마트폰 센서 실험실</title>
+  <link rel="icon" href="../assets/branding/sensor-lab-favicon.svg">
+  <link rel="stylesheet" href="../../assets/install-4df7de477298.css">
+</head>
+<body>
+  <main>
+    <header><img src="../assets/branding/sensor-lab-mark-24.svg" alt="" width="24" height="24"><span data-viewer="phoneLab">스마트폰 센서 실험실</span></header>
+    <h1 data-viewer="installPhyphox">phyphox 설치</h1>
+    <div id="progress" class="progress" aria-hidden="true" hidden></div>
+    <p id="status" data-opening-template="{store}를 여는 중이에요. 열리지 않으면 아래에서 선택하세요." role="status" data-viewer="chooseStore">센서로 사용할 휴대폰에 맞는 스토어를 선택하세요.</p>
+    <div class="store-actions">
+      <a class="ui-button" id="android" href="https://play.google.com/store/apps/details?id=de.rwth_aachen.phyphox"><strong>Google Play</strong><small>Android</small></a>
+      <a class="ui-button" id="ios" href="https://apps.apple.com/app/id1127319693"><strong>App Store</strong><small>iPhone · iPad</small></a>
+    </div>
+  </main>
+  <script>
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const store = /Android/i.test(ua) ? 'android' : ios ? 'ios' : null;
+    const statusText = document.querySelector('#status');
+    const prompt = statusText.textContent;
+    const progress = document.querySelector('#progress');
+    function opening(link) {
+      progress.hidden = false;
+      statusText.textContent = statusText.dataset.openingTemplate.replace('{store}', link.querySelector('strong').textContent);
+    }
+    for (const link of document.querySelectorAll('.store-actions a')) {
+      link.addEventListener('click', event => {
+        if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) opening(link);
+      });
+    }
+    addEventListener('pageshow', event => {
+      if (event.persisted) { progress.hidden = true; statusText.textContent = prompt; }
+    });
+    if (store && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      const link = document.getElementById(store);
+      opening(link);
+      requestAnimationFrame(() => requestAnimationFrame(() => location.assign(link.href)));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" lang="en" xml:lang="en">
+<rect width="640" height="400" rx="20" fill="#f3f6fa"/>
+<g font-family="sans-serif" fill="#203b59">
+<text x="36" y="43" font-size="22" font-weight="700">Compare mean velocities over a common interval</text>
+<rect x="30" y="70" width="580" height="240" rx="10" fill="white"/>
+<rect x="240" y="94" width="150" height="192" fill="#c3d4e8" opacity=".5"/>
+<path d="M60 96V280H580" fill="none" stroke="#9aaabb" stroke-width="2"/>
+<path d="M65 268H135Q155 268 175 195L207 142H417L449 210Q468 268 490 268H575" fill="none" stroke="#316895" stroke-width="4"/>
+<path d="M65 268H145Q175 268 195 195L221 150L420 151L460 211Q478 270 508 270H575" fill="none" stroke="#c77e38" stroke-width="4"/>
+<text x="315" y="119" text-anchor="middle" font-size="17">Same time interval</text>
+<circle cx="90" cy="338" r="6" fill="#316895"/>
+<text x="105" y="344" font-size="17">From acceleration</text>
+<circle cx="348" cy="338" r="6" fill="#c77e38"/>
+<text x="363" y="344" font-size="17">From height</text>
+<text x="320" y="380" text-anchor="middle" font-size="19">Select a flat interval → calculate mean velocity</text>
+</g>
+</svg>

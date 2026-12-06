@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 510" role="img" aria-labelledby="title">
+  <title id="title">Select an interval and extend its pressure–temperature trend to zero pressure</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#254e65"/></marker></defs>
+  <rect width="100%" height="100%" rx="18" fill="#f6fafb"/>
+  <g font-family="system-ui,sans-serif" fill="#254e65" font-size="22" text-anchor="middle">
+    <text x="68" y="54" text-anchor="start">Select an interval</text>
+    <rect x="68" y="74" width="503" height="63" rx="8" fill="white" stroke="#8baebe" stroke-width="2"/>
+    <rect x="174" y="75" width="241" height="61" fill="#d5eaf1"/><path d="M76 123q38 3 59-7t44-6q39-13 77-10t77-12q43-10 78-3t150-8" fill="none" stroke="#3189a0" stroke-width="4"/>
+    <path d="M174 76v59m241-59v59" stroke="#245569" stroke-width="5"/>
+    <path d="M75 383h502m-309 42V182" stroke="#254e65" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+    <path d="M145 383L336 284" stroke="#33859c" stroke-width="3" stroke-dasharray="8 6"/><path d="M336 284l180-94" stroke="#33859c" stroke-width="4"/>
+    <circle cx="145" cy="383" r="7" fill="#f9fafb" stroke="#c6803b" stroke-width="4"/>
+    <text x="266" y="170">Pressure</text><text x="499" y="416">Temperature</text><text x="142" y="419">0 hPa</text>
+    <text x="320" y="466">Fit a trend line and examine its intercept.</text>
+  </g>
+</svg>

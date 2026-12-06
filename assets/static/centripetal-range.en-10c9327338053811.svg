@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 554" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif" fill="#19394e" lang="en" xml:lang="en">
+  <title id="title">Mean acceleration magnitude and rotation period over the same interval</title>
+  <desc id="desc">In this example, one magnetic field peak marks each turn. From the first peak to the sixth, five turns take a total time Δt. Average the acceleration magnitudes over that same interval and divide Δt by five to find the period of one turn.</desc>
+  <defs>
+    <path id="peak" d="M-42 0 C-24 0 -19 0 -14 -11 C-8 -25 -7 -49 0 -49 C7 -49 8 -25 14 -11 C19 0 24 0 42 0"/>
+  </defs>
+  <rect width="640" height="554" rx="16" fill="#fbfcfc"/>
+  <text x="320" y="39" text-anchor="middle" font-weight="700" font-size="24" fill="#086c67">Time across the selected interval, Δt</text>
+  <path d="M110 62 V52 H530 V62" fill="none" stroke="#157471" stroke-width="2.5"/>
+  <rect x="110" y="66" width="420" height="247" fill="#deefed"/>
+  <g fill="none" stroke="#65958f" stroke-dasharray="5 6" stroke-width="1.8">
+    <path d="M110 111 V170 M110 213 V313 M530 66 V313"/>
+  </g>
+  <g font-size="23" font-weight="650">
+    <text x="35" y="104">Acceleration magnitude</text>
+    <text x="35" y="205" fill="#a24d25">Magnetic field magnitude</text>
+  </g>
+  <g stroke="#96aab3" stroke-width="1.5" fill="none"><path d="M36 119 V165 H602 M36 219 V303 H602"/></g>
+  <path d="M40 140 Q50 135 63 139 T88 140 T113 137 T138 142 T163 139 T188 136 T213 140 T238 139 T263 140 T288 139 T313 136 T338 140 T363 139 T388 136 T413 140 T438 140 T463 137 T488 140 T513 139 T538 138 T563 141 T588 139 L599 139" fill="none" stroke="#245771" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(0 290)" stroke="#b6532a" stroke-width="4.2" fill="none" stroke-linecap="round">
+    <path d="M40 0 H68 M572 0 H599"/>
+    <use href="#peak" x="110"/><use href="#peak" x="194"/><use href="#peak" x="278"/>
+    <use href="#peak" x="362"/><use href="#peak" x="446"/><use href="#peak" x="530"/>
+  </g>
+  <g fill="#fff" stroke="#aa4d27" stroke-width="3">
+    <circle cx="110" cy="241" r="5"/><circle cx="194" cy="241" r="5"/><circle cx="278" cy="241" r="5"/>
+    <circle cx="362" cy="241" r="5"/><circle cx="446" cy="241" r="5"/><circle cx="530" cy="241" r="5"/>
+  </g>
+  <!-- Tick marks align with six peaks. Labels sit between the marks. -->
+  <path d="M110 321 H530 M110 313 V329 M194 313 V329 M278 313 V329 M362 313 V329 M446 313 V329 M530 313 V329" fill="none" stroke="#157471" stroke-width="2.5"/>
+  <g text-anchor="middle" font-size="21" font-weight="650" fill="#086c67">
+    <text x="152" y="349">1</text><text x="236" y="349">2</text><text x="320" y="349">3</text><text x="404" y="349">4</text><text x="488" y="349">5</text>
+  </g>
+  <text x="320" y="385" text-anchor="middle" font-size="24" font-weight="650">With one peak per turn, five gaps span five turns</text>
+  <path d="M320 397 V406 M174 424 V415 Q174 406 183 406 H457 Q466 406 466 415 V424" fill="none" stroke="#7a949e" stroke-width="2"/>
+  <rect x="29" y="425" width="282" height="105" rx="12" fill="#eef5f8" stroke="#bed2db" stroke-width="1.5"/>
+  <rect x="329" y="425" width="282" height="105" rx="12" fill="#fbf2ea" stroke="#e4cdc0" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="170" y="454" font-size="22" font-weight="650"><tspan x="170" dy="0">Mean acceleration</tspan><tspan x="170" dy="24">magnitude</tspan></text>
+    <text x="170" y="512" font-size="27" fill="#245771">Ā</text>
+    <text x="470" y="465" font-size="22" font-weight="650">Period of one turn</text>
+    <text x="470" y="503" font-size="27" fill="#9c4821">T = Δt / 5</text>
+  </g>
+</svg>

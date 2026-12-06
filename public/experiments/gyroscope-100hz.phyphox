@@ -1,0 +1,84 @@
+<phyphox version="1.14" locale="ko">
+  <title>자이로스코프 · 100 Hz</title>
+  <category>스마트폰 센서 실험실</category>
+  <description>스마트폰의 세 축을 중심으로 한 각속도를 측정합니다. 같은 네트워크의 태블릿이나 노트북에서 실시간 값을 보려면 메뉴에서 원격 접근을 허용하세요.</description>
+  <translations>
+    <translation locale="en">
+      <title>Gyroscope · 100 Hz</title>
+      <category>Smartphone Sensor Lab</category>
+      <description>Measure angular velocity around the three phone axes. To view live readings on a tablet or laptop on the same network, enable remote access in the menu.</description>
+      <string original="그래프">Graph</string>
+      <string original="X축">X axis</string>
+      <string original="시간">Time</string>
+      <string original="Y축">Y axis</string>
+      <string original="Z축">Z axis</string>
+      <string original="크기">Magnitude</string>
+      <string original="겹쳐 보기">Overlay</string>
+      <string original="수치">Values</string>
+      <string original="각속도">Angular velocity</string>
+      <string original="각속도 크기">Angular speed</string>
+    </translation>
+  </translations>
+  <data-containers>
+    <container size="0">gyr_time</container>
+    <container size="0">gyrX</container>
+    <container size="0">gyrY</container>
+    <container size="0">gyrZ</container>
+    <container size="0">gyr</container>
+  </data-containers>
+  <input>
+    <sensor type="gyroscope" rate="100" rateStrategy="limit">
+      <output component="t">gyr_time</output>
+      <output component="x">gyrX</output>
+      <output component="y">gyrY</output>
+      <output component="z">gyrZ</output>
+      <output component="abs">gyr</output>
+    </sensor>
+  </input>
+  <views>
+    <view label="그래프">
+      <graph label="X축" labelX="시간" unitX="s" labelY="각속도" unitY="rad/s" unitYperX="rad/s²" timeOnX="true" partialUpdate="true" color="green">
+        <input axis="x">gyr_time</input><input axis="y">gyrX</input>
+      </graph>
+      <graph label="Y축" labelX="시간" unitX="s" labelY="각속도" unitY="rad/s" unitYperX="rad/s²" timeOnX="true" partialUpdate="true" color="blue">
+        <input axis="x">gyr_time</input><input axis="y">gyrY</input>
+      </graph>
+      <graph label="Z축" labelX="시간" unitX="s" labelY="각속도" unitY="rad/s" unitYperX="rad/s²" timeOnX="true" partialUpdate="true" color="yellow">
+        <input axis="x">gyr_time</input><input axis="y">gyrZ</input>
+      </graph>
+    </view>
+    <view label="크기">
+      <graph label="각속도 크기" labelX="시간" unitX="s" labelY="각속도" unitY="rad/s" unitYperX="rad/s²" timeOnX="true" partialUpdate="true">
+        <input axis="x">gyr_time</input><input axis="y">gyr</input>
+      </graph>
+      <value label="각속도 크기" size="2" precision="3" unit="rad/s"><input>gyr</input></value>
+    </view>
+    <view label="겹쳐 보기">
+      <graph label="각속도" labelX="시간" unitX="s" labelY="각속도" unitY="rad/s" unitYperX="rad/s²" timeOnX="true" partialUpdate="true">
+        <input axis="x" color="green">gyr_time</input><input axis="y">gyrX</input>
+        <input axis="x" color="blue">gyr_time</input><input axis="y">gyrY</input>
+        <input axis="x" color="yellow">gyr_time</input><input axis="y">gyrZ</input>
+        <input axis="x" color="white">gyr_time</input><input axis="y">gyr</input>
+      </graph>
+      <value label="X축" unit="rad/s" precision="3" color="green"><input>gyrX</input></value>
+      <value label="Y축" unit="rad/s" precision="3" color="blue"><input>gyrY</input></value>
+      <value label="Z축" unit="rad/s" precision="3" color="yellow"><input>gyrZ</input></value>
+      <value label="크기" unit="rad/s" precision="3" color="white"><input>gyr</input></value>
+    </view>
+    <view label="수치">
+      <value label="X축" size="2" unit="rad/s" precision="3" color="green"><input>gyrX</input></value>
+      <value label="Y축" size="2" unit="rad/s" precision="3" color="blue"><input>gyrY</input></value>
+      <value label="Z축" size="2" unit="rad/s" precision="3" color="yellow"><input>gyrZ</input></value>
+      <value label="크기" size="2" unit="rad/s" precision="3" color="white"><input>gyr</input></value>
+    </view>
+  </views>
+  <export>
+    <set name="각속도">
+      <data name="Time (s)">gyr_time</data>
+      <data name="X (rad/s)">gyrX</data>
+      <data name="Y (rad/s)">gyrY</data>
+      <data name="Z (rad/s)">gyrZ</data>
+      <data name="Magnitude (rad/s)">gyr</data>
+    </set>
+  </export>
+</phyphox>

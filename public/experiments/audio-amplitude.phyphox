@@ -1,0 +1,153 @@
+<!-- Adapted 2026-11-19 from phyphox Audio Amplitude, GNU GPL v3.
+     Copyright 2016 Dr. Sebastian Staacks, 2nd Institute of Physics, RWTH Aachen University.
+     https://github.com/phyphox/phyphox-experiments/blob/af5c1a52a888426f0acff0284bb6a6564e113afb/audio_amplitude.phyphox
+     See COPYING.txt. The adaptation localizes the interface and records the calibration offset with each timestamp. -->
+<phyphox version="1.20" locale="ko">
+  <title>음향 진폭</title>
+  <category>스마트폰 센서 실험실</category>
+  <description>스마트폰 마이크로 소리 레벨의 변화를 측정합니다. 보정 전에는 같은 스마트폰에서 측정한 값끼리 비교하세요.</description>
+  <translations>
+    <translation locale="en">
+      <title>Sound amplitude</title>
+      <category>Smartphone Sensor Lab</category>
+      <description>Measure changes in sound level with the phone microphone. Before calibration, compare readings from the same phone.</description>
+      <string original="시간">Time</string>
+      <string original="소리 크기">Sound amplitude</string>
+      <string original="소리 레벨">Sound level</string>
+      <string original="소리 레벨 변화">Sound level over time</string>
+      <string original="음압 레벨과 비교하려면 보정 탭에서 기준값을 설정하세요.">Set a reference in the Calibration tab to compare with sound pressure level.</string>
+      <string original="보정">Calibration</string>
+      <string original="일정한 소리를 내고 별도의 소음계로 측정한 음압 레벨을 입력하세요. 같은 소리를 스마트폰으로 측정하는 동안 보정 버튼을 누르세요.">Make a steady sound and enter its sound pressure level measured with a separate sound level meter. Press the calibration button while the phone measures the same sound.</string>
+      <string original="기준 음압 레벨">Reference sound pressure level</string>
+      <string original="기준값으로 보정">Calibrate using reference</string>
+      <string original="적용된 보정값">Applied calibration offset</string>
+      <string original="이 스마트폰에서 이전에 구한 보정값이 있으면 다시 적용할 수 있어요.">You can reuse a calibration offset obtained earlier on this phone.</string>
+      <string original="보정값 직접 입력">Enter calibration offset</string>
+      <string original="입력한 보정값 적용">Apply entered offset</string>
+    </translation>
+  </translations>
+  <data-containers>
+    <container size="4800">recording</container>
+    <container>sample_count</container>
+    <container size="4800">squared</container>
+    <container>sum</container>
+    <container>mean</container>
+    <container>ln_mean</container>
+    <container static="true">ln_10</container>
+    <container>level_uncalibrated</container>
+    <container>level</container>
+    <container>now</container>
+    <container size="0">time</container>
+    <container size="0">dB</container>
+    <container size="0">calibration_history</container>
+    <container init="0" clearGroup="Calibration">calibration</container>
+    <container init="60" clearGroup="Calibration">reference_level</container>
+    <container clearGroup="Calibration">custom_offset</container>
+    <container>reference_offset</container>
+  </data-containers>
+  <input>
+    <audio rate="48000">
+      <output>recording</output>
+    </audio>
+  </input>
+  <views>
+    <view label="소리 크기">
+      <value label="소리 레벨" unit="dB" size="3" precision="1">
+        <input>dB</input>
+      </value>
+      <graph label="소리 레벨 변화" labelX="시간" unitX="s" labelY="소리 레벨" unitY="dB" timeOnX="true" partialUpdate="true">
+        <input axis="x">time</input>
+        <input axis="y">dB</input>
+      </graph>
+      <info label="음압 레벨과 비교하려면 보정 탭에서 기준값을 설정하세요."/>
+    </view>
+    <view label="보정">
+      <info label="일정한 소리를 내고 별도의 소음계로 측정한 음압 레벨을 입력하세요. 같은 소리를 스마트폰으로 측정하는 동안 보정 버튼을 누르세요."/>
+      <edit label="기준 음압 레벨" unit="dB">
+        <output>reference_level</output>
+      </edit>
+      <button label="기준값으로 보정">
+        <input>reference_offset</input>
+        <output>calibration</output>
+      </button>
+      <value label="적용된 보정값" unit="dB" precision="1">
+        <input>calibration</input>
+      </value>
+      <info label="이 스마트폰에서 이전에 구한 보정값이 있으면 다시 적용할 수 있어요."/>
+      <edit label="보정값 직접 입력" unit="dB">
+        <output>custom_offset</output>
+      </edit>
+      <button label="입력한 보정값 적용">
+        <input>custom_offset</input>
+        <output>calibration</output>
+      </button>
+    </view>
+  </views>
+  <analysis sleep="0.1" requireFill="recording" requireFillThreshold="4800">
+    <count>
+      <input clear="false">recording</input>
+      <output>sample_count</output>
+    </count>
+    <power>
+      <input as="base">recording</input>
+      <input as="exponent" type="value">2</input>
+      <output>squared</output>
+    </power>
+    <integrate>
+      <input>squared</input>
+      <output>sum</output>
+    </integrate>
+    <!-- Keep the normalization and logarithm from phyphox Audio Amplitude. -->
+    <divide>
+      <input>sum</input>
+      <input type="value">2400</input>
+      <output>mean</output>
+    </divide>
+    <log>
+      <input>mean</input>
+      <output>ln_mean</output>
+    </log>
+    <log>
+      <input type="value">10</input>
+      <output>ln_10</output>
+    </log>
+    <divide>
+      <input>ln_mean</input>
+      <input clear="false">ln_10</input>
+      <input type="value">0.1</input>
+      <output>level_uncalibrated</output>
+    </divide>
+    <add>
+      <input clear="false">level_uncalibrated</input>
+      <input clear="false">calibration</input>
+      <output>level</output>
+    </add>
+    <subtract>
+      <input clear="false">reference_level</input>
+      <input>level_uncalibrated</input>
+      <output>reference_offset</output>
+    </subtract>
+    <timer>
+      <output>now</output>
+    </timer>
+    <!-- Analysis can run once before microphone input is available. Append only complete frames. -->
+    <rangefilter>
+      <input>sample_count</input>
+      <input as="min" type="value">4800</input>
+      <input>now</input>
+      <input>level</input>
+      <input clear="false">calibration</input>
+      <output>sample_count</output>
+      <output clear="false">time</output>
+      <output clear="false">dB</output>
+      <output clear="false">calibration_history</output>
+    </rangefilter>
+  </analysis>
+  <export>
+    <set name="소리 크기">
+      <data name="Time (s)">time</data>
+      <data name="Sound level (dB)">dB</data>
+      <data name="Calibration offset (dB)">calibration_history</data>
+    </set>
+  </export>
+</phyphox>

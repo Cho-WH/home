@@ -1,0 +1,78 @@
+<phyphox version="1.10" locale="ko">
+  <title>가속도(g제외) · 20 Hz</title>
+  <category>스마트폰 센서 실험실</category>
+  <description>같은 네트워크의 태블릿이나 노트북에서 실시간 값을 보려면 메뉴에서 원격 접근을 허용하세요.</description>
+  <translations>
+    <translation locale="en">
+      <title>Acceleration (without g) · 20 Hz</title>
+      <category>Smartphone Sensor Lab</category>
+      <description>To view live readings on a tablet or laptop on the same network, enable remote access in the menu.</description>
+      <string original="그래프">Graph</string>
+      <string original="X축">X axis</string>
+      <string original="시간">Time</string>
+      <string original="가속도">Acceleration</string>
+      <string original="Y축">Y axis</string>
+      <string original="Z축">Z axis</string>
+      <string original="크기">Magnitude</string>
+      <string original="가속도 크기">Acceleration magnitude</string>
+      <string original="겹쳐 보기">Overlay</string>
+      <string original="수치">Values</string>
+    </translation>
+  </translations>
+  <data-containers>
+    <container size="0">t</container>
+    <container size="0">x</container>
+    <container size="0">y</container>
+    <container size="0">z</container>
+    <container size="0">abs</container>
+  </data-containers>
+  <input>
+    <sensor type="linear_acceleration" rate="20">
+      <output component="t">t</output><output component="x">x</output>
+      <output component="y">y</output><output component="z">z</output>
+      <output component="abs">abs</output>
+    </sensor>
+  </input>
+  <views>
+    <view label="그래프">
+      <graph label="X축" labelX="시간" unitX="s" labelY="가속도" unitY="m/s²" timeOnX="true" partialUpdate="true">
+        <input axis="x" color="green">t</input><input axis="y">x</input>
+      </graph>
+      <graph label="Y축" labelX="시간" unitX="s" labelY="가속도" unitY="m/s²" timeOnX="true" partialUpdate="true">
+        <input axis="x" color="blue">t</input><input axis="y">y</input>
+      </graph>
+      <graph label="Z축" labelX="시간" unitX="s" labelY="가속도" unitY="m/s²" timeOnX="true" partialUpdate="true">
+        <input axis="x" color="yellow">t</input><input axis="y">z</input>
+      </graph>
+    </view>
+    <view label="크기">
+      <graph label="가속도 크기" labelX="시간" unitX="s" labelY="가속도" unitY="m/s²" timeOnX="true" partialUpdate="true">
+        <input axis="x" color="white">t</input><input axis="y">abs</input>
+      </graph>
+      <value label="크기" unit="m/s²" precision="2" color="white"><input>abs</input></value>
+    </view>
+    <view label="겹쳐 보기">
+      <graph label="가속도" labelX="시간" unitX="s" labelY="가속도" unitY="m/s²" timeOnX="true" partialUpdate="true">
+        <input axis="x" color="green">t</input><input axis="y">x</input>
+        <input axis="x" color="blue">t</input><input axis="y">y</input>
+        <input axis="x" color="yellow">t</input><input axis="y">z</input>
+        <input axis="x" color="white">t</input><input axis="y">abs</input>
+      </graph>
+      <value label="X축" unit="m/s²" precision="2" color="green"><input>x</input></value>
+      <value label="Y축" unit="m/s²" precision="2" color="blue"><input>y</input></value>
+      <value label="Z축" unit="m/s²" precision="2" color="yellow"><input>z</input></value>
+      <value label="크기" unit="m/s²" precision="2" color="white"><input>abs</input></value>
+    </view>
+    <view label="수치">
+      <value label="X축" unit="m/s²" precision="2" color="green"><input>x</input></value>
+      <value label="Y축" unit="m/s²" precision="2" color="blue"><input>y</input></value>
+      <value label="Z축" unit="m/s²" precision="2" color="yellow"><input>z</input></value>
+      <value label="크기" unit="m/s²" precision="2" color="white"><input>abs</input></value>
+    </view>
+  </views>
+  <export><set name="가속도">
+    <data name="Time (s)">t</data><data name="X (m/s²)">x</data>
+    <data name="Y (m/s²)">y</data><data name="Z (m/s²)">z</data>
+    <data name="Magnitude (m/s²)">abs</data>
+  </set></export>
+</phyphox>

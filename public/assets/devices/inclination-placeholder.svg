@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="405" viewBox="0 0 540 405">
+  <defs>
+    <rect id="outline" x="-54" y="-105" width="108" height="210" rx="13"/>
+    <g id="screen">
+      <use href="#outline" fill="#666c71"/>
+      <circle cy="-93" r="3.2" fill="#16191b"/>
+    </g>
+    <g id="usb-port">
+      <rect x="-9" y="2.4" width="18" height="5.2" rx="2.6" fill="#42494e"/>
+      <rect x="-5.8" y="4.5" width="11.6" height="1.2" rx=".6" fill="#9ba2a6"/>
+    </g>
+    <use id="face" href="#outline" transform="matrix(.96 .33 -.47 .72 0 0)"/>
+    <linearGradient id="metal" x1="-96" y1="0" x2="96" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#939ca2"/>
+      <stop offset=".48" stop-color="#aab1b6"/>
+      <stop offset="1" stop-color="#80898f"/>
+    </linearGradient>
+    <filter id="shadow" x="-.15" y="-.2" width="1.3" height="1.4">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <g id="body">
+      <use href="#face" y="13" fill="#384550" opacity=".17" filter="url(#shadow)"/>
+      <!-- Bridge the two silhouettes to give the rounded slab a flat, upright edge. -->
+      <g fill="url(#metal)">
+        <use href="#face" y="10"/>
+        <path d="M-96.5 53 96.5-53v10l-193 106z"/>
+      </g>
+      <!-- The port lies in the bottom edge plane, centred across the phone's width. -->
+      <g transform="matrix(.96 .33 0 1 -49.35 75.6)">
+        <use href="#usb-port"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="540" height="405" rx="16" fill="#f3f5f7"/>
+  <g transform="translate(159 169)">
+    <use href="#body"/>
+    <g transform="matrix(.96 .33 -.47 .72 0 0)">
+      <use href="#screen"/>
+    </g>
+  </g>
+  <g transform="translate(381 222)">
+    <use href="#body"/>
+    <g transform="matrix(.96 .33 -.47 .72 0 0)">
+      <use href="#outline" fill="#d5dade"/>
+      <circle cx="-36" cy="-86" r="8.5" fill="#8a9298"/>
+      <circle cx="-36" cy="-86" r="6.6" fill="#2c3136"/>
+      <circle cx="-19" cy="-86" r="2.8" fill="#f7f5ed" stroke="#a9aca8" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<phyphox version="1.14" locale="ko">
+  <title>엘리베이터의 운동</title>
+  <category>스마트폰 센서 실험실</category>
+  <description>엘리베이터에서 중력을 포함한 가속도와 기압을 함께 측정합니다. 휴대폰을 한곳에 두고 출발하기 전에 기록을 시작하세요. 도착해서 잠시 멈춘 뒤 기록을 마치세요. 다른 기기에서 기록하려면 메뉴에서 원격 접근을 허용하세요.</description>
+  <translations>
+    <translation locale="en">
+      <title>Elevator motion</title>
+      <category>Smartphone Sensor Lab</category>
+      <description>Measure acceleration including gravity and atmospheric pressure together in an elevator. Keep the phone fixed and begin recording before departure. After arrival, wait briefly at rest before finishing. To view live readings on a tablet or laptop on the same network, enable remote access in the menu.</description>
+      <string original="시간">Time</string>
+      <string original="가속도">Acceleration</string>
+      <string original="가속도 크기">Acceleration magnitude</string>
+      <string original="기압">Atmospheric pressure</string>
+      <string original="가속도와 기압">Acceleration and pressure</string>
+    </translation>
+  </translations>
+  <data-containers>
+    <container size="0">t</container>
+    <container size="0">x</container>
+    <container size="0">y</container>
+    <container size="0">z</container>
+    <container size="0">abs</container>
+    <container size="0">p_time</container>
+    <container size="0">pressure</container>
+  </data-containers>
+  <input>
+    <sensor type="accelerometer" rate="100" rateStrategy="limit">
+      <output component="t">t</output>
+      <output component="x">x</output>
+      <output component="y">y</output>
+      <output component="z">z</output>
+      <output component="abs">abs</output>
+    </sensor>
+    <sensor type="pressure" rate="0" rateStrategy="limit">
+      <output component="t">p_time</output>
+      <output component="x">pressure</output>
+    </sensor>
+  </input>
+  <views>
+    <view label="가속도와 기압">
+      <graph label="가속도 크기" labelX="시간" unitX="s" labelY="가속도 크기" unitY="m/s²" timeOnX="true" partialUpdate="true">
+        <input axis="x">t</input><input axis="y">abs</input>
+      </graph>
+      <graph label="기압" labelX="시간" unitX="s" labelY="기압" unitY="hPa" timeOnX="true" partialUpdate="true">
+        <input axis="x">p_time</input><input axis="y">pressure</input>
+      </graph>
+    </view>
+  </views>
+  <export>
+    <set name="가속도">
+      <data name="Time (s)">t</data>
+      <data name="X (m/s²)">x</data>
+      <data name="Y (m/s²)">y</data>
+      <data name="Z (m/s²)">z</data>
+      <data name="Magnitude (m/s²)">abs</data>
+    </set>
+    <set name="기압">
+      <data name="Time (s)">p_time</data>
+      <data name="Pressure (hPa)">pressure</data>
+    </set>
+  </export>
+</phyphox>

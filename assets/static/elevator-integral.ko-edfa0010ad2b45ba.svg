@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 472" role="img" aria-labelledby="title desc" lang="ko" xml:lang="ko">
+  <title id="title">가속도 그래프의 넓이로 속도 변화 구하기</title>
+  <desc id="desc">0.2초마다 측정한 보정 가속도를 시간 순으로 이었습니다. 가로축 위의 초록색 넓이는 양수이고 아래의 붉은색 넓이는 음수입니다. 빗금 친 첫 구간에서 가속도는 0.4에서 1.2 m/s²로 변하며 속도 변화는 +0.16 m/s입니다.</desc>
+  <defs>
+    <pattern id="first-area" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#8fcbb4"/>
+      <path d="M-2 2l4-4M0 9l9-9m-2 11 4-4" stroke="#509c81" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="472" rx="16" fill="#fbfcfa"/>
+  <g font-family="system-ui, 'Malgun Gothic', sans-serif" fill="#233e49">
+    <text x="27" y="44" font-size="27" font-weight="650">보정한 가속도 (m/s²)</text>
+    <g fill="none" stroke="#d7e0dc" stroke-width="1.6"><path d="M80 119H598M80 169H598M80 269H598M80 319H598"/></g>
+    <!-- All 12 readings have the same time spacing, 0.2 s. Interpolate the zero crossing. -->
+    <path d="M80 219L80 179L126 99L172 133L218 113L264 171L310 155L356 207L366.04 219Z" fill="#cde6d9"/>
+    <path d="M366.04 219L402 262L448 248L494 299L540 258L586 225V219Z" fill="#ebc9c4"/>
+    <path d="M80 219V179L126 99V219Z" fill="url(#first-area)"/>
+    <path d="M80 219V179M126 219V99M172 219V133M218 219V113M264 219V171M310 219V155M356 219V207M402 219V262M448 219V248M494 219V299M540 219V258M586 219V225" fill="none" stroke="#6e9290" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <path d="M73 80V319M73 219H600" fill="none" stroke="#4c646c" stroke-width="2.7"/>
+    <path d="M80 179L126 99L172 133L218 113L264 171L310 155L356 207L402 262L448 248L494 299L540 258L586 225" fill="none" stroke="#25475a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#25475a">
+      <circle cx="80" cy="179" r="4.6"/>
+      <circle cx="126" cy="99" r="4.6"/>
+      <circle cx="172" cy="133" r="4.6"/>
+      <circle cx="218" cy="113" r="4.6"/>
+      <circle cx="264" cy="171" r="4.6"/>
+      <circle cx="310" cy="155" r="4.6"/>
+      <circle cx="356" cy="207" r="4.6"/>
+      <circle cx="402" cy="262" r="4.6"/>
+      <circle cx="448" cy="248" r="4.6"/>
+      <circle cx="494" cy="299" r="4.6"/>
+      <circle cx="540" cy="258" r="4.6"/>
+      <circle cx="586" cy="225" r="4.6"/>
+    </g>
+    <g text-anchor="end" font-size="22" fill="#41565b">
+      <text x="63" y="126">1.0</text>
+      <text x="63" y="176">0.5</text>
+      <text x="63" y="226">0</text>
+      <text x="63" y="276">−0.5</text>
+      <text x="63" y="326">−1.0</text>
+    </g>
+    <path d="M80 322v6M126 322v6M172 322v6M218 322v6M264 322v6M310 322v6M356 322v6M402 322v6M448 322v6M494 322v6M540 322v6M586 322v6" fill="none" stroke="#819393" stroke-width="1.8"/>
+    <g text-anchor="middle" font-size="20" fill="#41565b">
+      <text x="80" y="351">0.0</text>
+      <text x="126" y="351">0.2</text>
+      <text x="172" y="351">0.4</text>
+      <text x="264" y="351">0.8</text>
+      <text x="356" y="351">1.2</text>
+      <text x="448" y="351">1.6</text>
+      <text x="540" y="351">2.0</text>
+      <text x="586" y="351">2.2</text>
+    </g>
+    <text x="333" y="381" font-size="24" font-weight="550" text-anchor="middle">시간 (s)</text>
+    <rect x="24" y="395" width="592" height="65" rx="10" fill="#e8f3ec"/>
+    <rect x="41" y="408" width="18" height="16" rx="2" fill="url(#first-area)" stroke="#568f79"/>
+    <text x="72" y="423" font-size="21" font-weight="620" fill="#285b49">첫 구간의 속도 변화 (0–0.2 s)</text>
+    <text x="72" y="450" font-size="23" font-weight="600" fill="#244b40">Δv = ½ (0.4 + 1.2) m/s² × 0.2 s = +0.16 m/s</text>
+  </g>
+</svg>

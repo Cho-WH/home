@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 510" role="img" aria-labelledby="title desc" lang="en" xml:lang="en">
+  <title id="title">Heating a sealed vessel in a water bath</title>
+  <desc id="desc">The sensor and batteries are inside a closed vessel. Add warm water gradually to the bath beside it. Mark the time of the first pour with a note.</desc>
+  <defs>
+    <linearGradient id="water" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d6f0f1"/><stop offset="1" stop-color="#abd5df"/>
+    </linearGradient>
+    <linearGradient id="steel"><stop stop-color="#f0f6f4"/><stop offset=".7" stop-color="#e3edeb"/><stop offset="1" stop-color="#c8d7d6"/></linearGradient>
+    <pattern id="leds" width="6" height="6" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.3" width="3" height="3.5" rx=".8" fill="#e99674"/></pattern>
+  </defs>
+  <rect width="640" height="510" rx="20" fill="#f9fbf8"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- The bath is open; the separate, rigid inner vessel remains sealed. -->
+    <path d="M42 276V391Q42 407 58 407H581Q597 407 597 391V276" fill="#edf7f6" stroke="#67848c" stroke-width="4"/>
+    <path d="M45 306Q70 298 96 304T149 305T205 304T258 305T313 303T367 305T425 304T483 305T541 303T594 305V390Q594 404 580 404H59Q45 404 45 390Z" fill="url(#water)"/>
+    <path d="M45 306Q70 298 96 304T149 305T205 304T258 305T313 303T367 305T425 304T483 305T541 303T594 305" fill="none" stroke="#86bfca" stroke-width="2.5"/>
+    <path d="M99 392V333M309 392V333M90 393H317" fill="none" stroke="#537079" stroke-width="9"/>
+    <path d="M134 150V172C134 183 110 188 110 212V369Q110 385 128 385H284Q300 385 300 369V212C300 189 276 183 276 172V150Z" fill="#f9fcf8" stroke="#365861" stroke-width="4"/>
+    <path d="M118 222V358M291 227V365" fill="none" stroke="#d9e8e5" stroke-width="4"/>
+    <rect x="125" y="133" width="160" height="20" rx="8" fill="#dbe9e6" stroke="#365861" stroke-width="3.5"/>
+    <path d="M130 155H280" stroke="#c28f53" stroke-width="5"/>
+    <path d="M123 148H113V174H125M286 148H297V174H285" fill="none" stroke="#73888c" stroke-width="3.5"/>
+    <!-- Four insulated leads, a pressure sensor, board and two-cell battery pack. -->
+    <g fill="none" stroke-width="2.8">
+      <path d="M184 238C184 257 151 257 151 286" stroke="#965a6d"/>
+      <path d="M193 238C193 260 163 263 163 286" stroke="#558673"/>
+      <path d="M202 238C202 261 176 264 176 286" stroke="#b28a43"/>
+      <path d="M211 238C211 264 188 266 188 286" stroke="#597f98"/>
+      <path d="M216 300Q222 272 233 283Q240 289 240 302" stroke="#b8634f"/>
+      <path d="M217 304Q223 283 229 290L235 305" stroke="#364b52"/>
+    </g>
+    <rect x="176" y="209" width="43" height="32" rx="4" fill="#247c79" stroke="#255957" stroke-width="2"/>
+    <rect x="187" y="214" width="19" height="13" rx="2" fill="#cedbd7"/><circle cx="200" cy="219" r="1.8" fill="#627a76"/>
+    <path d="M183 236H212" stroke="#ebbe70" stroke-width="5" stroke-dasharray=".3 8.8"/>
+    <rect x="130" y="283" width="94" height="66" rx="7" fill="#d9e3df" stroke="#8b9f9f" stroke-width="2"/>
+    <rect x="134" y="286" width="86" height="58" rx="5" fill="#30474e"/>
+    <rect x="163" y="295" width="30" height="30" fill="url(#leds)"/>
+    <g fill="#172f36" stroke="#abbaaf" stroke-width="1.6"><circle cx="145" cy="310" r="4.4"/><circle cx="210" cy="310" r="4.4"/></g>
+    <path d="M143 337H212" fill="none" stroke="#ddba71" stroke-width="8" stroke-dasharray=".2 16.8"/>
+    <rect x="233" y="295" width="48" height="54" rx="4" fill="#384b50"/>
+    <g fill="#d3a86b"><rect x="238" y="299" width="16" height="45" rx="4"/><rect x="260" y="299" width="16" height="45" rx="4"/></g>
+    <path d="M246 303v6m-3-3h6m16 31h6" fill="none" stroke="#785936" stroke-width="1.8"/>
+    <!-- The stream lands in the open bath to the right of the gasket. -->
+    <path d="M411 148C392 163 373 223 367 302" fill="none" stroke="#81c6d6" stroke-width="10"/>
+    <path d="M411 148C392 163 373 223 367 302" fill="none" stroke="#c1e6eb" stroke-width="3"/>
+    <path d="M347 305Q367 316 390 305M339 312Q365 324 397 313" fill="none" stroke="#f4fcfa" stroke-width="3"/>
+    <g transform="translate(506 128) rotate(-32)">
+      <path d="M49 -42Q91 -50 87 -12V23Q87 46 53 41" fill="none" stroke="#49656c" stroke-width="10"/>
+      <path d="M-54 -35L-91 -34L-77 -17L-58 -1L-58 52Q-58 61 -48 63Q-4 72 47 63Q58 61 58 52V-35Q58 -43 49 -44H-45Q-52 -44 -54 -35Z" fill="url(#steel)" stroke="#45636b" stroke-width="4"/>
+      <path d="M-53 -39Q-8 -53 51 -40" fill="none" stroke="#45636b" stroke-width="6"/>
+      <path d="M-13 -48Q-9 -60 7 -53L12 -47" fill="#45636b"/>
+      <path d="M-50 57Q-1 68 51 57" fill="none" stroke="#779197" stroke-width="4"/>
+    </g>
+    <path d="M143 68V94L167 125M492 60L506 73" fill="none" stroke="#799093" stroke-width="2"/>
+  </g>
+  <g font-family="system-ui, 'Malgun Gothic', sans-serif" fill="#25434a">
+    <text x="143" y="56" text-anchor="middle" font-size="27" font-weight="650">Sealed vessel</text>
+    <text x="481" y="49" text-anchor="middle" font-size="27" font-weight="650">Warm water</text>
+    <rect x="27" y="434" width="586" height="59" rx="13" fill="#e4f1ed"/>
+    <path d="M51 452h22v14l-5 6H51Zm16 20v-7h6" fill="none" stroke="#34756c" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="89" y="472" font-size="25" font-weight="600">At the first pour, note “Heating started”.</text>
+  </g>
+</svg>

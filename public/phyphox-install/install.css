@@ -1,0 +1,16 @@
+@import url('../../src/ui/tokens.css');
+@import url('../../src/ui/controls.css');
+
+* { box-sizing:border-box; }
+body { min-height:100svh; margin:0; padding:20px; display:grid; place-items:center; background:var(--sl-bg); color:var(--sl-navy); font:1rem/1.6 var(--sl-font); word-break:keep-all; }
+main { width:min(100%,27rem); padding:clamp(24px,6vw,40px); border:1px solid var(--sl-line); border-radius:var(--sl-radius-panel); background:var(--sl-surface); box-shadow:var(--sl-shadow-panel); }
+header { display:flex; align-items:center; gap:8px; color:var(--sl-muted); font-size:var(--sl-type-control); font-weight:650; }
+h1 { margin:24px 0 8px; font-size:clamp(1.75rem,6vw,2.25rem); line-height:1.2; letter-spacing:-.04em; }
+p { margin:0; color:var(--sl-muted); }
+.store-actions { display:grid; gap:10px; margin-top:24px; }
+.store-actions .ui-button { justify-content:space-between; }
+.store-actions small { font-weight:500; }
+.progress { width:5rem; height:3px; margin:16px 0; overflow:hidden; border-radius:2px; background:var(--sl-line); }
+.progress::after { content:''; display:block; width:40%; height:100%; background:var(--sl-muted); animation:store-progress 1.6s ease-in-out infinite; }
+@keyframes store-progress { from { transform:translateX(-100%); } to { transform:translateX(350%); } }
+@media (prefers-reduced-motion:reduce) { .progress::after { animation:none; } }
