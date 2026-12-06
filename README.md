@@ -1,6 +1,6 @@
 # Sensor Lab HTTP measurement
 
-Generated from [MicrobitSensorDashboard](https://github.com/Cho-WH/MicrobitSensorDashboard/tree/5ccbd409b290b182f742c14ec295550833f77b6a).
+Generated from [MicrobitSensorDashboard](https://github.com/Cho-WH/MicrobitSensorDashboard/tree/3ee0644bc0833349d4e3c81550dcaf6c0aa9a0bf).
 
 - Measurement origin: http://receive.sco.pe.kr
 - Allowed laboratory origins: https://lab.sco.pe.kr, https://lab-preview.sco.pe.kr
